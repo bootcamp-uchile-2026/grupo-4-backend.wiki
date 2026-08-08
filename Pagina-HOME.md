@@ -6,7 +6,7 @@ GET
 Los 5 productos más vendidos
 LISTA
 
-```
+```json
 [
 {
   marca: "Totto",
