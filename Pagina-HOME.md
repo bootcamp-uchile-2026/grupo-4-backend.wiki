@@ -6,6 +6,7 @@ GET
 Los 5 productos más vendidos
 LISTA
 
+```
 [
 {
   marca: "Totto",
@@ -26,6 +27,7 @@ LISTA
   puntuacion: 4,
 }
 ]
+```
 
 ## 10 marcas que trabajan con nosotros
 GET /marcas
