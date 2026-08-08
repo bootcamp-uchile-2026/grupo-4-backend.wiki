@@ -2,8 +2,7 @@
 
 ## Los 5 productos más vendidos
 
-GET
-Los 5 productos más vendidos
+### GET /productos/mas-vendidos?cantidad=5
 LISTA
 
 ```json
