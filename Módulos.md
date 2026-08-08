@@ -1,5 +1,5 @@
 Modulo A
-  - [Principal](/principal)
+  - [Principal](principal)
   - Pagina Detalle Producto
 Modulo B
 Modulo C
