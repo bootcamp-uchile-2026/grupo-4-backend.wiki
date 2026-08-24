@@ -6,7 +6,7 @@ El servicio permite consultar, crear, actualizar y eliminar productos, además d
 
 ---
 
-## Endpoints
+# Endpoints
 - GET /productos - Obtener lista de productos con filtros opcionales
 - GET /productos/top-ventas - Obtener productos más vendidos
 - GET /productos/{id} - Obtener producto por ID
@@ -16,7 +16,7 @@ El servicio permite consultar, crear, actualizar y eliminar productos, además d
 
 ---
 
-## Modelo
+# Modelo
 ## Producto
 
 Representa un producto disponible en el catálogo del ecommerce.
@@ -63,7 +63,7 @@ enum TipoConservacion {
 
 DTO utilizado para crear un nuevo producto.
 
-### Campos
+#### Campos
 
 | Campo | Tipo | Requerido | Descripción |
 |-------|-----:|----------:|-------------|
@@ -79,7 +79,7 @@ DTO utilizado para crear un nuevo producto.
 |imagen|	string|	Sí|	URL de la imagen|
 |tipoConservacion|	TipoConservacion|	Sí|	Tipo de conservación|
 
-Ejemplo
+#### Ejemplo
 ````json
 {
   "nombre": "Mermelada de frutilla",
@@ -104,7 +104,7 @@ Hereda todos los campos de CreateProductoDto, pero todos son opcionales.
 
 Esto permite modificar solamente los campos necesarios.
 
-### Ejemplo
+#### Ejemplo
 
 ````json
 {
@@ -153,7 +153,7 @@ DTO utilizado para representar la respuesta de los endpoints de Productos.
 
 ---
 
-## Endpoints detallados
+# Endpoints detallados
 
 ## GET /productos
 
@@ -331,7 +331,7 @@ El producto no existe.
 
 Crea un nuevo producto.
 
-## Request Body
+### Request Body
 
 Utiliza CreateProductoDto.
 
