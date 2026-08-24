@@ -71,25 +71,25 @@ DTO utilizado para representar una categoría en las respuestas de la API.
 
 ---
 
-## Endpoints detallados
+# Endpoints detallados
 
-### GET /categorias
+## GET /categorias
 
 Obtiene una lista de categorías, opcionalmente filtradas por nombre.
 
-#### Query Parameters
+### Query Parameters
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
 |nombre |	string |	No |Busca categorías cuyo nombre contenga el texto indicado
 
-#### Ejemplo de solicitud
+### Ejemplo de solicitud
 
 ````html
 GET /categorias?nombre=Mermelada
 ````
 
-#### Response — 200 OK
+### Response — 200 OK
 
 ````json
 [
@@ -104,17 +104,17 @@ GET /categorias?nombre=Mermelada
 ]
 ````
 
-### GET /categorias/top
+## GET /categorias/top
 
 Obtiene las categorías con mayor cantidad de productos.
 
-#### Query Parameters
+### Query Parameters
 
 | Parámetro | Tipo | Requerido | Valor por defecto | Descripción |
 |-----------|-----:|----------:|-------------------|-------------|
 |limite	 | number	| No	| 5	| Cantidad máxima de categorías a retornar|
 
-#### Ejemplo de solicitud
+### Ejemplo de solicitud
 
 ````html
 GET /categorias/top?limite=5
@@ -122,7 +122,7 @@ GET /categorias/top?limite=5
 
 Si no se especifica limite, se utiliza el valor 5.
 
-#### Response — 200 OK
+### Response — 200 OK
 
 ````json
 [
@@ -141,23 +141,23 @@ Si no se especifica limite, se utiliza el valor 5.
 ]
 ````
 
-### GET /categorias/{id}
+## GET /categorias/{id}
 
 Obtiene una categoría específica mediante su identificador.
 
-#### Path Parameters
+### Path Parameters
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
 | id	| number |	Sí	| Identificador único de la categoría|
 
-#### Ejemplo de solicitud
+### Ejemplo de solicitud
 
 ````html
 GET /categorias/1
 ````
 
-#### Response — 200 OK
+### Response — 200 OK
 
 ````json
 {
@@ -166,7 +166,7 @@ GET /categorias/1
 }
 ````
 
-#### Response — 400 Bad Request
+### Response — 400 Bad Request
 
 El ID proporcionado no es válido.
 
@@ -177,7 +177,7 @@ El ID proporcionado no es válido.
 }
 ````
 
-#### Response — 404 Not Found
+### Response — 404 Not Found
 
 La categoría no existe.
 
@@ -188,11 +188,11 @@ La categoría no existe.
 }
 ````
 
-### POST /categorias
+## POST /categorias
 
 Crea una nueva categoría.
 
-#### Request Body
+### Request Body
 
 Utiliza CreateCategoriaDto.
 
@@ -202,7 +202,7 @@ Utiliza CreateCategoriaDto.
 }
 ````
 
-#### Response — 201 Created
+### Response — 201 Created
 
 ````json
 {
@@ -211,7 +211,7 @@ Utiliza CreateCategoriaDto.
 }
 ````
 
-#### Response — 400 Bad Request
+### Response — 400 Bad Request
 
 Los datos enviados no son válidos.
 
@@ -219,68 +219,6 @@ Los datos enviados no son válidos.
 {
   "statusCode": 400,
   "message": "Los datos de la categoría no son válidos."
-}
-````
-
-##### Response — 409 Conflict
-
-Ya existe una categoría con el nombre indicado.
-
-````json
-{
-  "statusCode": 409,
-  "message": "Ya existe una categoría con el nombre indicado."
-}
-````
-
-### PATCH /categorias/{id}
-
-Actualiza parcialmente los datos de una categoría existente.
-
-#### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-|id	|number	| Sí	|Identificador único de la categoría|
-
-#### Request Body
-
-Utiliza UpdateCategoriaDto. Todos los campos son opcionales.
-
-````json
-{
-  "nombre": "Mermeladas Artesanales"
-}
-````
-
-#### Response — 200 OK
-
-````json
-{
-  "id": 1,
-  "nombre": "Mermeladas Artesanales"
-}
-````
-
-#### Response — 400 Bad Request
-
-El ID o los datos enviados no son válidos.
-
-````json
-{
-  "statusCode": 400,
-  "message": "El ID o los datos de la categoría no son válidos."
-}
-````
-
-#### Response — 404 Not Found
-
-La categoría no existe.
-
-````json
-{
-  "statusCode": 404,
-  "message": "Categoría no encontrada."
 }
 ````
 
@@ -295,29 +233,91 @@ Ya existe una categoría con el nombre indicado.
 }
 ````
 
-### DELETE /categorias/{id}
+## PATCH /categorias/{id}
+
+Actualiza parcialmente los datos de una categoría existente.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|id	|number	| Sí	|Identificador único de la categoría|
+
+### Request Body
+
+Utiliza UpdateCategoriaDto. Todos los campos son opcionales.
+
+````json
+{
+  "nombre": "Mermeladas Artesanales"
+}
+````
+
+### Response — 200 OK
+
+````json
+{
+  "id": 1,
+  "nombre": "Mermeladas Artesanales"
+}
+````
+
+### Response — 400 Bad Request
+
+El ID o los datos enviados no son válidos.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID o los datos de la categoría no son válidos."
+}
+````
+
+### Response — 404 Not Found
+
+La categoría no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Categoría no encontrada."
+}
+````
+
+### Response — 409 Conflict
+
+Ya existe una categoría con el nombre indicado.
+
+````json
+{
+  "statusCode": 409,
+  "message": "Ya existe una categoría con el nombre indicado."
+}
+````
+
+## DELETE /categorias/{id}
 
 Elimina una categoría mediante su identificador.
 
-#### Path Parameters
+### Path Parameters
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
 |id	| number | 	Sí	| Identificador único de la categoría|
 
-#### Ejemplo de solicitud
+### Ejemplo de solicitud
 
 ````html
 DELETE /categorias/1
 ````
 
-##### Response — 204 No Content
+### Response — 204 No Content
 
 La categoría fue eliminada correctamente.
 
 No se retorna un cuerpo en la respuesta.
 
-#### Response — 400 Bad Request
+### Response — 400 Bad Request
 
 El ID proporcionado no es válido.
 
@@ -328,7 +328,7 @@ El ID proporcionado no es válido.
 }
 ````
 
-#### Response — 404 Not Found
+### Response — 404 Not Found
 
 La categoría no existe.
 
