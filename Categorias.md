@@ -222,7 +222,7 @@ Los datos enviados no son válidos.
 }
 ````
 
-#### Response — 409 Conflict
+### Response — 409 Conflict
 
 Ya existe una categoría con el nombre indicado.
 
