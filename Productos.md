@@ -104,8 +104,9 @@ Hereda todos los campos de CreateProductoDto, pero todos son opcionales.
 
 Esto permite modificar solamente los campos necesarios.
 
+### Ejemplo
+
 ````json
-Ejemplo
 {
   "precio": 6490,
   "descuento": 15
