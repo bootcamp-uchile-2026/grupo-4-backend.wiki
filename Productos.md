@@ -51,7 +51,7 @@ Valores disponibles:
 - Refrigerado
 - Congelado
 
-```jason
+```json
 enum TipoConservacion {
   AMBIENTE = 'Ambiente',
   REFRIGERADO = 'Refrigerado',
