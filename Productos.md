@@ -79,7 +79,7 @@ DTO utilizado para crear un nuevo producto.
 |imagen|	string|	Sí|	URL de la imagen|
 |tipoConservacion|	TipoConservacion|	Sí|	Tipo de conservación|
 
-#### Ejemplo
+#### Ejemplo de Request Body
 ````json
 {
   "nombre": "Mermelada de frutilla",
@@ -104,7 +104,7 @@ Hereda todos los campos de CreateProductoDto, pero todos son opcionales.
 
 Esto permite modificar solamente los campos necesarios.
 
-#### Ejemplo
+#### Ejemplo de Request Body
 
 ````json
 {
@@ -223,7 +223,7 @@ Obtiene los productos con mayor cantidad de ventas.
 |limite	    |number	|No	        |5	                |Cantidad máxima de productos a retornar|
 
 
-### Ejemplo
+### Ejemplo de solicitud
 
 ````html
 GET /productos/top-ventas?limite=10
@@ -277,7 +277,7 @@ Obtiene un producto específico mediante su identificador.
 |id	        |number|Sí	|Identificador único del producto|
 
 
-### Ejemplo
+### Ejemplo de solicitud
 
 ````html
 GET /productos/1
@@ -471,7 +471,7 @@ Elimina un producto mediante su identificador.
 |-----------|-----:|----------:|------------|
 |id	        |number|	Sí	   |Identificador único del producto
 
-### Ejemplo
+### Ejemplo de solicitud
 
 ````html
 DELETE /productos/1
