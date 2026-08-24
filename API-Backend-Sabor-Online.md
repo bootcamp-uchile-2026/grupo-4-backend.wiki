@@ -11,7 +11,6 @@ Documentación de los servicios y endpoints disponibles para el ecommerce de Sab
 
 ### Usuarios y proveedores
 
-- [Usuarios](Usuarios)
 - [Direcciones](Direcciones)
-- [Proveedores](Proveedores)
+
 
