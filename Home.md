@@ -1,6 +1,6 @@
-# Documentación de la API Backend SaborOnline
+# Documentación de la API Backend LaSobremesa
 
-Documentación de los servicios y endpoints disponibles para el ecommerce de SaborOnline.
+Documentación de los servicios y endpoints disponibles para el ecommerce de LaSobremesa.
 
 ## Servicios
 
