@@ -8,8 +8,6 @@ El servicio permite ingresar, consultar, modificar y eliminar las suscripciones 
 
 - `GET (/subscriptions)` - Obtener suscripciones habilitadas
 - `POST(/subscriptions)` - Crear suscripción
-- `POST (/subscriptions/{subscriptionId})` - Asignar suscripción a cliente
-- `POST (/subscriptions/{subscriptionId}/confirm)` - Procesar pago de suscripción
 - `PATCH (/subscriptions/{subscriptionId})` - Modificar suscripción
 - `PUT(/subscriptions/{subscriptionId})` - Modificar datos de suscripción
 - `DELETE (/subscriptions/{subscriptionId})` - Deshabilitar suscripción
