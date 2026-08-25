@@ -27,7 +27,7 @@ Servicios relacionados con los productos disponibles en la tienda.
 
 Servicios relacionados con los usuarios del sistema, proveedores locales y sus direcciones.
 
-- Usuarios
+- [Usuarios](Usuarios)
 - Proveedores
 - [Direcciones](Direcciones)
 
