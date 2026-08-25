@@ -89,7 +89,7 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Productos | 🟢 OK |
 | Categorías | 🟢 OK |
 | Direcciones | 🟢 OK |
-| Proveedores | ⏳ Pendiente |
+| Proveedores | 🟢 OK |
 | Usuarios | 🟢 OK |
 | Carrito | 🟡 En desarrollo |
 | Pedidos | 🟡 En desarrollo |
@@ -231,6 +231,7 @@ Entre los aspectos considerados se encuentran:
 - [Documentación de Categorías](Categorías)
 - [Documentación de Direcciones](Direcciones)
 - [Documentación de Usuarios](Usuarios)
+- [Documentación de Proveedores](Proveedores)
 
 ---
 
@@ -273,6 +274,12 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `DELETE /usuarios/{id}` - Eliminar usuario
 
 ### Proveedores
+
+- `GET /proveedores` - Obtener lista de proveedores
+- `GET /proveedores/{id}` - Obtener proveedor por ID
+- `POST /proveedores` - Crear proveedor
+- `PATCH /proveedores/{id}` - Actualizar proveedor
+- `DELETE /proveedores/{id}` - Eliminar proveedor
 
 Pendiente de definición.
 
