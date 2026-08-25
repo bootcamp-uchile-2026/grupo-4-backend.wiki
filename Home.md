@@ -315,8 +315,6 @@ Pendiente de definición.
 
 ### Suscripciones
 
-Pendiente de definición.
-
 - `GET (/subscriptions)` - Obtener suscripciones
 - `GET (/subscriptions/{subscriptionId})` - Obtener estado de suscripción
 - `GET (/subscriptions/{subscriptionId}/productos)` - Obtener productos incluidos en suscripción
