@@ -234,7 +234,7 @@ Deshabilita la suscripción
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
-|subscriptionId |number |Sí	| Identificador único de la categoría|
+|subscriptionId |number |Sí	| Identificador único de la suscripción|
 
 ### Ejemplo de solicitud
 
