@@ -222,13 +222,13 @@ Ya existe una Suscripción con el nombre indicado.
 ````json
 {
   "statusCode": 409,
-  "message": "Ya existe una Suscripción con el nombre indicado."
+  "message": "Ya existe una suscripción con el nombre indicado."
 }
 ````
 
 ## DELETE /subscriptions/{subscriptionId}
 
-Deshabilita la suscripción 
+Deshabilita la suscripción
 
 ### Path Parameters
 
@@ -255,17 +255,17 @@ El ID proporcionado no es válido.
 ````json
 {
   "statusCode": 400,
-  "message": "El ID de la categoría no es válido."
+  "message": "El ID de la suscripción no es válido."
 }
 ````
 
 ### Response — 404 Not Found
 
-La categoría no existe.
+La suscripción no existe.
 
 ````json
 {
   "statusCode": 404,
-  "message": "Categoría no encontrada."
+  "message": "Suscripción no encontrada."
 }
 ````
