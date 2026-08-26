@@ -22,6 +22,8 @@ Servicios relacionados con los productos disponibles en la tienda.
 
 - [Productos](Productos)
 - [Categorías](Categorías)
+- Favoritos
+- Disponibilidad y stock
 
 ### Usuarios y proveedores
 
@@ -30,19 +32,29 @@ Servicios relacionados con los usuarios del sistema, proveedores locales y sus d
 - [Usuarios](Usuarios)
 - [Proveedores](Proveedores)
 - [Direcciones](Direcciones)
+- Perfil de usuario
+- Tarjetas
 
 ### Carrito y pedidos
 
 Servicios relacionados con el proceso de compra y gestión de pedidos.
 
 - Carrito
+- Ítems del carrito
 - Pedidos
+- Detalle de pedidos
+- Estados de pedidos
+- Historial de pedidos
 
 ### Checkout
 
 Servicios relacionados con el proceso de finalización de compra.
 
 - Checkout
+- Datos de despacho
+- Datos de facturación
+- Métodos de pago
+- Confirmación de compra
 
 ### Autenticación y cuenta
 
@@ -51,6 +63,8 @@ Servicios relacionados con autenticación, registro y gestión de cuentas.
 - Autenticación
 - Cuenta
 - Registro
+- Recuperación de contraseña
+- Verificación de correo electrónico
 
 ### Comunidad y fidelización
 
@@ -63,7 +77,11 @@ Servicios relacionados con la interacción de los usuarios y su relación con el
 
 Servicios relacionados con la gestión y seguimiento del despacho de los pedidos.
 
-- [Despacho](Despacho)
+- Despacho
+- Métodos de entrega
+- Tiempo de entrega
+- Seguimiento de despacho
+- Zonas de despacho
 
 ---
 
@@ -73,12 +91,13 @@ La API está organizada en servicios independientes según el dominio funcional 
 
 | Dominio | Servicios |
 |---|---|
-| Catálogo | Productos, Categorías |
-| Usuarios y proveedores | Usuarios, Proveedores, Direcciones |
-| Compra | Carrito, Pedidos, Checkout |
-| Autenticación | Login, Registro, Cuenta |
+| Catálogo | Productos, Categorías, Favoritos, Disponibilidad y stock |
+| Usuarios y proveedores | Usuarios, Proveedores, Direcciones, Perfil de usuario, Tarjetas |
+| Compra | Carrito, Ítems del carrito, Pedidos, Detalle de pedidos, Estados de pedidos, Historial de pedidos |
+| Checkout | Checkout, Datos de despacho, Datos de facturación, Métodos de pago, Confirmación de compra |
+| Autenticación y cuenta | Autenticación, Cuenta, Registro, Recuperación de contraseña, Verificación de correo electrónico |
 | Comunidad y fidelización | Suscripciones, Reseñas |
-| Logística | Despacho |
+| Logística | Despacho, Métodos de entrega, Tiempo de entrega, Seguimiento de despacho, Zonas de despacho |
 
 ---
 
@@ -88,18 +107,36 @@ La API está organizada en servicios independientes según el dominio funcional 
 |---|---|
 | Productos | 🟢 OK |
 | Categorías | 🟢 OK |
-| Direcciones | 🟢 OK |
-| Proveedores | 🟢 OK |
+| Favoritos | 🟡 En desarrollo |
+| Disponibilidad y stock | 🟡 En desarrollo |
 | Usuarios | 🟢 OK |
+| Proveedores | 🟢 OK |
+| Direcciones | 🟢 OK |
+| Perfil de usuario | 🟡 En desarrollo |
+| Tarjetas | 🟡 En desarrollo |
 | Carrito | 🟡 En desarrollo |
+| Ítems del carrito | 🟡 En desarrollo |
 | Pedidos | 🟡 En desarrollo |
+| Detalle de pedidos | 🟡 En desarrollo |
+| Estados de pedidos | 🟡 En desarrollo |
+| Historial de pedidos | 🟡 En desarrollo |
 | Checkout | 🟡 En desarrollo |
+| Datos de despacho | 🟡 En desarrollo |
+| Datos de facturación | 🟡 En desarrollo |
+| Métodos de pago | 🟡 En desarrollo |
+| Confirmación de compra | 🟡 En desarrollo |
 | Autenticación | 🟡 En desarrollo |
 | Cuenta | 🟡 En desarrollo |
 | Registro | 🟡 En desarrollo |
-| Suscripciones | ⏳ Pendiente |
-| Reseñas | ⏳ Pendiente |
-| Despacho | ⏳ Pendiente |
+| Recuperación de contraseña | 🟡 En desarrollo |
+| Verificación de correo electrónico | 🟡 En desarrollo |
+| Suscripciones | 🟢 OK |
+| Reseñas | 🟡 En desarrollo |
+| Despacho | 🟡 En desarrollo |
+| Métodos de entrega | 🟡 En desarrollo |
+| Tiempo de entrega | 🟡 En desarrollo |
+| Seguimiento de despacho | 🟡 En desarrollo |
+| Zonas de despacho | 🟡 En desarrollo |
 
 > Los estados corresponden al avance actual del proyecto y pueden cambiar durante el desarrollo.
 
@@ -223,18 +260,6 @@ Entre los aspectos considerados se encuentran:
 
 ---
 
-## Recursos
-
-- [Repositorio Backend](https://github.com/bootcamp-uchile-2026/grupo-4-backend)
-- [Documentación Swagger](#)
-- [Documentación de Productos](Productos)
-- [Documentación de Categorías](Categorías)
-- [Documentación de Direcciones](Direcciones)
-- [Documentación de Usuarios](Usuarios)
-- [Documentación de Proveedores](Proveedores)
-
----
-
 ## Servicios definidos
 
 A continuación se indican los endpoints actualmente definidos para cada servicio.
@@ -280,8 +305,6 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `POST /proveedores` - Crear proveedor
 - `PATCH /proveedores/{id}` - Actualizar proveedor
 - `DELETE /proveedores/{id}` - Eliminar proveedor
-
-Pendiente de definición.
 
 ### Carrito y Pedidos
 
