@@ -8,9 +8,9 @@ El servicio permite ingresar, consultar, modificar y eliminar las suscripciones 
 
 - `GET (/subscriptions)` - Obtener suscripciones
 - `POST(/subscriptions)` - Crear suscripción
-- `PATCH (/subscriptions/{subscriptionId})` - Modificar suscripción
-- `PUT(/subscriptions/{subscriptionId})` - Modificar datos de suscripción
-- `DELETE (/subscriptions/{subscriptionId})` - Deshabilitar suscripción
+- `PATCH (/subscriptions/{id})` - Modificar suscripción
+- `PUT(/subscriptions/{id})` - Modificar datos de suscripción
+- `DELETE (/subscriptions/{id})` - Deshabilitar suscripción
 
 # Modelo
 
@@ -73,13 +73,14 @@ Hereda los campos de CreateSuscripcionDTO, pero todos son opcionales.
 
 ## GET /subscriptions
 
-Obtiene la lista de suscripciones, opcionalmente filtrado por activa.
+Obtiene la lista de suscripciones, opcionalmente filtrado por activa y/o por id.
 
 ### Query Parameters
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
 |activa|	boolean|	No |Busca suscripciones que coincidan con el estado descrito|
+|id	    |number|No |Busca la suscripción con el Identificador único entregado|
 
 ### Ejemplo de solicitud
 
@@ -162,7 +163,7 @@ Ya existe una suscripción con el nombre y/o productos indicados.
 }
 ````
 
-## PATCH /subscription/{subscriptionId}
+## PATCH /subscription/{id}
 
 Actualiza parcialmente los datos de una suscripción existente.
 
@@ -170,7 +171,7 @@ Actualiza parcialmente los datos de una suscripción existente.
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
-|subscriptionId	|number	| Sí	|Identificador único de la suscripción|
+|id |number	| Sí	|Identificador único de la suscripción|
 
 ### Request Body
 
@@ -228,7 +229,7 @@ Ya existe una Suscripción con el nombre indicado.
 }
 ````
 
-## DELETE /subscriptions/{subscriptionId}
+## DELETE /subscriptions/{id}
 
 Deshabilita la suscripción
 
@@ -236,7 +237,7 @@ Deshabilita la suscripción
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
-|subscriptionId |number |Sí	| Identificador único de la suscripción|
+|id |number |Si	| Identificador único de la suscripción|
 
 ### Ejemplo de solicitud
 
