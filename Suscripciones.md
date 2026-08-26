@@ -2,7 +2,7 @@
 
 Servicio encargado de administrar todo lo que concierne a las suscripciones de cada cliente.
 
-El servicio permite ingresar, consultar, modificar y eliminar las suscripciones disponibles por cliente.
+El servicio permite ingresar, consultar, modificar y eliminar suscripciones de la página.
 
 # Endpoints
 
