@@ -10,7 +10,7 @@ Esta Wiki tiene como objetivo centralizar la documentación de la API y facilita
 
 **LaSobremesa** es un ecommerce orientado a la comercialización de productos artesanales provenientes de proveedores locales.
 
-El backend expone una API REST encargada de gestionar los principales recursos del sistema, incluyendo catálogo de productos, categorías, usuarios, proveedores, direcciones, carrito, pedidos y procesos asociados a la compra.
+El backend expone una API REST encargada de gestionar los principales recursos y procesos del sistema, incluyendo catálogo de productos, usuarios, proveedores, compras, autenticación, suscripciones, reseñas y despacho.
 
 ---
 
