@@ -366,9 +366,8 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 
 ### Despacho
 
-- `GET (/shipping/{shippingId})` - Obtener estado de despacho
-- `GET (/shipping/{pedidoId})` - Obtener despachos disponibles para determinado pedido (query: shippingId)
-- `GET (/shipping)` - Obtener todos los despachos
-- `PUT(/shipping/{shippingId})` - Modificar despacho
-- `PATCH (/shipping/{shippingId})` - Modificar datos de despacho 
-- `DELETE (/shipping/{shippingId})` - Eliminar despacho
+- `GET (/shipping)` - Obtener despachos
+- `POST (/shipping)` - crear nuevo despacho
+- `PUT(/shipping/{id})` - Modificar totalmente despacho
+- `PATCH (/shipping/{id})` - Modificar parcialmente despacho 
+- `DELETE (/shipping/{id})` - Eliminar despacho
