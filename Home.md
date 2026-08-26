@@ -73,7 +73,7 @@ Servicios relacionados con la interacción de los usuarios y su relación con el
 - [Suscripciones](Suscripciones)
 - [Reseñas](Reseñas)
 
-### Despacho
+### Logística 
 
 Servicios relacionados con la gestión y seguimiento del despacho de los pedidos.
 
@@ -91,9 +91,9 @@ La API está organizada en servicios independientes según el dominio funcional 
 
 | Dominio | Servicios |
 |---|---|
-| Catálogo | Productos, Categorías, Favoritos, Disponibilidad y stock |
+| Catálogo | Productos, Categorías, Favoritos, Stock |
 | Usuarios y proveedores | Usuarios, Proveedores, Direcciones, Perfil de usuario, Tarjetas |
-| Compra | Carrito, Ítems del carrito, Pedidos, Detalle de pedidos, Estados de pedidos, Historial de pedidos |
+| Carrito y pedidos | Carrito, Ítems del carrito, Pedidos, Detalle de pedidos, Estados de pedidos, Historial de pedidos |
 | Checkout | Checkout, Datos de despacho, Datos de facturación, Métodos de pago, Confirmación de compra |
 | Autenticación y cuenta | Autenticación, Cuenta, Registro, Recuperación de contraseña, Verificación de correo electrónico |
 | Comunidad y fidelización | Suscripciones, Reseñas |
@@ -108,7 +108,7 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Productos | 🟢 OK |
 | Categorías | 🟢 OK |
 | Favoritos | 🟡 En desarrollo |
-| Disponibilidad y stock | 🟡 En desarrollo |
+| Stock | 🟡 En desarrollo |
 | Usuarios | 🟢 OK |
 | Proveedores | 🟢 OK |
 | Direcciones | 🟢 OK |
