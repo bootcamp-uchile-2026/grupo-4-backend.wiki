@@ -21,7 +21,7 @@ Representa una suscripción disponible para clientes
 | Campo | Tipo | Descripción|
 |-------|-----:|------------|
 |id	    |number| Identificador único de la suscripción|
-|descripcion |number | Descripción de la suscripción|
+|descripcion |string | Descripción de la suscripción|
 |nombre	|string | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
 |productos |number[] | Productos incluidos en la suscripción|
@@ -37,7 +37,7 @@ DTO utilizado para crear una nueva suscripción
 
 | Campo | Tipo | Requerido | Descripción|
 |-------|-----:|----------:|------------|
-|descripcion |number|si | Descripción de la suscripción|
+|descripcion |string |si | Descripción de la suscripción|
 |nombre	|string|si | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
 |productos |number[]|si | Productos incluidos en la suscripción|
