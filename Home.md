@@ -23,7 +23,7 @@ Servicios relacionados con los productos disponibles en la tienda.
 - [Productos](Productos)
 - [Categorías](Categorías)
 - Favoritos
-- Disponibilidad y stock
+- Stock
 
 ### Usuarios y proveedores
 
