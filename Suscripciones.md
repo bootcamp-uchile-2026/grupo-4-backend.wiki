@@ -6,7 +6,7 @@ El servicio permite ingresar, consultar, modificar y eliminar las suscripciones 
 
 # Endpoints
 
-- `GET (/subscriptions)` - Obtener suscripciones habilitadas
+- `GET (/subscriptions)` - Obtener suscripciones
 - `POST(/subscriptions)` - Crear suscripción
 - `PATCH (/subscriptions/{subscriptionId})` - Modificar suscripción
 - `PUT(/subscriptions/{subscriptionId})` - Modificar datos de suscripción
@@ -79,7 +79,7 @@ Obtiene la lista de suscripciones, opcionalmente filtrado por activa.
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|-----:|----------:|-------------|
-|activa|	boolean|	No |Busca suscripciones que coincidan con el estado escrito|
+|activa|	boolean|	No |Busca suscripciones que coincidan con el estado descrito|
 
 ### Ejemplo de solicitud
 
@@ -186,8 +186,12 @@ Utiliza UpdateSubscriptionDTO. Todos los campos son opcionales.
 
 ````json
 {
-  "id": 1,
-  "nombre": "Esencial"
+  "id":1,
+  "descripcion": "Esta nueva caja satisfacerá...",
+  "nombre": "Esencial",
+  "precio": 19990,
+  "productos": [1,7,4,10,20],
+  "activa": true
 }
 ````
 
