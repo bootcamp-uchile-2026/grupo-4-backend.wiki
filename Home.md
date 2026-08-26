@@ -351,24 +351,18 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 ### Suscripciones
 
 - `GET (/subscriptions)` - Obtener suscripciones
-- `GET (/subscriptions/{subscriptionId})` - Obtener estado de suscripción
-- `GET (/subscriptions/{subscriptionId}/productos)` - Obtener productos incluidos en suscripción
-- `GET (/subscriptions/{subscriptionId}/payment-method)` - Asignar método de pago
-- `POST (/subscriptions/{subscriptionId})` - Asignar suscripción a cliente
-- `POST (/subscriptions/{subscriptionId}/confirm)` - Procesar pago de suscripción
-- `PATCH (/subscriptions/{subscriptionId})` - Modificar suscripción
-- `PUT(/subscriptions/{subscriptionId})` - Modificar datos de suscripción
-- `DELETE (/subscriptions/{subscriptionId})` - Remover suscripción
+- `POST(/subscriptions)` - Crear suscripción
+- `PATCH (/subscriptions/{id})` - Modificar suscripción
+- `PUT(/subscriptions/{id})` - Modificar datos de suscripción
+- `DELETE (/subscriptions/{id})` - Deshabilitar suscripción
 
 ### Reseñas
 
-- `GET (/reviews/best)` - Obtener todas las reviews ordenadas de mayor calificación a menor (query: productoId, query: proveedorId, query: categoriaProducto)
-- `GET (/reviews/worst)` - Obtener todas las reviews ordenadas de menor calificación a mayor (query: productoId, query: proveedorId, query: categoriaProducto)
-- `POST (/reviews)` - Registrar reseña para un producto específico (query: productoId)
-- `POST (/reviews/{reviewId})` - Responder reseña para un producto específico (Solo proveedor) (query: productoId)
-- `PATCH (/reviews/{reviewId})` - Modificar datos reseña
-- `PUT (/reviews/{reviewId})` - Modificar reseña
-- `DELETE (/reviews/{reviewId})` - Eliminar reseña 
+- `GET (/reviews)` - Obtener reseñas
+- `POST(/reviews)` - Crear reseña
+- `PATCH (/reviews/{reviewId})` - Modificar parciamente reseña
+- `PUT(/reviews/{reviewId})` - Modificar totalmente reseña
+- `DELETE (/reviews/{reviewId})` - Eliminar reseña
 
 ### Despacho
 
