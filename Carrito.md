@@ -23,6 +23,32 @@ Servicio para obtener el estado actual del carrito del usuario.
 
 ## DTOs
 
+## CartDTO
+
+DTO del carrito completo
+
+#### Campos
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| cartId | number | Sí | Identificador del carrito |
+| userId | number | Sí | Identificador del usuario |
+| items | CartItemDTO[] | Sí | Productos incluidos en el carrito |
+| totalItems |number | No | Cantidad de productos incluidos en el carrito |
+| totalPrice |number | No | Precio total por productos incluidos en el carrito |
+
+#### Ejemplo de Request Body
+
+```json
+{
+  "cartId": 1,
+  "userId": 1,
+  "items": [1, 2, 4, 7],
+  "totalItems": 4,
+  "totalPrice": 82990,
+}
+```
+
 ### AddCartItemDTO
 
 DTO para agregar un producto al carrito.
@@ -38,8 +64,8 @@ DTO para agregar un producto al carrito.
 
 ```json
 {
-  "itemId": 0402,
-  "quantity": 002,
+  "itemId": 2,
+  "quantity": 2,
 }
 ```
 
@@ -53,7 +79,7 @@ Hereda los campos de AddCartItemDTO
 
 ```json
 {
-  "quantity": 005,
+  "quantity": 5,
 }
 ```
 
@@ -75,7 +101,7 @@ DTO de un ítem tal como se devuelve en las respuestas.
 
 ```json
 {
-  "itemId": 0405,
+  "itemId": 5,
   "itemName": "Vino Los Portales",
   "unitPrice": 19990,
 
@@ -93,16 +119,16 @@ Obtener información del carrito
 ````json
 [
   {
-    "itemId": 0402,
+    "itemId": 2,
     "itemName": "Vino Los Portales",
     "unitPrice": 19990,
-    "quantity": 008,
+    "quantity": 8,
   },
   {
-    "itemId": 0404,
+    "itemId": 4,
     "itemName": "Vino Los Comensales",
     "unitPrice": 24990,
-    "quantity": 010,
+    "quantity": 10,
   }
 ]
 ````
@@ -116,8 +142,8 @@ Utiliza AddCartItemDTO.
 
 ````json
 {
-  "itemId": 0404,
-  "quantity": 002,
+  "itemId": 4,
+  "quantity": 2,
 }
 ````
 
@@ -125,10 +151,10 @@ Utiliza AddCartItemDTO.
 
 ````json
 {
-    "itemId": 0404,
+    "itemId": 4,
     "itemName": "Vino Los Comensales",
     "unitPrice": 24990,
-    "quantity": 002
+    "quantity": 2
 }
 ````
 ### Response — 400 Bad Request
@@ -157,7 +183,7 @@ Utiliza UpdateCartItemDTO.
 
 ````json
 {
-  "quantity": 002
+  "quantity": 2
 }
 ````
 
@@ -165,9 +191,118 @@ Utiliza UpdateCartItemDTO.
 
 ````json
 {
-  "itemId": 0404,
-  "nombre": "Esencial"
+  "itemId": 4,
+  "quantity": 2
 }
 ````
 
+### Response — 400 Bad Request
+
+El ID o los datos enviados no son válidos.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID o los datos del producto no son válidos."
+}
+````
+
+### Response — 404 Not Found
+
+El producto no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Producto no encontrado."
+}
+````
+
+## DELETE /cart/items/{itemId}
+
+Quitar un producto puntual del carrito
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|itemId |number |Sí	| Identificador único del producto|
+
+### Ejemplo de solicitud
+
+````html
+DELETE /cart/items/1
+````
+
+### Response — 204 No Content
+
+El producto fue eliminado correctamente.
+
+No se retorna un cuerpo en la respuesta.
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID del producto no es válido."
+}
+````
+
+### Response — 404 Not Found
+
+La suscripción no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Producto no encontrado."
+}
+````
+
+## DELETE /cart
+
+Vaciar carrito completo. Utiliza CartDTO.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|cartId |number |Sí	| Identificador único del carrito|
+
+### Ejemplo de solicitud
+
+````html
+DELETE /cart/1
+````
+
+### Response — 204 No Content
+
+El carrito fue eliminado correctamente.
+
+No se retorna un cuerpo en la respuesta.
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID del carrito no es válido."
+}
+````
+
+### Response — 404 Not Found
+
+El carrito no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Carrito no encontrado."
+}
+````
 
