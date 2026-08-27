@@ -29,7 +29,7 @@ Representa una reseña de un cliente específico
 
 ## DTOs
 
-### CreateReviewDTO
+### CreateResenaDTO
 
 DTO utilizado para crear una nueva reseña
 
@@ -122,7 +122,7 @@ Crea una nueva reseña
 
 ### Request Body
 
-Utiliza CreateReviewDTO.
+Utiliza CreateResenaDTO.
 
 ````json
 {
@@ -181,7 +181,7 @@ Actualiza parcialmente los datos de una suscripción existente.
 
 ### Request Body
 
-Utiliza UpdateReviewDTO. Todos los campos son opcionales.
+Utiliza UpdateResenaDTO. Todos los campos son opcionales.
 
 ````json
 {
