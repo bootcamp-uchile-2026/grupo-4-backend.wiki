@@ -39,7 +39,7 @@ Servicios relacionados con los usuarios del sistema, proveedores locales y sus d
 
 Servicios relacionados con el proceso de compra y gestión de pedidos.
 
-- Carrito
+- [Carrito](Carrito)
 - Ítems del carrito
 - Pedidos
 - Detalle de pedidos
