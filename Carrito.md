@@ -16,8 +16,8 @@ Servicio para obtener el estado actual del carrito del usuario.
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| productId | string | Identificador único del ítem |
-| productName | string | Nombre del producto |
+| itemId | number | Identificador único del ítem |
+| itemName | string | Nombre del producto |
 | unitPrice | number | Precio de una unidad del producto |
 | quantity | number | Cantidad de productos en el carro |
 
@@ -31,15 +31,15 @@ DTO para agregar un producto al carrito.
 
 | Campo | Tipo | Requerido | Descripción |
 |-------|------|-----------|-------------|
-| productId | number | Sí | Identificador del producto |
+| itemId | number | Sí | Identificador del producto |
 | quantity | number | Sí | Agregar producto |
 
 #### Ejemplo de Request Body
 
 ```json
 {
-  "productId": "0402",
-  "quantity": "002",
+  "itemId": 0402,
+  "quantity": 002,
 }
 ```
 
@@ -53,7 +53,7 @@ Hereda los campos de AddCartItemDTO
 
 ```json
 {
-  "quantity": "005",
+  "quantity": 005,
 }
 ```
 
@@ -65,8 +65,8 @@ DTO de un ítem tal como se devuelve en las respuestas.
 
 | Campo | Tipo | Requerido | Descripción |
 |-------|------|-----------|-------------|
-| productId | number | Sí | Identificador del producto |
-| productName | string | Sí | Nombre del producto |
+| itemId | number | Sí | Identificador del producto |
+| itemName | string | Sí | Nombre del producto |
 | unitPrice | number | No | Precio del producto |
 | quantity | number | No | Cantidad del producto |
 | subtotal | number | No | Cantidad total de los productos |
@@ -75,9 +75,99 @@ DTO de un ítem tal como se devuelve en las respuestas.
 
 ```json
 {
-  "productId": "0405",
-  "productName": "Vino Los Portales",
-  "unitPrice": "003",
+  "itemId": 0405,
+  "itemName": "Vino Los Portales",
+  "unitPrice": 19990,
 
 }
 ```
+
+# Endpoints detallados
+
+## GET /cart
+
+Obtener información del carrito
+
+### Response — 200 OK
+
+````json
+[
+  {
+    "itemId": 0402,
+    "itemName": "Vino Los Portales",
+    "unitPrice": 19990,
+    "quantity": 008,
+  },
+  {
+    "itemId": 0404,
+    "itemName": "Vino Los Comensales",
+    "unitPrice": 24990,
+    "quantity": 010,
+  }
+]
+````
+## POST /cart/items
+
+Agrega un producto al carrito
+
+### Request Body
+
+Utiliza AddCartItemDTO.
+
+````json
+{
+  "itemId": 0404,
+  "quantity": 002,
+}
+````
+
+### Response — 201 Created
+
+````json
+{
+    "itemId": 0404,
+    "itemName": "Vino Los Comensales",
+    "unitPrice": 24990,
+    "quantity": 002
+}
+````
+### Response — 400 Bad Request
+
+Los datos enviados no son válidos.
+
+````json
+{
+  "statusCode": 400,
+  "message": "Los datos de la compra no son válidos."
+}
+````
+## PUT /cart/items/{itemId}
+
+Cambio de la cantidad de un producto ya agregado
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|quantity   |number | Sí |Cantidad de items|
+
+### Request Body
+
+Utiliza UpdateCartItemDTO.
+
+````json
+{
+  "quantity": 002
+}
+````
+
+### Response — 200 OK
+
+````json
+{
+  "itemId": 0404,
+  "nombre": "Esencial"
+}
+````
+
+
