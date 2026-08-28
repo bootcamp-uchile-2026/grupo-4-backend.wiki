@@ -6,13 +6,12 @@ Permite consultar el carrito, agregar productos, actualizar cantidades, eliminar
 
 # Endpoints
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| `GET` | `/carrito` | Obtener información del carrito |
-| `POST` | `/carrito/items` | Agregar un producto al carrito |
-| `PUT` | `/carrito/items/{itemId}` | Actualizar la cantidad de un producto |
-| `DELETE` | `/carrito/items/{itemId}` | Eliminar un producto del carrito |
-| `DELETE` | `/carrito` | Vaciar el carrito completo |
+
+- GET /carrito - Obtener información del carrito 
+- POST /carrito/items - Agregar un producto al carrito 
+- PUT /carrito/items/{itemId} - Actualizar la cantidad de un producto 
+- DELETE /carrito/items/{itemId} -Eliminar un producto del carrito 
+- DELETE /carrito - Vaciar el carrito completo
 
 # Modelo
 
@@ -58,6 +57,7 @@ DTO utilizado para representar el carrito completo en las respuestas.
 
 ### Ejemplo
 
+````json
     {
       "cartId": 1,
       "userId": 1,
@@ -73,6 +73,7 @@ DTO utilizado para representar el carrito completo en las respuestas.
       "totalItems": 2,
       "totalPrice": 39980
     }
+````
 
 ## AddCartItemDto
 
@@ -87,10 +88,12 @@ DTO utilizado para agregar un producto al carrito.
 
 ### Ejemplo de Request Body
 
+````json
     {
       "itemId": 2,
       "quantity": 2
     }
+````
 
 ## UpdateCartItemDto
 
@@ -104,9 +107,11 @@ DTO utilizado para actualizar la cantidad de un producto que ya se encuentra en 
 
 ### Ejemplo de Request Body
 
+````json
     {
       "quantity": 5
     }
+````
 
 ## CartItemResponseDto
 
@@ -124,6 +129,7 @@ DTO utilizado para representar un producto dentro del carrito en las respuestas.
 
 ### Ejemplo
 
+````json
     {
       "itemId": 5,
       "itemName": "Vino Los Portales",
@@ -131,6 +137,7 @@ DTO utilizado para representar un producto dentro del carrito en las respuestas.
       "quantity": 2,
       "subtotal": 39980
     }
+````
 
 # Endpoints detallados
 
@@ -140,6 +147,7 @@ Obtiene el carrito actual del usuario.
 
 ### Response — 200 OK
 
+````json
     {
       "cartId": 1,
       "userId": 1,
@@ -162,6 +170,7 @@ Obtiene el carrito actual del usuario.
       "totalItems": 3,
       "totalPrice": 64970
     }
+````
 
 ---
 
@@ -173,13 +182,16 @@ Agrega un producto al carrito del usuario.
 
 Utiliza `AddCartItemDto`.
 
+````json
     {
       "itemId": 4,
       "quantity": 2
     }
+````
 
 ### Response — 201 Created
 
+````json
     {
       "itemId": 4,
       "itemName": "Vino Los Comensales",
@@ -187,24 +199,29 @@ Utiliza `AddCartItemDto`.
       "quantity": 2,
       "subtotal": 49980
     }
+````
 
 ### Response — 400 Bad Request
 
 Los datos enviados no son válidos.
 
+````json
     {
       "statusCode": 400,
       "message": "Los datos enviados no son válidos."
     }
+````
 
 ### Response — 404 Not Found
 
 El producto no existe.
 
+````json
     {
       "statusCode": 404,
       "message": "Producto no encontrado."
     }
+````
 
 ---
 
@@ -222,12 +239,15 @@ Actualiza la cantidad de un producto existente en el carrito.
 
 Utiliza `UpdateCartItemDto`.
 
+````json
     {
       "quantity": 2
     }
+````
 
 ### Response — 200 OK
 
+````json
     {
       "itemId": 4,
       "itemName": "Vino Los Comensales",
@@ -235,24 +255,29 @@ Utiliza `UpdateCartItemDto`.
       "quantity": 2,
       "subtotal": 49980
     }
+````
 
 ### Response — 400 Bad Request
 
 El ID o los datos enviados no son válidos.
 
+````json
     {
       "statusCode": 400,
       "message": "El ID o los datos del producto no son válidos."
     }
+````
 
 ### Response — 404 Not Found
 
 El producto no existe en el carrito.
 
+````json
     {
       "statusCode": 404,
       "message": "El producto no existe en el carrito."
     }
+````
 
 ---
 
@@ -268,7 +293,9 @@ Elimina un producto específico del carrito.
 
 ### Ejemplo de solicitud
 
+````http
     DELETE /carrito/items/1
+````
 
 ### Response — 204 No Content
 
@@ -280,19 +307,23 @@ No se retorna un cuerpo en la respuesta.
 
 El ID proporcionado no es válido.
 
+````json
     {
       "statusCode": 400,
       "message": "El ID del producto no es válido."
     }
+````
 
 ### Response — 404 Not Found
 
 El producto no existe en el carrito.
 
+````json
     {
       "statusCode": 404,
       "message": "El producto no existe en el carrito."
     }
+````
 
 ---
 
@@ -312,7 +343,9 @@ No se retorna un cuerpo en la respuesta.
 
 El carrito no existe.
 
+````json
     {
       "statusCode": 404,
       "message": "Carrito no encontrado."
     }
+````
