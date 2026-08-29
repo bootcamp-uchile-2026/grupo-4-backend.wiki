@@ -41,7 +41,7 @@ Servicios relacionados con el proceso de compra y gestión de pedidos.
 
 - [Carrito](Carrito)
 - Ítems del carrito
-- Pedidos
+- [Pedidos](Pedidos)
 - Detalle de pedidos
 - Estados de pedidos
 - Historial de pedidos
