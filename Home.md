@@ -77,7 +77,7 @@ Servicios relacionados con la interacción de los usuarios y su relación con el
 
 Servicios relacionados con la gestión y seguimiento del despacho de los pedidos.
 
-- [Despacho](Despacho)
+- Despacho
 - Métodos de entrega
 - Tiempo de entrega
 - Seguimiento de despacho
@@ -108,15 +108,15 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Productos | 🟢 OK |
 | Categorías | 🟢 OK |
 | Favoritos | 🟡 En desarrollo |
-| Stock | 🟡 En desarrollo |
+| Stock | 🟢 OK |
 | Usuarios | 🟢 OK |
 | Proveedores | 🟢 OK |
 | Direcciones | 🟢 OK |
 | Perfil de usuario | 🟡 En desarrollo |
 | Tarjetas | 🟡 En desarrollo |
-| Carrito | 🟡 En desarrollo |
+| Carrito | 🟢 OK |
 | Ítems del carrito | 🟡 En desarrollo |
-| Pedidos | 🟡 En desarrollo |
+| Pedidos | 🟢 OK |
 | Detalle de pedidos | 🟡 En desarrollo |
 | Estados de pedidos | 🟡 En desarrollo |
 | Historial de pedidos | 🟡 En desarrollo |
@@ -131,7 +131,7 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Recuperación de contraseña | 🟡 En desarrollo |
 | Verificación de correo electrónico | 🟡 En desarrollo |
 | Suscripciones | 🟢 OK |
-| Reseñas | 🟡 En desarrollo |
+| Reseñas | 🟢 OK |
 | Despacho | 🟡 En desarrollo |
 | Métodos de entrega | 🟡 En desarrollo |
 | Tiempo de entrega | 🟡 En desarrollo |
