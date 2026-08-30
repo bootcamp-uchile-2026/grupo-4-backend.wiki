@@ -132,7 +132,7 @@ La siguiente tabla muestra la relación entre las secciones del Sitemap, las fun
 
 ## Organización de la API
 
-La API está organizada en servicios independientes según el dominio funcional del ecommerce.
+La API está organizada en dominios funcionales, los cuales agrupan los distintos servicios del ecommerce.
 
 | Dominio | Servicios |
 |---|---|
