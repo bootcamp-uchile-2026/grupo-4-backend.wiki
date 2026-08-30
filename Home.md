@@ -84,6 +84,52 @@ Servicios relacionados con la gestión y seguimiento del despacho de los pedidos
 
 ---
 
+## Relación con el Sitemap y Wireframes
+
+La definición de los dominios y servicios del backend se realizó considerando el Sitemap general del proyecto y el nivel de detalle presente en los wireframes.
+
+El Sitemap representa la estructura general de navegación, mientras que los wireframes detallan las funcionalidades asociadas a cada sección. Por este motivo, algunas funcionalidades del backend pueden no aparecer explícitamente en el Sitemap, pero sí estar representadas en los wireframes.
+
+La siguiente tabla muestra la relación entre las secciones del Sitemap, las funcionalidades identificadas, los dominios del backend y los servicios correspondientes.
+
+| Sección del Sitemap | Funcionalidad | Dominio | Servicio |
+|---------------------|---------------|---------|----------|
+| Productos | Catálogo (Lista de productos) | Catálogo | Productos |
+| Productos | Catálogo (Lista de productos) | Catálogo | Categorías |
+| Productos | Catálogo (Lista de productos) | Catálogo | Stock |
+| Productos | Detalle del producto | Catálogo | Productos |
+| Productos | Reseñas del producto | Comunidad y fidelización | Reseñas |
+| Historias | Productores | Usuarios y proveedores | Proveedores |
+| Historias | Perfil de cada productor | Usuarios y proveedores | Proveedores |
+| Suscripción | Planes | Comunidad y fidelización | Suscripciones |
+| Cuenta | Mis datos | Autenticación y cuenta | Usuarios |
+| Cuenta | Mis datos (Direcciones) | Usuarios y proveedores | Direcciones |
+| Cuenta | Mis pedidos | Carrito y pedidos | Pedidos |
+| Cuenta | Mis pedidos | Carrito y pedidos | Detalle de pedidos |
+| Cuenta | Mis pedidos | Carrito y pedidos | Estados de pedidos |
+| Cuenta | Mis pedidos | Carrito y pedidos | Historial de pedidos |
+| Cuenta | Mi suscripción | Comunidad y fidelización | Suscripciones |
+| Cuenta | Favoritos | Catálogo | Favoritos |
+| Cuenta | Tarjetas | Usuarios y proveedores | Tarjetas |
+| Cuenta | Autenticación | Autenticación y cuenta | Autenticación |
+| Cuenta | Registro | Autenticación y cuenta | Registro |
+| Cuenta | Recuperación de contraseña | Autenticación y cuenta | Recuperación de contraseña |
+| Cuenta | Verificación de correo electrónico | Autenticación y cuenta | Verificación de correo electrónico |
+| Carrito | Carrito | Carrito y pedidos | Carrito |
+| Carrito | Carrito | Carrito y pedidos | Ítems del carrito |
+| Carrito | Checkout | Checkout | Checkout |
+| Carrito | Checkout | Checkout | Datos de despacho |
+| Carrito | Checkout | Checkout | Métodos de entrega |
+| Carrito | Checkout | Checkout | Tiempo de entrega |
+| Carrito | Checkout | Checkout | Datos de facturación |
+| Carrito | Checkout | Checkout | Métodos de pago |
+| Carrito | Compra exitosa | Checkout | Confirmación de compra |
+| Ayuda | Envíos | Logística | Despacho |
+| Ayuda | Envíos | Logística | Seguimiento de despacho |
+| Ayuda | Envíos | Logística | Zonas de despacho |
+
+---
+
 ## Organización de la API
 
 La API está organizada en servicios independientes según el dominio funcional del ecommerce.
