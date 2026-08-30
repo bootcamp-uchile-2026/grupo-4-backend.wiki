@@ -326,13 +326,12 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `PATCH /categorias/{id}` - Actualizar categoría
 - `DELETE /categorias/{id}` - Eliminar categoría
 
-### Direcciones
+### Stock
 
-- `GET /direcciones` - Obtener lista de direcciones
-- `GET /direcciones/{id}` - Obtener dirección por ID
-- `POST /direcciones` - Crear dirección
-- `PATCH /direcciones/{id}` - Actualizar dirección
-- `DELETE /direcciones/{id}` - Eliminar dirección
+- `GET /stock/{productoId}` - Obtener stock de un producto
+- `POST /stock` - Crear registro de stock
+- `PATCH /stock/{productoId}` - Actualizar stock de un producto
+- `DELETE /stock/{productoId}` - Eliminar registro de stock
 
 ### Usuarios
 
@@ -350,18 +349,44 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `PATCH /proveedores/{id}` - Actualizar proveedor
 - `DELETE /proveedores/{id}` - Eliminar proveedor
 
-### Carrito y Pedidos
+### Direcciones
 
-- `GET /cart` - Obtener carrito actual del usuario
-- `POST /cart/items` - Agregar producto al carrito
-- `PUT /cart/items/{itemId}` - Actualizar cantidad de un ítem
-- `DELETE /cart/items/{itemId}` - Eliminar ítem del carrito
-- `DELETE /cart` - Vaciar carrito completo
-- `GET /orders` - Listar pedidos del usuario
-- `GET /orders/{orderId}` - Ver detalle de un pedido
-- `POST /orders` - Crear pedido
-- `PATCH /orders/{orderId}/cancel` - Cancelar un pedido
-- `GET /orders/{orderId}/status` - Consultar estado del pedido
+- `GET /direcciones` - Obtener lista de direcciones
+- `GET /direcciones/{id}` - Obtener dirección por ID
+- `POST /direcciones` - Crear dirección
+- `PATCH /direcciones/{id}` - Actualizar dirección
+- `DELETE /direcciones/{id}` - Eliminar dirección
+
+### Carrito
+
+- `GET /carrito` - Obtener información del carrito
+- `POST /carrito/items` - Agregar un producto al carrito
+- `PUT /carrito/items/{itemId}` - Actualizar la cantidad de un producto
+- `DELETE /carrito/items/{itemId}` - Eliminar un producto del carrito
+- `DELETE /carrito` - Vaciar el carrito completo
+
+### Pedidos
+
+- `GET /pedidos` - Obtener lista de pedidos
+- `GET /pedidos/{id}` - Obtener pedido por ID
+- `POST /pedidos` - Crear pedido
+- `PATCH /pedidos/{id}/estado` - Actualizar estado del pedido
+
+### Reseñas
+
+- `GET /reviews` - Obtener reseñas
+- `POST /reviews` - Crear reseña
+- `PATCH /reviews/{reviewId}` - Modificar parcialmente una reseña
+- `PUT /reviews/{reviewId}` - Modificar totalmente una reseña
+- `DELETE /reviews/{reviewId}` - Eliminar reseña
+
+### Suscripciones
+
+- `GET /subscriptions` - Obtener suscripciones
+- `POST /subscriptions` - Crear suscripción
+- `PATCH /subscriptions/{id}` - Modificar suscripción
+- `PUT /subscriptions/{id}` - Modificar datos de suscripción
+- `DELETE /subscriptions/{id}` - Deshabilitar suscripción
 
 ### Checkout
 
@@ -391,22 +416,6 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `POST /auth/register` - Crear nueva cuenta de usuario
 - `POST /auth/verify-email` - Verificar email con token
 - `POST /auth/resend-verification` - Reenviar email de verificación
-
-### Suscripciones
-
-- `GET (/subscriptions)` - Obtener suscripciones
-- `POST(/subscriptions)` - Crear suscripción
-- `PATCH (/subscriptions/{id})` - Modificar suscripción
-- `PUT(/subscriptions/{id})` - Modificar datos de suscripción
-- `DELETE (/subscriptions/{id})` - Deshabilitar suscripción
-
-### Reseñas
-
-- `GET (/reviews)` - Obtener reseñas
-- `POST(/reviews)` - Crear reseña
-- `PATCH (/reviews/{reviewId})` - Modificar parciamente reseña
-- `PUT(/reviews/{reviewId})` - Modificar totalmente reseña
-- `DELETE (/reviews/{reviewId})` - Eliminar reseña
 
 ### Despacho
 
