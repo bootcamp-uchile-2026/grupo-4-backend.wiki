@@ -32,7 +32,6 @@ Servicios relacionados con los usuarios del sistema, proveedores locales y sus d
 - [Usuarios](Usuarios)
 - [Proveedores](Proveedores)
 - [Direcciones](Direcciones)
-- Perfil de usuario
 - Tarjetas
 
 ### Carrito y pedidos
@@ -92,7 +91,7 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Dominio | Servicios |
 |---|---|
 | Catálogo | Productos, Categorías, Favoritos, Stock |
-| Usuarios y proveedores | Usuarios, Proveedores, Direcciones, Perfil de usuario, Tarjetas |
+| Usuarios y proveedores | Usuarios, Proveedores, Direcciones, Tarjetas |
 | Carrito y pedidos | Carrito, Ítems del carrito, Pedidos, Detalle de pedidos, Estados de pedidos, Historial de pedidos |
 | Checkout | Checkout, Datos de despacho, Datos de facturación, Métodos de pago, Confirmación de compra |
 | Autenticación y cuenta | Autenticación, Cuenta, Registro, Recuperación de contraseña, Verificación de correo electrónico |
@@ -112,7 +111,6 @@ La API está organizada en servicios independientes según el dominio funcional 
 | Usuarios | 🟢 OK |
 | Proveedores | 🟢 OK |
 | Direcciones | 🟢 OK |
-| Perfil de usuario | 🟡 En desarrollo |
 | Tarjetas | 🟡 En desarrollo |
 | Carrito | 🟢 OK |
 | Ítems del carrito | 🟡 En desarrollo |
