@@ -374,19 +374,19 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 
 ### Reseñas
 
-- `GET /reviews` - Obtener reseñas
-- `POST /reviews` - Crear reseña
-- `PATCH /reviews/{reviewId}` - Modificar parcialmente una reseña
-- `PUT /reviews/{reviewId}` - Modificar totalmente una reseña
-- `DELETE /reviews/{reviewId}` - Eliminar reseña
+- `GET /resenas` - Obtener reseñas
+- `POST /resenas` - Crear reseña
+- `PATCH /resenas/{id}` - Modificar parcialmente una reseña
+- `PUT /resenas/{id}` - Modificar totalmente una reseña
+- `DELETE /resenas/{id}` - Eliminar reseña
 
 ### Suscripciones
 
-- `GET /subscriptions` - Obtener suscripciones
-- `POST /subscriptions` - Crear suscripción
-- `PATCH /subscriptions/{id}` - Modificar suscripción
-- `PUT /subscriptions/{id}` - Modificar datos de suscripción
-- `DELETE /subscriptions/{id}` - Deshabilitar suscripción
+- `GET /suscripciones` - Obtener suscripciones
+- `POST /suscripciones` - Crear suscripción
+- `PATCH /suscripciones/{id}` - Modificar suscripción
+- `PUT /suscripciones/{id}` - Modificar datos de suscripción
+- `DELETE /suscripciones/{id}` - Deshabilitar suscripción
 
 ### Checkout
 
