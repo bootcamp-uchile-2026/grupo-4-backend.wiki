@@ -6,11 +6,11 @@ El servicio permite ingresar, modificar y eliminar las reseñas de los clientes.
 
 # Endpoints
 
-- `GET (/reviews)` - Obtener reseñas
-- `POST(/reviews)` - Crear reseña
-- `PATCH (/reviews/{reviewId})` - Modificar parciamente reseña
-- `PUT(/reviews/{reviewId})` - Modificar totalmente reseña
-- `DELETE (/reviews/{reviewId})` - Eliminar reseña
+- `GET (/resenas)` - Obtener reseñas
+- `POST(/resenas)` - Crear reseña
+- `PATCH (/resenas/{resenaId})` - Modificar parcialmente reseña
+- `PUT(/resenas/{resenaId})` - Modificar totalmente reseña
+- `DELETE (/resenas/{resenaId})` - Eliminar reseña
 
 # Modelo
 
@@ -74,7 +74,7 @@ Hereda los campos de CreateResenaDTO, pero todos son opcionales.
 
 # Endpoints detallados
 
-## GET /reviews
+## GET /resenas
 
 Obtiene la lista de suscripciones, opcionalmente filtrado por parámetros categoriaProducto, productoId, proveedorId e id.
 
@@ -90,7 +90,7 @@ Obtiene la lista de suscripciones, opcionalmente filtrado por parámetros catego
 ### Ejemplo de solicitud
 
 ````html
-GET /reviews?productoId=1
+GET /resenas?productoId=1
 ````
 
 ### Response — 200 OK
@@ -116,7 +116,7 @@ GET /reviews?productoId=1
 ]
 ````
 
-## POST /reviews
+## POST /resenas
 
 Crea una nueva reseña
 
@@ -169,7 +169,7 @@ Ya existe una suscripción con el nombre y/o productos indicados.
 }
 ````
 
-## PATCH /reviews/{id}
+## PATCH /resenas/{id}
 
 Actualiza parcialmente los datos de una suscripción existente.
 
@@ -238,7 +238,7 @@ Ya existe una Suscripción con el nombre indicado.
 }
 ````
 
-## DELETE /reviews/{id}
+## DELETE /resenas/{id}
 
 Elimina la reseña
 
@@ -251,7 +251,7 @@ Elimina la reseña
 ### Ejemplo de solicitud
 
 ````html
-DELETE /reviews/1
+DELETE /resenas/1
 ````
 
 ### Response — 204 No Content
