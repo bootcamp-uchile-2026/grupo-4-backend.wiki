@@ -24,7 +24,7 @@ Representa una suscripción disponible para clientes
 |descripcion |string | Descripción de la suscripción|
 |nombre	|string | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
-|productos |number[] | Productos incluidos en la suscripción|
+|productosId |number[] | Id de productos incluidos en la suscripción|
 |activa |boolean | Estado de suscripción|
 
 ## DTOs
@@ -39,8 +39,8 @@ DTO utilizado para crear una nueva suscripción
 |-------|-----:|----------:|------------|
 |descripcion |string |si | Descripción de la suscripción|
 |nombre	|string|si | Nombre de la suscripción|
-|precio |number | Precio de la suscripción|
-|productos |number[]|si | Productos incluidos en la suscripción|
+|precio |number |si | Precio de la suscripción|
+|productosId |number[]|si | Id de productos incluidos en la suscripción|
 
 #### Ejemplo de Request Body
 
@@ -49,7 +49,7 @@ DTO utilizado para crear una nueva suscripción
   "descripcion": "Esta nueva caja satisfacerá...",
   "nombre": "Básico",
   "precio": 19990,
-  "productos": [1,7,4,10,20]
+  "productosId": [1,7,4,10,20]
 }
 ````
 
@@ -97,7 +97,7 @@ GET /suscripciones?activa=true
     "descripcion": "descripción test 01",
     "nombre": "Básico",
     "precio": 19990,
-    "productos":[**AGREGAR PRODUCTOS**],
+    "productosId":[1,2,3,4,5],
     "activa": true
   },
   {
@@ -105,7 +105,7 @@ GET /suscripciones?activa=true
     "descripcion": "descripción test 02",
     "nombre": "Equilibrado",
     "precio": 39990,
-    "productos":[**AGREGAR PRODUCTOS**],
+    "productosId":[1,2,3,4,5],
     "activa": true
   }
 ]
@@ -124,7 +124,7 @@ Utiliza CreateSuscripcionDTO.
   "descripcion": "Esta nueva caja satisfacerá...",
   "nombre": "Básico",
   "precio": 19990,
-  "productos": [1,7,4,10,20]
+  "productosId": [1,7,4,10,20]
 }
 ````
 
@@ -136,7 +136,7 @@ Utiliza CreateSuscripcionDTO.
   "descripcion": "Esta nueva caja satisfacerá...",
   "nombre": "Básico",
   "precio": 19990,
-  "productos": [1,7,4,10,20],
+  "productosId": [1,7,4,10,20],
   "activa": true
 }
 ````
@@ -191,7 +191,7 @@ Utiliza UpdateSuscripcionDTO. Todos los campos son opcionales.
   "descripcion": "Esta nueva caja satisfacerá...",
   "nombre": "Esencial",
   "precio": 19990,
-  "productos": [1,7,4,10,20],
+  "productosId": [1,7,4,10,20],
   "activa": true
 }
 ````
@@ -203,7 +203,7 @@ El id o los datos enviados no son válidos.
 ````json
 {
   "statusCode": 400,
-  "message": "El ID o los datos de la Suscripción no son válidos."
+  "message": "El id o los datos de la suscripción no son válidos."
 }
 ````
 
@@ -220,7 +220,7 @@ La suscripción no existe.
 
 ### Response — 409 Conflict
 
-Ya existe una Suscripción con el nombre indicado.
+Ya existe una suscripción con el nombre indicado.
 
 ````json
 {
@@ -247,7 +247,7 @@ DELETE /suscripciones/1
 
 ### Response — 204 No Content
 
-La suscripción fue eliminada correctamente.
+La suscripción fue deshabilitada correctamente.
 
 No se retorna un cuerpo en la respuesta.
 
