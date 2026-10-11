@@ -6,11 +6,11 @@ El servicio permite ingresar, consultar, modificar y eliminar suscripciones de l
 
 # Endpoints
 
-- `GET (/subscriptions)` - Obtener suscripciones
-- `POST(/subscriptions)` - Crear suscripción
-- `PATCH (/subscriptions/{id})` - Modificar suscripción
-- `PUT(/subscriptions/{id})` - Modificar datos de suscripción
-- `DELETE (/subscriptions/{id})` - Deshabilitar suscripción
+- `GET (/suscripciones)` - Obtener suscripciones
+- `POST(/suscripciones)` - Crear suscripción
+- `PATCH (/suscripciones/{suscripcionId})` - Modificar suscripción
+- `PUT(/suscripciones/{suscripcionId})` - Modificar datos de suscripción
+- `DELETE (/suscripciones/{suscripcionId})` - Deshabilitar suscripción
 
 # Modelo
 
@@ -20,7 +20,7 @@ Representa una suscripción disponible para clientes
 
 | Campo | Tipo | Descripción|
 |-------|-----:|------------|
-|id	    |number| Identificador único de la suscripción|
+|suscripcionId|number| Identificador único de la suscripción|
 |descripcion |string | Descripción de la suscripción|
 |nombre	|string | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
@@ -71,7 +71,7 @@ Hereda los campos de CreateSuscripcionDTO, pero todos son opcionales.
 
 # Endpoints detallados
 
-## GET /subscriptions
+## GET /suscripciones
 
 Obtiene la lista de suscripciones, opcionalmente filtrado por activa y/o por id.
 
@@ -85,7 +85,7 @@ Obtiene la lista de suscripciones, opcionalmente filtrado por activa y/o por id.
 ### Ejemplo de solicitud
 
 ````html
-GET /subscriptions?activa=true
+GET /suscripciones?activa=true
 ````
 
 ### Response — 200 OK
@@ -111,13 +111,13 @@ GET /subscriptions?activa=true
 ]
 ````
 
-## POST /subscriptions
+## POST /suscripciones
 
 Crea una nueva suscripción
 
 ### Request Body
 
-Utiliza CreateSubscriptionDTO.
+Utiliza CreateSuscripcionDTO.
 
 ````json
 {
@@ -163,7 +163,7 @@ Ya existe una suscripción con el nombre y/o productos indicados.
 }
 ````
 
-## PATCH /subscription/{id}
+## PATCH /suscripciones/{id}
 
 Actualiza parcialmente los datos de una suscripción existente.
 
@@ -175,7 +175,7 @@ Actualiza parcialmente los datos de una suscripción existente.
 
 ### Request Body
 
-Utiliza UpdateSubscriptionDTO. Todos los campos son opcionales.
+Utiliza UpdateSuscripcionDTO. Todos los campos son opcionales.
 
 ````json
 {
@@ -229,7 +229,7 @@ Ya existe una Suscripción con el nombre indicado.
 }
 ````
 
-## DELETE /subscriptions/{id}
+## DELETE /suscripciones/{id}
 
 Deshabilita la suscripción
 
@@ -242,7 +242,7 @@ Deshabilita la suscripción
 ### Ejemplo de solicitud
 
 ````html
-DELETE /subscriptions/1
+DELETE /suscripciones/1
 ````
 
 ### Response — 204 No Content
