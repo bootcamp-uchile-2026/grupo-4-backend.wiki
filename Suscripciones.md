@@ -8,9 +8,9 @@ El servicio permite ingresar, consultar, modificar y eliminar suscripciones de l
 
 - `GET (/suscripciones)` - Obtener suscripciones
 - `POST(/suscripciones)` - Crear suscripción
-- `PATCH (/suscripciones/{suscripcionId})` - Modificar suscripción
-- `PUT(/suscripciones/{suscripcionId})` - Modificar datos de suscripción
-- `DELETE (/suscripciones/{suscripcionId})` - Deshabilitar suscripción
+- `PATCH (/suscripciones/{id})` - Modificar suscripción
+- `PUT(/suscripciones/{id})` - Modificar datos de suscripción
+- `DELETE (/suscripciones/{id})` - Deshabilitar suscripción
 
 # Modelo
 
@@ -20,7 +20,7 @@ Representa una suscripción disponible para clientes
 
 | Campo | Tipo | Descripción|
 |-------|-----:|------------|
-|suscripcionId|number| Identificador único de la suscripción|
+|id|number| Identificador único de la suscripción|
 |descripcion |string | Descripción de la suscripción|
 |nombre	|string | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
@@ -198,7 +198,7 @@ Utiliza UpdateSuscripcionDTO. Todos los campos son opcionales.
 
 ### Response — 400 Bad Request
 
-El ID o los datos enviados no son válidos.
+El id o los datos enviados no son válidos.
 
 ````json
 {
@@ -258,7 +258,7 @@ El ID proporcionado no es válido.
 ````json
 {
   "statusCode": 400,
-  "message": "El ID de la suscripción no es válido."
+  "message": "El id de la suscripción no es válido."
 }
 ````
 
