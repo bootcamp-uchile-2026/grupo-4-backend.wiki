@@ -8,9 +8,9 @@ El servicio permite ingresar, modificar y eliminar las reseñas de los clientes.
 
 - `GET (/resenas)` - Obtener reseñas
 - `POST(/resenas)` - Crear reseña
-- `PATCH (/resenas/{resenaId})` - Modificar parcialmente reseña
-- `PUT(/resenas/{resenaId})` - Modificar totalmente reseña
-- `DELETE (/resenas/{resenaId})` - Eliminar reseña
+- `PATCH (/resenas/{id})` - Modificar parcialmente reseña
+- `PUT(/resenas/{id})` - Modificar totalmente reseña
+- `DELETE (/resenas/{id})` - Eliminar reseña
 
 # Modelo
 
@@ -35,8 +35,8 @@ DTO utilizado para crear una nueva reseña
 
 #### Campos
 
-| Campo | Tipo | Requerido | Descripción|
-|-------|-----:|----------:|------------|
+| Campo | Tipo | Descripción|
+|-------|-----:|------------|
 |clienteId |number | Identificador único del cliente|
 |productoId |number | Identificador único del producto|
 |titulo|string | Título de la reseña|
@@ -76,7 +76,7 @@ Hereda los campos de CreateResenaDTO, pero todos son opcionales.
 
 ## GET /resenas
 
-Obtiene la lista de suscripciones, opcionalmente filtrado por parámetros categoriaProducto, productoId, proveedorId e id.
+Obtiene la lista de reseñas, opcionalmente filtrado por parámetros categoriaProducto, productoId, proveedorId e id.
 
 ### Query Parameters
 
@@ -160,18 +160,18 @@ Los datos enviados no son válidos.
 
 ### Response — 409 Conflict
 
-Ya existe una suscripción con el nombre y/o productos indicados.
+Ya existe una reseña con el nombre y/o productos indicados.
 
 ````json
 {
   "statusCode": 409,
-  "message": "Ya existe una suscripción con el nombre y/o productos indicados"
+  "message": "Ya existe una reseña con el nombre y/o productos indicados"
 }
 ````
 
 ## PATCH /resenas/{id}
 
-Actualiza parcialmente los datos de una suscripción existente.
+Actualiza parcialmente los datos de una reseña existente.
 
 ### Path Parameters
 
@@ -207,7 +207,7 @@ Utiliza UpdateResenaDTO. Todos los campos son opcionales.
 
 ### Response — 400 Bad Request
 
-El ID o los datos enviados no son válidos.
+El id o los datos enviados no son válidos.
 
 ````json
 {
@@ -218,7 +218,7 @@ El ID o los datos enviados no son válidos.
 
 ### Response — 404 Not Found
 
-La suscripción no existe.
+La reseña no existe.
 
 ````json
 {
@@ -234,7 +234,7 @@ Ya existe una Suscripción con el nombre indicado.
 ````json
 {
   "statusCode": 409,
-  "message": "Ya existe una suscripción con el nombre indicado."
+  "message": "Ya existe una reseña con el nombre indicado."
 }
 ````
 
@@ -267,7 +267,7 @@ El ID proporcionado no es válido.
 ````json
 {
   "statusCode": 400,
-  "message": "El ID de la suscripción no es válido."
+  "message": "El ID de la reseña no es válido."
 }
 ````
 
