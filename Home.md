@@ -226,7 +226,7 @@ Ejemplos:
 
 ### Pull Requests
 
-Una vez finalizado el desarrollo de una funcionalidad, se crea un Pull Request desde la rama `feature/*` correspondiente hacia `main`.
+Una vez finalizado el desarrollo de una funcionalidad, se crea un Pull Request desde la rama `feature/*` correspondiente hacia `develop`.
 
 Los cambios deben ser revisados antes de realizar el merge.
 
