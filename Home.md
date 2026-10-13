@@ -49,7 +49,7 @@ Servicios relacionados con el proceso de compra y gestión de pedidos.
 
 Servicios relacionados con el proceso de finalización de compra.
 
-- Checkout
+- [Checkout](Checkout)
 - Datos de despacho
 - Datos de facturación
 - Métodos de pago
