@@ -27,8 +27,7 @@ Representa un proveedor de productos artesanales dentro del sistema.
 | telefono | string | Número de teléfono del proveedor |
 | password | string | Contraseña utilizada para la autenticación del proveedor |
 
-> **Seguridad:** `password` forma parte del modelo de entrada, pero no se expone en `ProveedorResponseDto`. En una implementación con persistencia, las contraseñas deben almacenarse mediante hashing seguro, nunca en texto plano.
-
+> **Seguridad:** `password` forma parte del modelo de entrada, pero no se expone en `ProveedorResponseDto`.
 ## DTOs
 
 ### CreateProveedorDto
