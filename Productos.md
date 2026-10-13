@@ -6,7 +6,7 @@ El servicio permite consultar, crear, actualizar y eliminar productos, además d
 
 ---
 
-# Endpoints
+## Endpoints
 - GET /productos - Obtener lista de productos con filtros opcionales
 - GET /productos/top-ventas - Obtener productos más vendidos
 - GET /productos/{id} - Obtener producto por ID
@@ -16,13 +16,13 @@ El servicio permite consultar, crear, actualizar y eliminar productos, además d
 
 ---
 
-# Modelo
-## Producto
+## Modelo
+### Producto
 
 Representa un producto disponible en el catálogo del ecommerce.
 
 | Campo | Tipo | Descripción |
-|--------|-----:|-------------
+|---|---|---|
 |id	|number	|Identificador único del producto|
 |nombre|	string	|Nombre del producto|
 |descripcion	|string	|Descripción del producto|
@@ -40,8 +40,8 @@ Representa un producto disponible en el catálogo del ecommerce.
 |favorito	|boolean	|Indica si el producto está marcado como favorito|
 
 
-## Enum
-### TipoConservacion
+### Enumeraciones
+#### TipoConservacion
 
 Define las condiciones de conservación requeridas por el producto.
 
@@ -51,7 +51,7 @@ Valores disponibles:
 - Refrigerado
 - Congelado
 
-```json
+```typescript
 enum TipoConservacion {
   AMBIENTE = 'Ambiente',
   REFRIGERADO = 'Refrigerado',
@@ -61,26 +61,28 @@ enum TipoConservacion {
 ## DTOs
 ### CreateProductoDto
 
-DTO utilizado para crear un nuevo producto.
+DTO utilizado para crear un nuevo producto. Los campos opcionales pueden omitirse en la solicitud.
+
+Validaciones definidas: nombre, descripción e ingredientes deben ser textos no vacíos ni compuestos solo por espacios; `categoriaId` y `proveedorId` deben ser enteros mayores o iguales a 1; `precio` debe ser un entero mayor o igual a 0; `descuento`, si se proporciona, debe ser un entero entre 0 y 100; `fechaVencimiento`, si se proporciona, debe ser una fecha válida; `imagen`, si se proporciona, debe ser una URL válida; `tipoConservacion` debe pertenecer a la enumeración correspondiente.
 
 #### Campos
 
 | Campo | Tipo | Requerido | Descripción |
-|-------|-----:|----------:|-------------|
+|---|---|---|---|
 |nombre	|string	|Sí	|Nombre del producto|
 |descripcion|	string|	Sí|	Descripción del producto|
 |ingredientes|	string|	Sí|	Ingredientes del producto|
-|valorNutricional|	string	|Sí	|Información nutricional|
+|valorNutricional|	string	|No	|Información nutricional|
 |categoriaId|	number|	Sí	|ID de la categoría|
 |proveedorId|	number|	Sí	|ID del proveedor|
 |precio	|number|	Sí|	Precio del producto|
-|fechaVencimiento|	Date|	Sí	|Fecha de vencimiento|
-|descuento|	number|	Sí|	Porcentaje de descuento|
-|imagen|	string|	Sí|	URL de la imagen|
+|fechaVencimiento|	Date|	No	|Fecha de vencimiento|
+|descuento|	number|	No|	Porcentaje de descuento|
+|imagen|	string|	No|	URL de la imagen|
 |tipoConservacion|	TipoConservacion|	Sí|	Tipo de conservación|
 
 #### Ejemplo de Request Body
-````json
+```json
 {
   "nombre": "Mermelada de frutilla",
   "descripcion": "Mermelada artesanal elaborada con frutillas.",
@@ -94,7 +96,7 @@ DTO utilizado para crear un nuevo producto.
   "imagen": "https://ejemplo.com/mermelada.jpg",
   "tipoConservacion": "Refrigerado"
 }
-````
+```
 
 ### UpdateProductoDto
 
@@ -106,19 +108,19 @@ Esto permite modificar solamente los campos necesarios.
 
 #### Ejemplo de Request Body
 
-````json
+```json
 {
   "precio": 6490,
   "descuento": 15
 }
-````
+```
 
 ### ProductoQueryDto
 
-DTO utilizado para filtrar productos.
+DTO utilizado para definir los parámetros opcionales de búsqueda de productos. `categoriaId` y `proveedorId` deben ser enteros mayores o iguales a 1; `precioMin` y `precioMax` deben ser enteros mayores o iguales a 0; `tipoConservacion` debe corresponder a un valor del enum; `tieneDescuento` acepta `true` o `false`; `nombre` debe ser texto y no contener exclusivamente espacios.
 
 | Campo | Tipo | Requerido | Descripción |
-|-------|-----:|----------:|-------------|
+|---|---|---|---|
 |nombre	     |string	|No	|Busca productos cuyo nombre contenga el texto indicado|
 |categoriaId     |number	|No	|Filtra por categoría|
 |proveedorId     |number	|No	|Filtra por proveedor|
@@ -131,7 +133,7 @@ DTO utilizado para filtrar productos.
 
 DTO utilizado para representar la respuesta de los endpoints de Productos.
 
-````json
+```json
 {
   "id": 1,
   "nombre": "Mermelada de frutilla",
@@ -149,11 +151,11 @@ DTO utilizado para representar la respuesta de los endpoints de Productos.
   "valoracion": 4.8,
   "favorito": false
 }
-````
+```
 
 ---
 
-# Endpoints detallados
+## Endpoints detallados
 
 ## GET /productos
 
@@ -173,12 +175,12 @@ Todos los parámetros son opcionales.
 
 ### Ejemplo de solicitud
 
-````http
+```http
 GET /productos?nombre=Mermelada&categoriaId=1&precioMax=10000
-````
+```
 
 ### Response — 200 OK
-````json
+```json
 [
   {
     "id": 1,
@@ -198,18 +200,18 @@ GET /productos?nombre=Mermelada&categoriaId=1&precioMax=10000
     "favorito": false
   }
 ]
-````
+```
 
 ### Response — 400 Bad Request
 
 Se produce cuando los parámetros de búsqueda no son válidos.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "Los parámetros de búsqueda no son válidos."
 }
-````
+```
 
 ## GET /productos/top-ventas
 
@@ -219,21 +221,21 @@ Obtiene los productos con mayor cantidad de ventas.
 
 
 | Parámetro | Tipo  | Requerido | Valor por defecto |Descripción |
-|-----------|------:|----------:|------------------:|------------|
-|limite	    |number	|No	        |5	                |Cantidad máxima de productos a retornar|
+|---|---|---|---|---|
+|limite	    |number	|No	        |5	                |Cantidad máxima de productos a retornar (valor previsto mayor a 0)|
 
 
 ### Ejemplo de solicitud
 
-````html
+```http
 GET /productos/top-ventas?limite=10
-````
+```
 
-Si no se especifica limite, se utiliza el valor 5.
+Si no se especifica `limite`, se utiliza el valor 5. El parámetro se convierte a entero; los valores no enteros producen un error de validación.
 
 ### Response — 200 OK
 
-````json
+```json
 [
   {
     "id": 1,
@@ -253,18 +255,18 @@ Si no se especifica limite, se utiliza el valor 5.
     "favorito": false
   }
 ]
-````
+```
 
 ### Response — 400 Bad Request
 
 El límite indicado no es válido.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "El límite indicado no es válido."
 }
-````
+```
 
 ## GET /productos/{id}
 
@@ -273,19 +275,19 @@ Obtiene un producto específico mediante su identificador.
 ### Path Parameters
 
 | Parámetro	| Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
+|---|---|---|---|
 |id	        |number|Sí	|Identificador único del producto|
 
 
 ### Ejemplo de solicitud
 
-````html
+```http
 GET /productos/1
-````
+```
 
 ### Response — 200 OK
 
-````json
+```json
 {
   "id": 1,
   "nombre": "Mermelada de frutilla",
@@ -303,29 +305,29 @@ GET /productos/1
   "valoracion": 4.8,
   "favorito": false
 }
-````
+```
 
 ### Response — 400 Bad Request
 
 El ID proporcionado no es válido.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "El ID del producto no es válido."
 }
-````
+```
 
 ### Response — 404 Not Found
 
 El producto no existe.
 
-````json
+```json
 {
   "statusCode": 404,
   "message": "Producto no encontrado."
 }
-````
+```
 
 ## POST /productos
 
@@ -335,7 +337,7 @@ Crea un nuevo producto.
 
 Utiliza CreateProductoDto.
 
-````json
+```json
 {
   "nombre": "Mermelada de frutilla",
   "descripcion": "Mermelada artesanal elaborada con frutillas.",
@@ -349,11 +351,11 @@ Utiliza CreateProductoDto.
   "imagen": "https://ejemplo.com/mermelada.jpg",
   "tipoConservacion": "Refrigerado"
 }
-````
+```
 
 ### Response — 201 Created
 
-````json
+```json
 {
   "id": 1,
   "nombre": "Mermelada de frutilla",
@@ -371,29 +373,29 @@ Utiliza CreateProductoDto.
   "valoracion": 0,
   "favorito": false
 }
-````
+```
 
 ### Response — 400 Bad Request
 
 Los datos enviados no son válidos.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "Los datos del producto no son válidos."
 }
-````
+```
 
 ### Response — 409 Conflict
 
 Ya existe un producto con los datos proporcionados.
 
-````json
+```json
 {
   "statusCode": 409,
   "message": "Ya existe un producto con los datos proporcionados."
 }
-````
+```
 
 ## PATCH /productos/{id}
 
@@ -402,24 +404,24 @@ Actualiza parcialmente los datos de un producto existente.
 ### Path Parameters
 
 | Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
+|---|---|---|---|
 |id         |number|	Sí	   | Identificador único del producto|
 
 ### Request Body
 
 Utiliza UpdateProductoDto. Todos los campos son opcionales.
 
-````json
+```json
 {
   "precio": 6490,
   "descuento": 15,
   "imagen": "https://ejemplo.com/mermelada-nueva.jpg"
 }
-````
+```
 
 ### Response — 200 OK
 
-````json
+```json
 {
   "id": 1,
   "nombre": "Mermelada de frutilla",
@@ -431,35 +433,35 @@ Utiliza UpdateProductoDto. Todos los campos son opcionales.
   "precio": 6490,
   "fechaVencimiento": "2026-12-31",
   "descuento": 15,
-  "precioDescuento": 5520,
+  "precioDescuento": 5516.5,
   "imagen": "https://ejemplo.com/mermelada-nueva.jpg",
   "tipoConservacion": "Refrigerado",
   "valoracion": 4.8,
   "favorito": false
 }
-````
+```
 
 ### Response — 400 Bad Request
 
 El ID o los datos enviados no son válidos.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "El ID o los datos del producto no son válidos."
 }
-````
+```
 
 ### Response — 404 Not Found
 
 El producto no existe.
 
-````json
+```json
 {
   "statusCode": 404,
   "message": "Producto no encontrado."
 }
-````
+```
 
 ## DELETE /productos/{id}
 
@@ -468,14 +470,14 @@ Elimina un producto mediante su identificador.
 ### Path Parameters
 
 | Parámetro	| Tipo | Requerido | Descripción|
-|-----------|-----:|----------:|------------|
+|---|---|---|---|
 |id	        |number|	Sí	   |Identificador único del producto
 
 ### Ejemplo de solicitud
 
-````html
+```http
 DELETE /productos/1
-````
+```
 
 ### Response — 204 No Content
 
@@ -487,20 +489,20 @@ No se retorna un cuerpo en la respuesta.
 
 El ID proporcionado no es válido.
 
-````json
+```json
 {
   "statusCode": 400,
   "message": "El ID del producto no es válido."
 }
-`````
+```
 
 ### Response — 404 Not Found
 
 El producto no existe.
 
-````json
+```json
 {
   "statusCode": 404,
   "message": "Producto no encontrado."
 }
-````
+```
