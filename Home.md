@@ -51,7 +51,7 @@ Servicios relacionados con el proceso de finalización de compra.
 
 - [Checkout](Checkout)
 - Datos de despacho
-- [Datos de facturación](Datos de facturación)
+- [Datos de facturación](Datos-de-facturación)
 - Métodos de pago
 - Confirmación de compra
 
