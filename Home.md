@@ -188,7 +188,23 @@ La API está organizada en dominios funcionales, los cuales agrupan los distinto
 
 ## Flujo de ramas
 
-El desarrollo colaborativo utiliza un flujo basado en ramas de funcionalidades (`feature`).
+El proyecto utiliza una estrategia de ramas para organizar el desarrollo, integrar las funcionalidades y mantener estable la versión principal.
+
+- **`main`**: rama principal y estable del proyecto.
+- **`develop`**: rama de integración donde se incorporan y validan las funcionalidades desarrolladas por el equipo.
+- **`feature/*`**: ramas de trabajo para implementar funcionalidades específicas.
+
+### Flujo de trabajo
+
+1. Crear una rama `feature/*` a partir de `develop`.
+2. Desarrollar y probar los cambios en la rama correspondiente.
+3. Crear un Pull Request (PR) desde `feature/*` hacia `develop`.
+4. Revisar y aprobar el PR antes de integrar los cambios en `develop`.
+5. Validar la integración de las funcionalidades en `develop`.
+6. Crear un Pull Request desde `develop` hacia `main` cuando la versión esté lista.
+7. Revisar y aprobar el PR para incorporar los cambios en `main`.
+
+Este flujo permite integrar y validar el trabajo del equipo antes de incorporarlo a la rama principal estable.
 
 ### Rama principal
 
