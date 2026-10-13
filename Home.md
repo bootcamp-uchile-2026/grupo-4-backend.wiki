@@ -59,7 +59,7 @@ Servicios relacionados con el proceso de finalización de compra.
 
 Servicios relacionados con autenticación, registro y gestión de cuentas.
 
-- Autenticación
+- [Autenticación](Autenticación)
 - Cuenta
 - Registro
 - Recuperación de contraseña
