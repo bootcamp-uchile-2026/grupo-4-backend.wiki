@@ -27,6 +27,8 @@ Representa un proveedor de productos artesanales dentro del sistema.
 | telefono | string | Número de teléfono del proveedor |
 | password | string | Contraseña utilizada para la autenticación del proveedor |
 
+> **Seguridad:** `password` forma parte del modelo de entrada, pero no se expone en `ProveedorResponseDto`. En una implementación con persistencia, las contraseñas deben almacenarse mediante hashing seguro, nunca en texto plano.
+
 ## DTOs
 
 ### CreateProveedorDto
@@ -42,6 +44,18 @@ DTO utilizado para crear un nuevo proveedor.
 | email | string | Sí | Correo electrónico del proveedor |
 | telefono | string | Sí | Número de teléfono del proveedor |
 | password | string | Sí | Contraseña del proveedor |
+
+#### Validaciones definidas
+
+| Campo | Validaciones |
+|-------|--------------|
+| nombre | Debe ser texto, no estar vacío ni contener únicamente espacios en blanco. |
+| descripcion | Debe ser texto, no estar vacía ni contener únicamente espacios en blanco. |
+| email | Debe tener formato de correo electrónico válido y no estar vacío. |
+| telefono | Debe ser texto, no estar vacío y cumplir el formato `+569XXXXXXXX` (ocho dígitos después de `+569`). |
+| password | Debe ser texto, no estar vacía y tener entre 8 y 72 caracteres. |
+
+Estas reglas están declaradas mediante decoradores de `class-validator` en `CreateProveedorDto`.
 
 #### Ejemplo de Request Body
 
@@ -59,7 +73,9 @@ DTO utilizado para crear un nuevo proveedor.
 
 DTO utilizado para actualizar parcialmente un proveedor existente.
 
-Hereda los campos de `CreateProveedorDto`, pero todos son opcionales.
+Hereda los campos y las reglas de validación de `CreateProveedorDto` mediante `PartialType`, pero todos los campos son opcionales.
+
+Cuando se informa un campo, debe cumplir las mismas validaciones descritas en `CreateProveedorDto`.
 
 #### Ejemplo de Request Body
 
@@ -70,7 +86,7 @@ Hereda los campos de `CreateProveedorDto`, pero todos son opcionales.
 }
 ```
 
-También es posible actualizar la contraseña:
+También es posible solicitar la actualización de la contraseña:
 
 ```json
 {
@@ -82,7 +98,7 @@ También es posible actualizar la contraseña:
 
 DTO utilizado para representar un proveedor en las respuestas de la API.
 
-La contraseña no se incluye en las respuestas.
+Contiene `id`, `nombre`, `descripcion`, `email` y `telefono`. La contraseña no se incluye en las respuestas.
 
 ```json
 {
@@ -129,7 +145,7 @@ Obtiene un proveedor específico mediante su identificador.
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|------|-----------|-------------|
-| id | number | Sí | Identificador único del proveedor |
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
 
 ### Ejemplo de solicitud
 
@@ -177,7 +193,7 @@ Crea un nuevo proveedor.
 
 ### Request Body
 
-Utiliza `CreateProveedorDto`.
+Utiliza `CreateProveedorDto`, con los campos y validaciones descritos anteriormente.
 
 ```json
 {
@@ -233,11 +249,11 @@ Actualiza parcialmente los datos de un proveedor existente.
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|------|-----------|-------------|
-| id | number | Sí | Identificador único del proveedor |
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
 
 ### Request Body
 
-Utiliza `UpdateProveedorDto`. Todos los campos son opcionales.
+Utiliza `UpdateProveedorDto`. Todos los campos son opcionales, pero deben respetar las validaciones de `CreateProveedorDto` cuando se envían.
 
 ```json
 {
@@ -246,7 +262,7 @@ Utiliza `UpdateProveedorDto`. Todos los campos son opcionales.
 }
 ```
 
-También puede actualizarse la contraseña:
+También puede solicitarse la actualización de la contraseña:
 
 ```json
 {
@@ -307,7 +323,7 @@ Elimina un proveedor mediante su identificador.
 
 | Parámetro | Tipo | Requerido | Descripción |
 |-----------|------|-----------|-------------|
-| id | number | Sí | Identificador único del proveedor |
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
 
 ### Ejemplo de solicitud
 
