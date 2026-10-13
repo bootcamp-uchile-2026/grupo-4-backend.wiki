@@ -322,6 +322,30 @@ Entre los aspectos considerados se encuentran:
 
 ---
 
+## Alcance del Hito 2
+
+El Hito 2 tiene como objetivo avanzar desde la definición de los contratos de la API hacia una primera implementación funcional del backend, manteniendo la coherencia entre los endpoints, los DTOs, las validaciones y la documentación.
+
+### Implementaciones realizadas
+
+- **Servicios REST:** implementación inicial de endpoints para los servicios asignados, utilizando respuestas simuladas cuando la lógica de negocio o la persistencia aún no están disponibles.
+- **DTOs:** definición de objetos para estructurar los datos de entrada y salida de los endpoints.
+- **Validaciones:** incorporación de validaciones para los datos recibidos mediante DTOs y mecanismos de validación de NestJS.
+- **Documentación Swagger:** documentación de los endpoints, parámetros, DTOs, validaciones y respuestas HTTP.
+- **Trazabilidad de solicitudes:** incorporación de un identificador único por solicitud, disponible en el encabezado de respuesta `x-request-id`.
+- **Registro de solicitudes:** registro de información relevante para el seguimiento de las solicitudes, incluyendo identificador, fecha y hora, método HTTP, ruta, duración y código de respuesta.
+- **Manejo de errores:** incorporación de excepciones y filtros para estandarizar las respuestas de error HTTP.
+- **Configuración del entorno:** documentación de las variables de entorno necesarias para ejecutar la aplicación.
+- **Contenedorización:** incorporación de Docker para facilitar la ejecución del backend y su entorno local.
+
+### Alcance y limitaciones
+
+La implementación de este hito constituye una primera versión funcional de la API. Algunos endpoints utilizan datos y respuestas simuladas, por lo que no representan necesariamente operaciones persistentes ni procesos de negocio completos.
+
+La persistencia definitiva, el modelo físico de la base de datos y la integración completa de los procesos de negocio se desarrollarán según el alcance de las siguientes etapas del proyecto.
+
+---
+
 ## Servicios definidos
 
 A continuación se indican los endpoints actualmente definidos para cada servicio.
