@@ -416,11 +416,11 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 
 ### Reseñas
 
-- `GET /resenas` - Obtener reseñas
-- `POST /resenas` - Crear reseña
-- `PATCH /resenas/{id}` - Modificar parcialmente una reseña
-- `PUT /resenas/{id}` - Modificar totalmente una reseña
-- `DELETE /resenas/{id}` - Eliminar reseña
+- `GET /resenas` - Obtener lista de reseñas con filtros opcionales.
+- `GET /resenas/{id}` - Obtener reseña por ID.
+- `POST /resenas` - Crear reseña.
+- `PATCH /resenas/{id}` - Actualizar parcialmente una reseña.
+- `DELETE /resenas/{id}` - Eliminar reseña.
 
 ### Suscripciones
 
@@ -432,32 +432,13 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 
 ### Checkout
 
-- `POST /checkout/start` - Iniciar proceso de checkout desde el carrito
-- `GET /checkout/{checkoutId}` - Obtener estado y datos del checkout en curso
-- `PUT /checkout/{checkoutId}/shipping` - Definir o actualizar dirección de envío
-- `PUT /checkout/{checkoutId}/billing` - Definir o actualizar datos de facturación
-- `PUT /checkout/{checkoutId}/payment-method` - Seleccionar método de pago
-- `POST /checkout/{checkoutId}/apply-coupon` - Aplicar cupón de descuento
-- `POST /checkout/{checkoutId}/confirm` - Confirmar y procesar el pago
+- `POST /checkout` - Iniciar el proceso de compra (simulado).
 
-### Autenticación y Cuenta
+### Autenticación
 
-- `POST /auth/login` - Iniciar sesión
-- `POST /auth/logout` - Cerrar sesión
-- `POST /auth/forgot-password` - Solicitar recuperación de contraseña
-- `POST /auth/reset-password` - Establecer nueva contraseña con token
-- `GET /account` - Obtener datos del perfil del usuario autenticado
-- `PUT /account` - Actualizar datos del perfil
-- `PATCH /account/password` - Cambiar contraseña
-- `DELETE /account` - Eliminar cuenta
-- `GET /account/addresses` - Listar direcciones guardadas
-- `POST /account/addresses` - Agregar nueva dirección
+- `POST /autenticacion/registro` - Registrar un usuario (simulado).
+- `POST /autenticacion/login` - Iniciar sesión (simulado).
 
-### Registro
-
-- `POST /auth/register` - Crear nueva cuenta de usuario
-- `POST /auth/verify-email` - Verificar email con token
-- `POST /auth/resend-verification` - Reenviar email de verificación
 
 ### Despacho
 
@@ -466,3 +447,21 @@ A continuación se indican los endpoints actualmente definidos para cada servici
 - `PUT(/shipping/{id})` - Modificar totalmente despacho
 - `PATCH (/shipping/{id})` - Modificar parcialmente despacho 
 - `DELETE (/shipping/{id})` - Eliminar despacho
+
+### Datos de facturación
+
+- `POST /datos-facturacion` - Ingresar datos de facturación (simulado).
+
+### Confirmación de compra
+
+- `POST /confirmacion-compra` - Generar una confirmación de compra simulada.
+
+### Tarjetas
+
+- `POST /tarjetas` - Simular el procesamiento de una tarjeta.
+
+### Favoritos
+
+- `GET /favoritos` - Obtener la lista de productos favoritos.
+- `POST /favoritos/{productoId}` - Agregar un producto a favoritos.
+- `DELETE /favoritos/{productoId}` - Eliminar un producto de favoritos.
