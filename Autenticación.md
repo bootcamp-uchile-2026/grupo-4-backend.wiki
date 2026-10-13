@@ -158,5 +158,4 @@ El formato exacto del cuerpo de error depende de la configuración global de val
 
 - Ambos endpoints aceptan sus datos mediante el cuerpo de la solicitud JSON.
 - La respuesta de registro utiliza `UsuarioResponseDto`, compartido con el módulo Usuarios.
-- En el contrato actual de login no se define un token JWT, cookie de sesión ni datos de usuario autenticado. No deben asumirse esos campos en la integración.
 - La documentación OpenAPI/Swagger del proyecto es la referencia para consultar los contratos expuestos por el backend.
