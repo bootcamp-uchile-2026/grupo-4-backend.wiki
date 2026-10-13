@@ -148,39 +148,41 @@ La API está organizada en dominios funcionales, los cuales agrupan los distinto
 
 ## Estado de los servicios
 
-| Servicio | Estado |
-|---|---|
-| Productos | 🟢 OK |
-| Categorías | 🟢 OK |
-| Favoritos | 🟡 En desarrollo |
-| Stock | 🟢 OK |
-| Usuarios | 🟢 OK |
-| Proveedores | 🟢 OK |
-| Direcciones | 🟢 OK |
-| Tarjetas | 🟡 En desarrollo |
-| Carrito | 🟢 OK |
-| Ítems del carrito | 🟡 En desarrollo |
-| Pedidos | 🟢 OK |
-| Detalle de pedidos | 🟡 En desarrollo |
-| Estados de pedidos | 🟡 En desarrollo |
-| Historial de pedidos | 🟡 En desarrollo |
-| Checkout | 🟡 En desarrollo |
-| Datos de despacho | 🟡 En desarrollo |
-| Datos de facturación | 🟡 En desarrollo |
-| Métodos de pago | 🟡 En desarrollo |
-| Confirmación de compra | 🟡 En desarrollo |
-| Autenticación | 🟡 En desarrollo |
-| Cuenta | 🟡 En desarrollo |
-| Registro | 🟡 En desarrollo |
-| Recuperación de contraseña | 🟡 En desarrollo |
-| Verificación de correo electrónico | 🟡 En desarrollo |
-| Suscripciones | 🟢 OK |
-| Reseñas | 🟢 OK |
-| Despacho | 🟡 En desarrollo |
-| Métodos de entrega | 🟡 En desarrollo |
-| Tiempo de entrega | 🟡 En desarrollo |
-| Seguimiento de despacho | 🟡 En desarrollo |
-| Zonas de despacho | 🟡 En desarrollo |
+El estado de cada servicio refleja su avance de implementación para el Hito 2. Los servicios implementados utilizan comportamiento simulado y no necesariamente cuentan con persistencia ni lógica de negocio completa.
+
+| Dominio | Servicio | Estado |
+|---|---|---|
+| Catálogo | Productos | 🟢 Implementado (simulado) |
+| Catálogo | Categorías | 🟡 En desarrollo |
+| Catálogo | Favoritos | 🟢 Implementado (simulado) |
+| Catálogo | Stock | 🟡 En desarrollo |
+| Usuarios y proveedores | Usuarios | 🟡 En desarrollo |
+| Usuarios y proveedores | Proveedores | 🟢 Implementado (simulado) |
+| Usuarios y proveedores | Direcciones | 🟡 En desarrollo |
+| Usuarios y proveedores | Tarjetas | 🟢 Implementado (simulado) |
+| Carrito y pedidos | Carrito | 🟡 En desarrollo |
+| Carrito y pedidos | Ítems del carrito | 🟡 En desarrollo |
+| Carrito y pedidos | Pedidos | 🟡 En desarrollo |
+| Carrito y pedidos | Detalle de pedidos | 🟡 En desarrollo |
+| Carrito y pedidos | Estados de pedidos | 🟡 En desarrollo |
+| Carrito y pedidos | Historial de pedidos | 🟡 En desarrollo |
+| Checkout | Checkout | 🟢 Implementado (simulado) |
+| Checkout | Datos de despacho | 🟡 En desarrollo |
+| Checkout | Datos de facturación | 🟢 Implementado (simulado) |
+| Checkout | Métodos de pago | 🟡 En desarrollo |
+| Checkout | Confirmación de compra | 🟢 Implementado (simulado) |
+| Autenticación y cuenta | Autenticación | 🟢 Implementado (simulado) |
+| Autenticación y cuenta | Cuenta | 🟡 En desarrollo |
+| Autenticación y cuenta | Registro | 🟢 Implementado (simulado) |
+| Autenticación y cuenta | Recuperación de contraseña | 🟡 En desarrollo |
+| Autenticación y cuenta | Verificación de correo electrónico | 🟡 En desarrollo |
+| Comunidad y fidelización | Suscripciones | 🟡 En desarrollo |
+| Comunidad y fidelización | Reseñas | 🟢 Implementado (simulado) |
+| Logística | Despacho | 🟡 En desarrollo |
+| Logística | Métodos de entrega | 🟡 En desarrollo |
+| Logística | Tiempo de entrega | 🟡 En desarrollo |
+| Logística | Seguimiento de despacho | 🟡 En desarrollo |
+| Logística | Zonas de despacho | 🟡 En desarrollo |
 
 > Los estados corresponden al avance actual del proyecto y pueden cambiar durante el desarrollo.
 
