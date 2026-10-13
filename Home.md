@@ -32,7 +32,7 @@ Servicios relacionados con los usuarios del sistema, proveedores locales y sus d
 - [Usuarios](Usuarios)
 - [Proveedores](Proveedores)
 - [Direcciones](Direcciones)
-- Tarjetas
+- [Tarjetas](Tarjetas)
 
 ### Carrito y pedidos
 
