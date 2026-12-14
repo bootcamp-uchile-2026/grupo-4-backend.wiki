@@ -1,416 +1,60 @@
 # Pedidos
 
-Servicio encargado de gestionar los pedidos realizados por los usuarios en el ecommerce.
+[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
 
-El servicio permite consultar pedidos, obtener un pedido específico, crear nuevos pedidos y actualizar el estado de un pedido.
+**Simulación en 1.2.0.** El listado devuelve un arreglo vacío y las operaciones de detalle, creación y cambio de estado devuelven objetos vacíos. Los modelos son el contrato previsto. Un 201 aquí no confirma una compra, un descuento de stock ni un historial persistente.
 
----
+## Operaciones
 
-# Endpoints
+| Método y ruta | Acceso | Entrada | Respuesta |
+|---|---|---|---|
+| `GET /pedidos` | Sin JWT | — | 200 · `PedidoResponseDto[]` |
+| `POST /pedidos` | Sin JWT | JSON · `CreatePedidoDto` | 201 · `PedidoResponseDto` |
+| `GET /pedidos/{id}` | Sin JWT | — | 200 · `PedidoResponseDto` |
+| `PATCH /pedidos/{id}/estado` | Sin JWT | JSON · `UpdateEstadoPedidoDto` | 200 · `PedidoResponseDto` |
 
-- GET /pedidos - Obtener lista de pedidos
-- GET /pedidos/{id} - Obtener pedido por ID
-- POST /pedidos - Crear pedido
-- PATCH /pedidos/{id}/estado - Actualizar estado del pedido
+## Campos de entrada y salida
 
----
+En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
 
-# Modelo
+### PedidoResponseDto
 
-## Pedido
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `id` | `number` | mín. 1 |
+| `usuarioId` | `number` | mín. 1 |
+| `items` | `PedidoItemResponseDto[]` | — |
+| `totalItems` | `number` | mín. 0 |
+| `totalPrice` | `number` | mín. 0 |
+| `estado` | `string` | `Pendiente`, `Confirmado`, `En preparación`, `En despacho`, `Entregado`, `Cancelado` |
+| `fechaCreacion` | `date-time` | — |
 
-Representa una compra realizada por un usuario.
+### CreatePedidoDto
 
-| Campo | Tipo | Descripción |
-|-------|-----:|-------------|
-| `id` | `number` | Identificador único del pedido |
-| `usuarioId` | `number` | Identificador del usuario que realizó el pedido |
-| `items` | `PedidoItem[]` | Productos incluidos en el pedido |
-| `totalItems` | `number` | Cantidad total de productos incluidos en el pedido |
-| `totalPrice` | `number` | Precio total del pedido |
-| `estado` | `EstadoPedido` | Estado actual del pedido |
-| `fechaCreacion` | `Date` | Fecha y hora de creación del pedido |
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `usuarioId` `*` | `number` | mín. 1 |
+| `items` `*` | `CreatePedidoItemDto[]` | — |
 
-## PedidoItem
+### UpdateEstadoPedidoDto
 
-Representa un producto incluido dentro de un pedido.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `estado` `*` | `string` | `Pendiente`, `Confirmado`, `En preparación`, `En despacho`, `Entregado`, `Cancelado` |
 
-| Campo | Tipo | Descripción |
-|-------|-----:|-------------|
-| `productoId` | `number` | Identificador único del producto |
-| `productoNombre` | `string` | Nombre del producto al momento de realizar el pedido |
-| `precioUnitario` | `number` | Precio unitario del producto al momento de realizar el pedido |
-| `cantidad` | `number` | Cantidad de unidades del producto |
-| `subtotal` | `number` | Precio total correspondiente al producto |
+### PedidoItemResponseDto
 
-## Enum
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `productoId` | `number` | mín. 1 |
+| `productoNombre` | `string` | — |
+| `precioUnitario` | `number` | mín. 0 |
+| `cantidad` | `number` | mín. 1 |
+| `subtotal` | `number` | mín. 0 |
 
-### EstadoPedido
+### CreatePedidoItemDto
 
-Define los diferentes estados que puede tener un pedido durante su ciclo de vida.
-
-Valores disponibles:
-
-- Pendiente
-- Confirmado
-- En preparación
-- En despacho
-- Entregado
-- Cancelado
-
-```ts
-enum EstadoPedido {
-  PENDIENTE = 'Pendiente',
-  CONFIRMADO = 'Confirmado',
-  EN_PREPARACION = 'En preparación',
-  EN_DESPACHO = 'En despacho',
-  ENTREGADO = 'Entregado',
-  CANCELADO = 'Cancelado',
-}
-```
-
----
-
-# DTOs
-
-## CreatePedidoItemDto
-
-DTO utilizado para especificar un producto y su cantidad al crear un pedido.
-
-### Campos
-
-| Campo | Tipo | Requerido | Descripción |
-|-------|-----:|----------:|-------------|
-| `productoId` | `number` | Sí | Identificador del producto |
-| `cantidad` | `number` | Sí | Cantidad de unidades del producto |
-
-### Ejemplo de Request Body
-
-```json
-{
-  "productoId": 2,
-  "cantidad": 2
-}
-```
-
-## CreatePedidoDto
-
-DTO utilizado para crear un nuevo pedido.
-
-### Campos
-
-| Campo | Tipo | Requerido | Descripción |
-|-------|-----:|----------:|-------------|
-| `usuarioId` | `number` | Sí | Identificador del usuario que realiza el pedido |
-| `items` | `CreatePedidoItemDto[]` | Sí | Productos incluidos en el pedido |
-
-### Ejemplo de Request Body
-
-```json
-{
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "cantidad": 2
-    },
-    {
-      "productoId": 4,
-      "cantidad": 1
-    }
-  ]
-}
-```
-
-## UpdateEstadoPedidoDto
-
-DTO utilizado para actualizar el estado de un pedido existente.
-
-### Campos
-
-| Campo | Tipo | Requerido | Descripción |
-|-------|-----:|----------:|-------------|
-| `estado` | `EstadoPedido` | Sí | Nuevo estado del pedido |
-
-### Ejemplo de Request Body
-
-```json
-{
-  "estado": "En preparación"
-}
-```
-
-## PedidoItemResponseDto
-
-DTO utilizado para representar un producto incluido en un pedido.
-
-```json
-{
-  "productoId": 2,
-  "productoNombre": "Mermelada de frutilla",
-  "precioUnitario": 5990,
-  "cantidad": 2,
-  "subtotal": 11980
-}
-```
-
-## PedidoResponseDto
-
-DTO utilizado para representar la respuesta de los endpoints de Pedidos.
-
-```json
-{
-  "id": 1,
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "productoNombre": "Mermelada de frutilla",
-      "precioUnitario": 5990,
-      "cantidad": 2,
-      "subtotal": 11980
-    }
-  ],
-  "totalItems": 2,
-  "totalPrice": 11980,
-  "estado": "Pendiente",
-  "fechaCreacion": "2026-08-28T15:30:00.000Z"
-}
-```
-
----
-
-# Endpoints detallados
-
-## GET /pedidos
-
-Obtiene una lista de pedidos.
-
-### Ejemplo de solicitud
-
-```http
-GET /pedidos
-```
-
-### Response — 200 OK
-
-```json
-[
-  {
-    "id": 1,
-    "usuarioId": 1,
-    "items": [
-      {
-        "productoId": 2,
-        "productoNombre": "Mermelada de frutilla",
-        "precioUnitario": 5990,
-        "cantidad": 2,
-        "subtotal": 11980
-      }
-    ],
-    "totalItems": 2,
-    "totalPrice": 11980,
-    "estado": "Pendiente",
-    "fechaCreacion": "2026-08-28T15:30:00.000Z"
-  }
-]
-```
-
-## GET /pedidos/{id}
-
-Obtiene un pedido específico mediante su identificador.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-| `id` | `number` | Sí | Identificador único del pedido |
-
-### Ejemplo de solicitud
-
-```http
-GET /pedidos/1
-```
-
-### Response — 200 OK
-
-```json
-{
-  "id": 1,
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "productoNombre": "Mermelada de frutilla",
-      "precioUnitario": 5990,
-      "cantidad": 2,
-      "subtotal": 11980
-    }
-  ],
-  "totalItems": 2,
-  "totalPrice": 11980,
-  "estado": "Pendiente",
-  "fechaCreacion": "2026-08-28T15:30:00.000Z"
-}
-```
-
-### Response — 400 Bad Request
-
-El ID proporcionado no es válido.
-
-```json
-{
-  "statusCode": 400,
-  "message": "El ID del pedido no es válido."
-}
-```
-
-### Response — 404 Not Found
-
-El pedido no existe.
-
-```json
-{
-  "statusCode": 404,
-  "message": "Pedido no encontrado."
-}
-```
-
-## POST /pedidos
-
-Crea un nuevo pedido a partir de los productos seleccionados.
-
-### Request Body
-
-Utiliza `CreatePedidoDto`.
-
-```json
-{
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "cantidad": 2
-    },
-    {
-      "productoId": 4,
-      "cantidad": 1
-    }
-  ]
-}
-```
-
-### Response — 201 Created
-
-```json
-{
-  "id": 1,
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "productoNombre": "Mermelada de frutilla",
-      "precioUnitario": 5990,
-      "cantidad": 2,
-      "subtotal": 11980
-    },
-    {
-      "productoId": 4,
-      "productoNombre": "Vino Los Comensales",
-      "precioUnitario": 24990,
-      "cantidad": 1,
-      "subtotal": 24990
-    }
-  ],
-  "totalItems": 3,
-  "totalPrice": 36970,
-  "estado": "Pendiente",
-  "fechaCreacion": "2026-08-28T15:30:00.000Z"
-}
-```
-
-### Response — 400 Bad Request
-
-Los datos enviados no son válidos.
-
-```json
-{
-  "statusCode": 400,
-  "message": "Los datos del pedido no son válidos."
-}
-```
-
-### Response — 404 Not Found
-
-El usuario o alguno de los productos no existe.
-
-```json
-{
-  "statusCode": 404,
-  "message": "El usuario o alguno de los productos no existe."
-}
-```
-
-## PATCH /pedidos/{id}/estado
-
-Actualiza el estado de un pedido existente.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-| `id` | `number` | Sí | Identificador único del pedido |
-
-### Request Body
-
-Utiliza `UpdateEstadoPedidoDto`.
-
-```json
-{
-  "estado": "En preparación"
-}
-```
-
-### Response — 200 OK
-
-```json
-{
-  "id": 1,
-  "usuarioId": 1,
-  "items": [
-    {
-      "productoId": 2,
-      "productoNombre": "Mermelada de frutilla",
-      "precioUnitario": 5990,
-      "cantidad": 2,
-      "subtotal": 11980
-    }
-  ],
-  "totalItems": 2,
-  "totalPrice": 11980,
-  "estado": "En preparación",
-  "fechaCreacion": "2026-08-28T15:30:00.000Z"
-}
-```
-
-### Response — 400 Bad Request
-
-El ID o el estado proporcionado no son válidos.
-
-```json
-{
-  "statusCode": 400,
-  "message": "El ID o el estado del pedido no son válidos."
-}
-```
-
-### Response — 404 Not Found
-
-El pedido no existe.
-
-```json
-{
-  "statusCode": 404,
-  "message": "Pedido no encontrado."
-}
-```
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `productoId` `*` | `number` | mín. 1 |
+| `cantidad` `*` | `number` | mín. 1 |

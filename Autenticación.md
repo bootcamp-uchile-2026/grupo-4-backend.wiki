@@ -1,161 +1,103 @@
 # Autenticación
 
-Servicio encargado de exponer las operaciones de registro e inicio de sesión de usuarios del ecommerce.
+[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
 
-# Endpoints
+Para registrar un cliente usa `POST /registro`. La API asigna el rol CLIENTE. Envía el RUT como texto con dígito verificador y una fecha real en formato AAAA-MM-DD que no sea futura. El teléfono debe empezar por +562 o +569 y llevar ocho dígitos más. La contraseña debe tener entre 8 y 72 caracteres.
 
-- `POST /autenticacion/registro` - Registrar usuario
-- `POST /autenticacion/login` - Iniciar sesión
-
-# Modelo
-
-## Autenticacion
-
-El modelo `Autenticacion` declara el siguiente atributo:
-
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| email | string | Correo electrónico asociado al usuario |
-
-## DTOs
-
-### CreateAutenticacionDto
-
-DTO de entrada para registrar un usuario. Extiende `CreateUsuarioDto` del módulo Usuarios.
-
-#### Campos
-
-| Campo | Tipo | Requerido en el contrato | Descripción |
-|-------|------|--------------------------|-------------|
-| nombre | string | Sí | Nombre del usuario |
-| apellido | string | Sí | Apellido del usuario |
-| email | string | Sí | Correo electrónico del usuario |
-| telefono | string | Sí | Teléfono del usuario |
-| password | string | Sí | Contraseña del usuario |
-
-**Nota sobre validaciones:** en la versión revisada, `CreateUsuarioDto` describe estos campos mediante `@ApiProperty`, pero no contiene decoradores de `class-validator`. Swagger muestra una longitud orientativa de entre 8 y 72 caracteres para `password`; esa restricción no está implementada en este DTO.
-
-#### Ejemplo de Request Body
+## Crear una cuenta de prueba en desarrollo
 
 ```json
 {
-  "nombre": "Juan",
-  "apellido": "Pérez",
-  "email": "juan@example.com",
-  "telefono": "+56912345678",
-  "password": "MiPassword123!"
+  "nombre": "Ana", "apellido": "Torres",
+  "email": "ana.torres@example.com", "telefono": "+56212345678",
+  "rut": "12.345.678-5", "fechaNacimiento": "1995-04-18",
+  "password": "EjemploLocal123!", "confirmarPassword": "EjemploLocal123!"
 }
 ```
 
-### LoginAutenticacionDto
+Un RUT o correo en uso produce un 409. Para iniciar sesión, envía solo `email` y `password` a `POST /autenticacion/login`. Usa el valor de `access_token` como Bearer y consulta [mi perfil](Usuarios) para conocer el rol.
 
-DTO utilizado para enviar credenciales de inicio de sesión.
+**Alcance de la cuenta.** Se puede consultar el estado de verificación. El envío y la confirmación del correo siguen pendientes. La recuperación actual devuelve el token en la respuesta. Mantener ese flujo fuera de la interfaz pública hasta implementar la entrega privada por correo.
 
-| Campo | Tipo | Requerido | Validación |
-|-------|------|-----------|------------|
-| email | string | Sí | `@IsEmail()` comprueba el formato de correo electrónico |
-| password | string | Sí | `@IsString()`, `@IsNotEmpty()` y `@Matches(/\S/)` impiden valores no textuales, vacíos o compuestos únicamente por espacios |
+## Operaciones
 
-Swagger declara para la contraseña una longitud de referencia de **8 a 72 caracteres**, pero el DTO de login **no utiliza** `@MinLength()` ni `@MaxLength()` para exigirla.
+| Método y ruta | Acceso | Entrada | Respuesta |
+|---|---|---|---|
+| `POST /registro` | Sin JWT | JSON · `RegistroDto` | 201 · `UsuarioResponseDto` |
+| `POST /autenticacion/login` | Sin JWT | JSON · `LoginAutenticacionDto` | 200 · `{access_token}` |
+| `POST /recuperacion-password` | Sin JWT | JSON · `SolicitarRecuperacionDto` | 201 · `SolicitudRecuperacionResponseDto` |
+| `POST /recuperacion-password/confirmar` | Sin JWT | JSON · `ConfirmarRecuperacionDto` | 200 · `MensajeResponseDto` |
+| `GET /verificacion-correo/estado` | Sin JWT | Consulta · `email (obligatorio)` | 200 · `EstadoVerificacionResponseDto` |
 
-#### Ejemplo de Request Body
+## Campos de entrada y salida
 
-```json
-{
-  "email": "juan@example.com",
-  "password": "MiPassword123!"
-}
-```
+En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
+
+### RegistroDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `nombre` `*` | `string` | — |
+| `apellido` `*` | `string` | — |
+| `email` `*` | `string` | — |
+| `telefono` `*` | `string` | — |
+| `rut` `*` | `string` | — |
+| `fechaNacimiento` `*` | `date` | — |
+| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
+| `confirmarPassword` `*` | `string` | — |
 
 ### UsuarioResponseDto
 
-El registro devuelve `UsuarioResponseDto`, definido en el módulo Usuarios. El servicio de Autenticación construye su respuesta con estos campos:
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `id` | `number` | — |
+| `nombre` | `string` | — |
+| `apellido` | `string` | — |
+| `email` | `string` | — |
+| `telefono` | `string o null` | — |
+| `rut` | `string` | admite null |
+| `fechaNacimiento` | `date` | admite null |
+| `rol` | `string` | `CLIENTE`, `ADMIN`, `PROVEEDOR` |
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador del usuario |
-| nombre | string | Nombre del usuario |
-| apellido | string | Apellido del usuario |
-| email | string | Correo electrónico |
-| telefono | string | Teléfono del usuario |
+### LoginAutenticacionDto
 
-La contraseña **no se incluye** en la respuesta.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `email` `*` | `string` | — |
+| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
 
-### Respuesta de inicio de sesión
+### SolicitarRecuperacionDto
 
-El endpoint de login devuelve un objeto con una propiedad `mensaje` de tipo `string`.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `email` `*` | `string` | — |
 
----
+### SolicitudRecuperacionResponseDto
 
-# Endpoints detallados
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `id` | `string` | — |
+| `email` | `string` | — |
+| `token` | `string` | — |
+| `expiraEn` | `date-time` | — |
+| `usada` | `boolean` | — |
 
-## POST /autenticacion/registro
+### ConfirmarRecuperacionDto
 
-Recibe los datos necesarios para el registro de un usuario.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `token` `*` | `string` | — |
+| `nuevaPassword` `*` | `string` | longitud mín. 8, longitud máx. 72 |
 
-### Request Body
+### MensajeResponseDto
 
-Utiliza `CreateAutenticacionDto`.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `mensaje` | `string` | — |
 
-```json
-{
-  "nombre": "Juan",
-  "apellido": "Pérez",
-  "email": "juan@example.com",
-  "telefono": "+56912345678",
-  "password": "MiPassword123!"
-}
-```
+### EstadoVerificacionResponseDto
 
-### Response — 201 Created
-
-Devuelve la información pública del usuario en la estructura de `UsuarioResponseDto`.
-
-```json
-{
-  "id": 1,
-  "nombre": "Juan",
-  "apellido": "Pérez",
-  "email": "juan@example.com",
-  "telefono": "+56912345678"
-}
-```
-
-No se retorna la contraseña.
-
-## POST /autenticacion/login
-
-Recibe las credenciales de acceso de un usuario.
-
-### Request Body
-
-Utiliza `LoginAutenticacionDto`.
-
-```json
-{
-  "email": "juan@example.com",
-  "password": "MiPassword123!"
-}
-```
-
-### Response — 201 Created
-
-```json
-{
-  "mensaje": "Inicio de sesión simulado correctamente"
-}
-```
-
-### Response — 400 Bad Request
-
-Cuando está habilitado `ValidationPipe`, los datos que incumplen las validaciones del DTO pueden generar HTTP 400. Por ejemplo, un correo con formato inválido o una contraseña formada solo por espacios.
-
-El formato exacto del cuerpo de error depende de la configuración global de validación y filtros de excepciones.
-
----
-
-# Consideraciones de integración
-
-- Ambos endpoints aceptan sus datos mediante el cuerpo de la solicitud JSON.
-- La respuesta de registro utiliza `UsuarioResponseDto`, compartido con el módulo Usuarios.
-- La documentación OpenAPI/Swagger del proyecto es la referencia para consultar los contratos expuestos por el backend.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `email` | `string` | — |
+| `verificado` | `boolean` | — |

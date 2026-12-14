@@ -1,330 +1,98 @@
 # Usuarios
 
-Servicio encargado de gestionar los usuarios del ecommerce.
+[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
 
-El servicio permite consultar, crear, actualizar y eliminar usuarios.
+Usa `GET /usuarios/me` con el token de la sesión activa. El servidor identifica al usuario por el campo `sub` del JWT. Si aparece otra cuenta, comprueba qué token se envió. Las rutas por ID, la lista, la creación administrativa y los roles requieren ADMIN.
 
-# Endpoints
+Para cambiar el teléfono, envía `{"telefono":"+56912345678"}` con `PATCH /usuarios/me`. Omite los campos que no cambian. La edición del perfil propio excluye el correo y el rol. Las cuentas antiguas pueden tener RUT y fecha de nacimiento nulos. Las altas nuevas requieren ambos campos.
 
-- GET /usuarios - Obtener lista de usuarios
-- GET /usuarios/{id} - Obtener usuario por ID
-- POST /usuarios - Crear usuario
-- PATCH /usuarios/{id} - Actualizar usuario
-- DELETE /usuarios/{id} - Eliminar usuario
+Para dar de alta un negocio con su cuenta vinculada, usa [Proveedores](Proveedores). Para guardar productos personales, usa [Favoritos](Favoritos).
 
-# Modelo
-
-## Usuario
-
-Representa un usuario registrado dentro del sistema.
-
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador único del usuario |
-| nombre | string | Nombre del usuario |
-| apellido | string | Apellido del usuario |
-| email | string | Correo electrónico del usuario |
-| telefono | string | Número de teléfono del usuario |
-| password | string | Contraseña del usuario |
-
-## DTOs
-
-### CreateUsuarioDto
-
-DTO utilizado para crear un nuevo usuario.
-
-#### Campos
-
-| Campo | Tipo | Requerido | Descripción |
-|-------|------|-----------|-------------|
-| nombre | string | Sí | Nombre del usuario |
-| apellido | string | Sí | Apellido del usuario |
-| email | string | Sí | Correo electrónico del usuario |
-| telefono | string | Sí | Número de teléfono del usuario |
-| password | string | Sí | Contraseña del usuario. Debe tener entre 8 y 72 caracteres |
-
-#### Ejemplo de Request Body
+## Respuesta de mi perfil · ejemplo
 
 ```json
 {
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56912345678",
-  "password": "MiPassword123!"
+  "id": 7,
+  "nombre": "Ana",
+  "apellido": "Torres",
+  "email": "ana.torres@example.com",
+  "telefono": "+56212345678",
+  "rut": "12345678-5",
+  "fechaNacimiento": "1995-04-18",
+  "rol": "CLIENTE"
 }
 ```
 
-### UpdateUsuarioDto
+## Operaciones
 
-DTO utilizado para actualizar parcialmente un usuario existente.
+| Método y ruta | Acceso | Entrada | Respuesta |
+|---|---|---|---|
+| `GET /usuarios/me` | JWT | — | 200 · `UsuarioResponseDto` |
+| `PATCH /usuarios/me` | JWT | JSON · `UpdateMiPerfilDto` | 200 · `UsuarioResponseDto` |
+| `GET /usuarios` | ADMIN | — | 200 · `UsuarioResponseDto[]` |
+| `POST /usuarios` | ADMIN | JSON · `CreateUsuarioAdminDto` | 201 · `UsuarioResponseDto` |
+| `GET /usuarios/{id}` | ADMIN | — | 200 · `UsuarioResponseDto` |
+| `PATCH /usuarios/{id}` | ADMIN | JSON · `UpdateUsuarioDto` | 200 · `UsuarioResponseDto` |
+| `DELETE /usuarios/{id}` | ADMIN | — | 204 · `sin cuerpo` |
+| `PATCH /usuarios/{id}/rol` | ADMIN | JSON · `AsignarRolDto` | 200 · `UsuarioResponseDto` |
+| `GET /roles` | ADMIN | — | 200 · `{id, nombre}[]` |
+| `GET /roles/{id}` | ADMIN | — | 200 · `{id, nombre}` |
 
-Hereda los campos de CreateUsuarioDto, pero todos son opcionales.
+## Campos de entrada y salida
 
-La contraseña no forma parte de este DTO. El cambio de contraseña se gestiona mediante el flujo de cuenta y autenticación.
-
-#### Ejemplo de Request Body
-
-````json
-{
-  "nombre": "Camilo",
-  "telefono": "+56998765432"
-}
-````
+En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
 
 ### UsuarioResponseDto
 
-DTO utilizado para representar un usuario en las respuestas de la API.
-
-La contraseña no se incluye en las respuestas por motivos de seguridad.
-
-````json
-{
-  "id": 1,
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56912345678"
-}
-````
-
-# Endpoints detallados
-
-## GET /usuarios
-
-Obtiene una lista de todos los usuarios disponibles.
-
-### Response — 200 OK
-
-````json
-[
-  {
-    "id": 1,
-    "nombre": "Camilo",
-    "apellido": "Díaz",
-    "email": "camilo@example.com",
-    "telefono": "+56912345678"
-  },
-  {
-    "id": 2,
-    "nombre": "María",
-    "apellido": "González",
-    "email": "maria@example.com",
-    "telefono": "+56987654321"
-  }
-]
-````
-
-## GET /usuarios/{id}
-
-Obtiene un usuario específico mediante su identificador.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-|id	|number	|Sí	|Identificador único del usuario|
-
-### Ejemplo de solicitud
-
-````html
-GET /usuarios/1
-````
-
-### Response — 200 OK
-
-````json
-{
-  "id": 1,
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56912345678"
-}
-````
-
-### Response — 400 Bad Request
-
-El ID proporcionado no es válido.
-
-````json
-{
-  "statusCode": 400,
-  "message": "El ID del usuario no es válido."
-}
-````
-
-### Response — 404 Not Found
-
-El usuario no existe.
-
-````json
-{
-  "statusCode": 404,
-  "message": "Usuario no encontrado."
-}
-````
-
-## POST /usuarios
-
-Crea un nuevo usuario.
-
-### Request Body
-
-Utiliza CreateUsuarioDto.
-
-````json
-{
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56912345678",
-  "password": "MiPassword123!"
-}
-````
-
-### Response — 201 Created
-
-````json
-{
-  "id": 1,
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56912345678"
-}
-````
-
-### Response — 400 Bad Request
-
-Los datos enviados no son válidos.
-
-````json
-{
-  "statusCode": 400,
-  "message": "Los datos del usuario no son válidos."
-}
-````
-
-### Response — 409 Conflict
-
-Ya existe un usuario con los datos proporcionados.
-
-````json
-{
-  "statusCode": 409,
-  "message": "Ya existe un usuario con los datos proporcionados."
-}
-````
-
-## PATCH /usuarios/{id}
-
-Actualiza parcialmente los datos de un usuario existente.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-|id	|number	|Sí	|Identificador único del usuario|
-
-
-### Request Body
-
-Utiliza UpdateUsuarioDto. Todos los campos son opcionales.
-
-````json
-{
-  "nombre": "Camilo",
-  "telefono": "+56998765432"
-}
-````
-
-### Response — 200 OK
-
-````json
-{
-  "id": 1,
-  "nombre": "Camilo",
-  "apellido": "Díaz",
-  "email": "camilo@example.com",
-  "telefono": "+56998765432"
-}
-````
-
-### Response — 400 Bad Request
-
-El ID o los datos enviados no son válidos.
-
-````json
-{
-  "statusCode": 400,
-  "message": "El ID o los datos del usuario no son válidos."
-}
-````
-
-### Response — 404 Not Found
-
-El usuario no existe.
-
-````json
-{
-  "statusCode": 404,
-  "message": "Usuario no encontrado."
-}
-````
-
-### Response — 409 Conflict
-
-Ya existe un usuario con los datos proporcionados.
-
-````json
-{
-  "statusCode": 409,
-  "message": "Ya existe un usuario con los datos proporcionados."
-}
-````
-
-## DELETE /usuarios/{id}
-
-Elimina un usuario mediante su identificador.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|-----:|----------:|-------------|
-|id	|number	|Sí	|Identificador único del usuario|
-
-
-### Ejemplo de solicitud
-
-````html
-DELETE /usuarios/1
-````
-
-### Response — 204 No Content
-
-El usuario fue eliminado correctamente.
-
-No se retorna un cuerpo en la respuesta.
-
-### Response — 400 Bad Request
-
-El ID proporcionado no es válido.
-
-````json
-{
-  "statusCode": 400,
-  "message": "El ID del usuario no es válido."
-}
-````
-
-### Response — 404 Not Found
-
-El usuario no existe.
-
-````json
-{
-  "statusCode": 404,
-  "message": "Usuario no encontrado."
-}
-````
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `id` | `number` | — |
+| `nombre` | `string` | — |
+| `apellido` | `string` | — |
+| `email` | `string` | — |
+| `telefono` | `string o null` | — |
+| `rut` | `string` | admite null |
+| `fechaNacimiento` | `date` | admite null |
+| `rol` | `string` | `CLIENTE`, `ADMIN`, `PROVEEDOR` |
+
+### UpdateMiPerfilDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `nombre` | `string` | — |
+| `apellido` | `string` | — |
+| `telefono` | `string` | — |
+| `rut` | `string` | — |
+| `fechaNacimiento` | `date` | — |
+| `password` | `string` | longitud mín. 8, longitud máx. 72 |
+
+### CreateUsuarioAdminDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `nombre` `*` | `string` | — |
+| `apellido` `*` | `string` | — |
+| `email` `*` | `string` | — |
+| `telefono` `*` | `string` | — |
+| `rut` `*` | `string` | — |
+| `fechaNacimiento` `*` | `date` | — |
+| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
+| `rol` `*` | `string` | `CLIENTE`, `ADMIN`, `PROVEEDOR` |
+
+### UpdateUsuarioDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `nombre` | `string` | — |
+| `apellido` | `string` | — |
+| `email` | `string` | — |
+| `telefono` | `string` | — |
+| `rut` | `string` | — |
+| `fechaNacimiento` | `date` | — |
+| `password` | `string` | longitud mín. 8, longitud máx. 72 |
+
+### AsignarRolDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `rol` `*` | `string` | `CLIENTE`, `ADMIN`, `PROVEEDOR` |

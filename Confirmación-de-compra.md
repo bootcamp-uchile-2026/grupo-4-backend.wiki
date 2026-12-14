@@ -1,5 +1,10 @@
 # Confirmación de compra
 
+> **Diseño histórico · fuera de la API 1.2.0.** Las rutas y respuestas de esta página son propuestas de diseño. No se encuentran registradas en esta versión. No enviar datos personales ni de pago. Consulta [las operaciones vigentes](Home).
+
+<details>
+<summary>Ver contrato preliminar de los primeros hitos</summary>
+
 Servicio encargado de proporcionar la información de confirmación que se muestra al finalizar el flujo de compra del ecommerce.
 
 El servicio ofrece un endpoint para obtener los datos que necesita la vista de confirmación, como el número de pedido, mensaje, información de correo, entrega estimada, dirección y acciones de navegación.
@@ -97,3 +102,5 @@ El endpoint no recibe parámetros ni un cuerpo de solicitud, por lo que no tiene
 | 201 Created | Se devuelve la información de confirmación de compra. |
 
 Actualmente, el controller documenta únicamente la respuesta HTTP 201 en Swagger.
+
+</details>

@@ -1,142 +1,35 @@
 # Favoritos
 
-Servicio encargado de gestionar la lista de productos favoritos del usuario dentro del ecommerce.
+[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
 
-El servicio permite consultar los productos favoritos, agregar un producto a la lista y eliminarlo de ella.
+Cada sesión accede a la lista de su usuario, sea CLIENTE, PROVEEDOR o ADMIN. El servidor obtiene la identidad del JWT.
 
-# Endpoints
+1. Consulta la lista. Un ejemplo de respuesta es `[3,8]`. Úsala para marcar los corazones del catálogo.
+2. Para agregar el producto 4 envía `{"productoId":4}` por POST. La respuesta 201 contiene `{"productoId":4}`. Repetir la operación devuelve 409.
+3. Para quitarlo usa `DELETE /usuarios/me/favoritos/4`. El éxito devuelve 204. Si el producto no pertenece a la lista se devuelve 404.
 
-- `GET /favoritos` - Obtener lista de productos favoritos
-- `POST /favoritos/{productoId}` - Agregar un producto a favoritos
-- `DELETE /favoritos/{productoId}` - Eliminar un producto de favoritos
+Para la portada de la tienda usa `GET /productos?destacado=true`. Los destacados son comunes a todos los clientes.
 
-# Modelo
+## Operaciones
 
-## Favorito
+| Método y ruta | Acceso | Entrada | Respuesta |
+|---|---|---|---|
+| `GET /usuarios/me/favoritos` | JWT | — | 200 · `integer[]` |
+| `POST /usuarios/me/favoritos` | JWT | JSON · `CreateFavoritoDto` | 201 · `FavoritoResponseDto` |
+| `DELETE /usuarios/me/favoritos/{productoId}` | JWT | — | 204 · `sin cuerpo` |
 
-Representa un producto incluido en la lista de favoritos.
+## Campos de entrada y salida
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador único del registro de favorito |
-| productoId | number | Identificador del producto agregado a favoritos |
-| nombre | string | Nombre del producto |
-| precio | number | Precio actual del producto en pesos chilenos (CLP) |
-| imagen | string | URL de la imagen del producto |
+En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
 
-## DTOs
+### CreateFavoritoDto
+
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `productoId` `*` | `number` | mín. 1 |
 
 ### FavoritoResponseDto
 
-DTO utilizado para representar un producto favorito en las respuestas de la API.
-
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador único del registro de favorito |
-| productoId | number | Identificador del producto |
-| nombre | string | Nombre del producto |
-| precio | number | Precio actual en CLP |
-| imagen | string | URL de la imagen |
-
-#### Ejemplo de Response Body
-
-```json
-{
-  "id": 1,
-  "productoId": 1,
-  "nombre": "Mermelada de frutilla",
-  "precio": 5000,
-  "imagen": "https://placehold.co/600x400"
-}
-```
-
-Los endpoints para agregar y eliminar favoritos reciben `productoId` como parámetro de ruta; no requieren un cuerpo de solicitud.
-
-# Endpoints detallados
-
-## GET /favoritos
-
-Obtiene la lista de productos favoritos del usuario.
-
-### Response — 200 OK
-
-```json
-[
-  {
-    "id": 1,
-    "productoId": 1,
-    "nombre": "Mermelada de frutilla",
-    "precio": 5000,
-    "imagen": "https://placehold.co/600x400"
-  },
-  {
-    "id": 2,
-    "productoId": 3,
-    "nombre": "Aceite de oliva",
-    "precio": 9000,
-    "imagen": "https://placehold.co/600x400"
-  }
-]
-```
-
-## POST /favoritos/{productoId}
-
-Agrega un producto a la lista de favoritos del usuario.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|------|-----------|-------------|
-| productoId | number | Sí | Identificador del producto que se desea agregar. Se valida como número entero mediante `ParseIntPipe`. |
-
-### Ejemplo de solicitud
-
-```http
-POST /favoritos/1
-```
-
-No requiere Request Body.
-
-### Response — 201 Created
-
-```json
-{
-  "id": 1,
-  "productoId": 1,
-  "nombre": "Mermelada de frutilla",
-  "precio": 5000,
-  "imagen": "https://placehold.co/600x400"
-}
-```
-
-### Response — 400 Bad Request
-
-Se produce cuando `productoId` no tiene un formato de número entero válido.
-
-La estructura concreta del mensaje depende del manejo de errores configurado en la aplicación.
-
-## DELETE /favoritos/{productoId}
-
-Elimina un producto de la lista de favoritos del usuario.
-
-### Path Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-|-----------|------|-----------|-------------|
-| productoId | number | Sí | Identificador del producto que se desea eliminar. Se valida como número entero mediante `ParseIntPipe`. |
-
-### Ejemplo de solicitud
-
-```http
-DELETE /favoritos/1
-```
-
-### Response — 204 No Content
-
-No se retorna un cuerpo en la respuesta.
-
-### Response — 400 Bad Request
-
-Se produce cuando `productoId` no tiene un formato de número entero válido.
-
-La estructura concreta del mensaje depende del manejo de errores configurado en la aplicación.
+| Campo | Tipo | Restricción o valores |
+|---|---|---|
+| `productoId` | `number` | mín. 1 |

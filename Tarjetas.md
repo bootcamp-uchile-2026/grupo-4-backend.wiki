@@ -1,5 +1,10 @@
 # Tarjetas
 
+> **Diseño histórico · fuera de la API 1.2.0.** Las rutas y respuestas de esta página son propuestas de diseño. No se encuentran registradas en esta versión. No enviar datos personales ni de pago. Consulta [las operaciones vigentes](Home).
+
+<details>
+<summary>Ver contrato preliminar de los primeros hitos</summary>
+
 Servicio encargado de recibir los datos de una tarjeta de pago y devolver el resultado de su procesamiento.
 
 El servicio expone una operación para enviar la información de la tarjeta y obtener una respuesta con el identificador de la operación, el nombre del titular, los últimos cuatro dígitos y un mensaje.
@@ -131,3 +136,5 @@ El contenido exacto del error puede variar de acuerdo con la configuración glob
 - No incluir el número completo de tarjeta ni el CVV en respuestas HTTP, registros de auditoría o logs.
 - No almacenar ni procesar tarjetas reales directamente sin un proveedor de pagos y controles de seguridad adecuados.
 - Los ejemplos de esta Wiki deben utilizar exclusivamente datos de prueba.
+
+</details>

@@ -1,88 +1,57 @@
-# Documentación de la API Backend LaSobremesa
+# LaSobremesa · API 1.2.0
 
-Documentación técnica de los servicios, endpoints, modelos y contratos de la API Backend del ecommerce **LaSobremesa**.
+Guía de integración para web y mobile · 14 de diciembre de 2026
 
-Esta Wiki tiene como objetivo centralizar la documentación de la API y facilitar el desarrollo, integración y mantenimiento de los distintos servicios del proyecto.
+**Producción** · [https://13-184-190-150.sslip.io](https://13-184-190-150.sslip.io) · [Swagger](https://13-184-190-150.sslip.io/api) · [OpenAPI](https://13-184-190-150.sslip.io/api-json)
 
----
+Usa la URL base **sin** `/api` para las peticiones. El sufijo `/api` abre Swagger. La ruta `GET /` devuelve `Hello World!` y solo comprueba que el proceso responde.
 
-## Sobre el proyecto
+## Cambios para integrar la versión 1.2.0
 
-**LaSobremesa** es un ecommerce orientado a la comercialización de productos artesanales provenientes de proveedores locales.
-
-El backend expone una API REST organizada en distintos dominios de negocio, incluyendo catálogo, usuarios y proveedores, carrito y pedidos, checkout, autenticación y cuenta, comunidad y fidelización, y logística.
-
----
+1. [Registro e inicio de sesión](Autenticación) · añadir RUT y fecha de nacimiento. Aceptar teléfonos fijos y móviles. Para ver la cuenta activa usa [mi perfil](Usuarios).
+2. [Nuevo productor](Proveedores) · incluir los datos del responsable en el mismo formulario que el negocio y las imágenes. La cuenta se crea en esa operación.
+3. [Productos](Productos) · enviar FormData al crear y usar [Stock](Stock) para cambiar cantidades. Si se solicita paginación, leer el arreglo en `respuesta.productos`.
+4. [Favoritos](Favoritos) · usar la lista del usuario para los corazones y `destacado` para la portada.
+5. [Reseñas](Reseñas) · mostrar el promedio junto al número de reseñas. Aún no se comprueban compras previas.
 
 ## Servicios
 
-### Catálogo
+| Área | Páginas | Alcance |
+|---|---|---|
+| Cuenta | [Autenticación](Autenticación) · [Usuarios y roles](Usuarios) | Registro, JWT, perfil y administración. Verificación de correo parcial |
+| Tienda | [Productos](Productos) · [Categorías](Categorías) · [Stock](Stock) · [Proveedores](Proveedores) | Catálogo, imágenes, inventario y cuentas de productores |
+| Comunidad | [Favoritos](Favoritos) · [Reseñas](Reseñas) · [Suscripciones](Suscripciones) | Preferencias, reseñas y catálogo de planes |
+| Logística | [Despachos](Despachos) | Zonas, despacho y seguimiento |
+| Compra | [Carrito](Carrito) · [Pedidos](Pedidos) | Respuestas simuladas. No confirman una compra |
+| Infraestructura | [Modelo de datos](Modelo-de-datos) · [Despliegue](Despliegue) | MySQL, migraciones y HTTPS |
 
-Servicios relacionados con los productos disponibles en la tienda.
+**Diseño histórico sin rutas activas** · [Direcciones](Direcciones) · [Checkout](Checkout) · [Datos de facturación](Datos-de-facturación) · [Confirmación de compra](Confirmación-de-compra) · [Tarjetas](Tarjetas)
 
-- [Productos](Productos)
-- [Categorías](Categorías)
-- [Favoritos](Favoritos)
-- [Stock](Stock)
+## Pruebas locales
 
-### Usuarios y proveedores
+```bash
+export BASE=http://localhost:3000
+curl "$BASE/categorias"
+curl "$BASE/productos?pagina=1&limite=9&orden=valoracion"
+```
 
-Servicios relacionados con los usuarios del sistema, proveedores locales y sus direcciones.
+Los ejemplos de escritura usan una cuenta de prueba con el rol indicado. Define `TOKEN` con el valor de `access_token` de esa sesión y `CLAVE_PRUEBA` para el alta del productor. No publiques esas variables en el repositorio. Sustituye los parámetros entre llaves por ID reales.
 
-- [Usuarios](Usuarios)
-- [Proveedores](Proveedores)
-- [Direcciones](Direcciones)
-- [Tarjetas](Tarjetas)
+## Convenciones de la API
 
-### Carrito y pedidos
+- Enviar JSON salvo en los formularios indicados. Las propiedades ajenas al DTO pueden producir un 400.
+- En rutas protegidas incluir `Authorization: Bearer <token>`. Un 401 indica que falta una sesión válida y un 403 indica acceso denegado.
+- Un 201 indica creación y un 204 no lleva cuerpo. No intentes leer JSON en un 204.
+- Ante un error revisa `message` (texto o lista) y guarda `requestId` para soporte. Se puede enviar `x-request-id`.
+- Un 404 indica recurso inexistente y un 409 indica conflicto. En los formularios revisa el tamaño de archivo ante 413 y el tipo de contenido ante 415.
 
-Servicios relacionados con el proceso de compra y gestión de pedidos.
+## Flujo de ramas
 
-- [Carrito](Carrito)
-- Ítems del carrito
-- [Pedidos](Pedidos)
-- Detalle de pedidos
-- Estados de pedidos
-- Historial de pedidos
+Desarrollar los cambios en una rama de trabajo y abrir un PR hacia `develop`. La versión 1.2.0 se construyó desde `develop` en `0254ece`. La rama `main` conserva el hito 3 a la fecha de esta versión.
 
-### Checkout
+## Antecedentes del diseño
 
-Servicios relacionados con el proceso de finalización de compra.
-
-- [Checkout](Checkout)
-- Datos de despacho
-- [Datos de facturación](Datos-de-facturación)
-- Métodos de pago
-- [Confirmación de compra](Confirmación-de-compra)
-
-### Autenticación y cuenta
-
-Servicios relacionados con autenticación, registro y gestión de cuentas.
-
-- [Autenticación](Autenticación)
-- Cuenta
-- Registro
-- Recuperación de contraseña
-- Verificación de correo electrónico
-
-### Comunidad y fidelización
-
-Servicios relacionados con la interacción de los usuarios y su relación con el ecommerce.
-
-- [Suscripciones](Suscripciones)
-- [Reseñas](Reseñas)
-
-### Logística 
-
-Servicios relacionados con la gestión y seguimiento del despacho de los pedidos.
-
-- Despacho
-- Métodos de entrega
-- Tiempo de entrega
-- Seguimiento de despacho
-- Zonas de despacho
-
----
+El mapa siguiente conserva el diseño inicial. Para saber qué rutas se pueden consumir hoy, usa la tabla de servicios anterior.
 
 ## Relación con el Sitemap y Wireframes
 
@@ -130,179 +99,6 @@ La siguiente tabla muestra la relación entre las secciones del Sitemap, las fun
 
 ---
 
-## Organización de la API
-
-La API está organizada en dominios funcionales, los cuales agrupan los distintos servicios del ecommerce.
-
-| Dominio | Servicios |
-|---|---|
-| Catálogo | Productos, Categorías, Favoritos, Stock |
-| Usuarios y proveedores | Usuarios, Proveedores, Direcciones, Tarjetas |
-| Carrito y pedidos | Carrito, Ítems del carrito, Pedidos, Detalle de pedidos, Estados de pedidos, Historial de pedidos |
-| Checkout | Checkout, Datos de despacho, Datos de facturación, Métodos de pago, Confirmación de compra |
-| Autenticación y cuenta | Autenticación, Cuenta, Registro, Recuperación de contraseña, Verificación de correo electrónico |
-| Comunidad y fidelización | Suscripciones, Reseñas |
-| Logística | Despacho, Métodos de entrega, Tiempo de entrega, Seguimiento de despacho, Zonas de despacho |
-
----
-
-## Estado de los servicios
-
-El estado de cada servicio refleja su avance de implementación para el Hito 2. Los servicios implementados utilizan comportamiento simulado y no necesariamente cuentan con persistencia ni lógica de negocio completa.
-
-| Dominio | Servicio | Estado |
-|---|---|---|
-| Catálogo | Productos | 🟢 Implementado (simulado) |
-| Catálogo | Categorías | 🟡 En desarrollo |
-| Catálogo | Favoritos | 🟢 Implementado (simulado) |
-| Catálogo | Stock | 🟡 En desarrollo |
-| Usuarios y proveedores | Usuarios | 🟡 En desarrollo |
-| Usuarios y proveedores | Proveedores | 🟢 Implementado (simulado) |
-| Usuarios y proveedores | Direcciones | 🟡 En desarrollo |
-| Usuarios y proveedores | Tarjetas | 🟢 Implementado (simulado) |
-| Carrito y pedidos | Carrito | 🟡 En desarrollo |
-| Carrito y pedidos | Ítems del carrito | 🟡 En desarrollo |
-| Carrito y pedidos | Pedidos | 🟡 En desarrollo |
-| Carrito y pedidos | Detalle de pedidos | 🟡 En desarrollo |
-| Carrito y pedidos | Estados de pedidos | 🟡 En desarrollo |
-| Carrito y pedidos | Historial de pedidos | 🟡 En desarrollo |
-| Checkout | Checkout | 🟢 Implementado (simulado) |
-| Checkout | Datos de despacho | 🟡 En desarrollo |
-| Checkout | Datos de facturación | 🟢 Implementado (simulado) |
-| Checkout | Métodos de pago | 🟡 En desarrollo |
-| Checkout | Confirmación de compra | 🟢 Implementado (simulado) |
-| Autenticación y cuenta | Autenticación | 🟢 Implementado (simulado) |
-| Autenticación y cuenta | Cuenta | 🟡 En desarrollo |
-| Autenticación y cuenta | Registro | 🟢 Implementado (simulado) |
-| Autenticación y cuenta | Recuperación de contraseña | 🟡 En desarrollo |
-| Autenticación y cuenta | Verificación de correo electrónico | 🟡 En desarrollo |
-| Comunidad y fidelización | Suscripciones | 🟡 En desarrollo |
-| Comunidad y fidelización | Reseñas | 🟢 Implementado (simulado) |
-| Logística | Despacho | 🟡 En desarrollo |
-| Logística | Métodos de entrega | 🟡 En desarrollo |
-| Logística | Tiempo de entrega | 🟡 En desarrollo |
-| Logística | Seguimiento de despacho | 🟡 En desarrollo |
-| Logística | Zonas de despacho | 🟡 En desarrollo |
-
-> Los estados corresponden al avance actual del proyecto y pueden cambiar durante el desarrollo.
-
----
-
-## Flujo de ramas
-
-El proyecto utiliza una estrategia de ramas para organizar el desarrollo, integrar las funcionalidades y mantener estable la versión principal.
-
-- **`main`**: rama principal y estable del proyecto.
-- **`develop`**: rama de integración donde se incorporan y validan las funcionalidades desarrolladas por el equipo.
-- **`feature/*`**: ramas de trabajo para implementar funcionalidades específicas.
-
-### Flujo de trabajo
-
-1. Crear una rama `feature/*` a partir de `develop`.
-2. Desarrollar y probar los cambios en la rama correspondiente.
-3. Crear un Pull Request (PR) desde `feature/*` hacia `develop`.
-4. Revisar y aprobar el PR antes de integrar los cambios en `develop`.
-5. Validar la integración de las funcionalidades en `develop`.
-6. Crear un Pull Request desde `develop` hacia `main` cuando la versión esté lista.
-7. Revisar y aprobar el PR para incorporar los cambios en `main`.
-
-Este flujo permite integrar y validar el trabajo del equipo antes de incorporarlo a la rama principal estable.
-
-### Rama principal
-
-La rama `main` contiene el código estable del proyecto y no se utiliza para desarrollar directamente.
-
-### Ramas de funcionalidades
-
-Cada servicio o funcionalidad se desarrolla en una rama independiente utilizando la siguiente nomenclatura:
-
-`feature/<nombre-del-servicio>`
-
-Ejemplos:
-
-- `feature/productos`
-- `feature/categorias`
-- `feature/direcciones`
-- `feature/usuarios`
-- `feature/proveedores`
-
-### Pull Requests
-
-Una vez finalizado el desarrollo de una funcionalidad, se crea un Pull Request desde la rama `feature/*` correspondiente hacia `develop`.
-
-Los cambios deben ser revisados antes de realizar el merge.
-
----
-
-## Convenciones de la API
-
-La API utiliza una arquitectura REST y sigue las siguientes convenciones:
-
-### Métodos HTTP
-
-| Método | Uso |
-|---|---|
-| `GET` | Consultar recursos |
-| `POST` | Crear recursos |
-| `PUT` | Actualizar completamente un recurso |
-| `PATCH` | Actualizar parcialmente un recurso |
-| `DELETE` | Eliminar recursos |
-
-### Parámetros
-
-- Los identificadores de recursos se utilizan como parámetros de ruta.
-- Los filtros de búsqueda se envían mediante query parameters.
-- Los datos para crear o actualizar recursos se envían mediante `Request Body`.
-
-### Respuestas
-
-Las respuestas exitosas utilizan códigos HTTP según la operación realizada.
-
-| Código | Uso |
-|---|---|
-| `200 OK` | Operación exitosa |
-| `201 Created` | Recurso creado correctamente |
-| `204 No Content` | Operación exitosa sin contenido |
-| `400 Bad Request` | Datos o parámetros inválidos |
-| `404 Not Found` | Recurso no encontrado |
-| `409 Conflict` | Conflicto con el estado actual del recurso |
-
----
-
-## Documentación de cada servicio
-
-Cada página de servicio contiene:
-
-- Descripción del servicio.
-- Endpoints disponibles.
-- Modelos utilizados.
-- DTOs de entrada y salida.
-- Parámetros de ruta.
-- Query parameters.
-- Request Bodies.
-- Ejemplos de respuestas.
-- Códigos HTTP.
-- Respuestas de error.
-
----
-
-## Contratos de la API
-
-Los contratos de los endpoints se documentan utilizando **Swagger/OpenAPI**.
-
-La documentación incluye:
-
-- Parámetros de entrada.
-- DTOs.
-- Tipos de respuesta.
-- Códigos HTTP.
-- Ejemplos de datos.
-- Respuestas de error.
-
-La documentación Swagger sirve como referencia técnica complementaria a esta Wiki.
-
----
-
 ## Alcance del Hito 1
 
 Durante el Hito 1 se define la estructura inicial del backend y los principales contratos de la API.
@@ -345,123 +141,3 @@ La implementación de este hito constituye una primera versión funcional de la 
 La persistencia definitiva, el modelo físico de la base de datos y la integración completa de los procesos de negocio se desarrollarán según el alcance de las siguientes etapas del proyecto.
 
 ---
-
-## Servicios definidos
-
-A continuación se indican los endpoints actualmente definidos para cada servicio.
-
-### Productos
-
-- `GET /productos` - Obtener lista de productos con filtros opcionales
-- `GET /productos/top-ventas` - Obtener productos más vendidos
-- `GET /productos/{id}` - Obtener producto por ID
-- `POST /productos` - Crear producto
-- `PATCH /productos/{id}` - Actualizar producto
-- `DELETE /productos/{id}` - Eliminar producto
-
-### Categorías
-
-- `GET /categorias` - Obtener lista de categorías con filtro opcional por nombre
-- `GET /categorias/top` - Obtener categorías más utilizadas
-- `GET /categorias/{id}` - Obtener categoría por ID
-- `POST /categorias` - Crear categoría
-- `PATCH /categorias/{id}` - Actualizar categoría
-- `DELETE /categorias/{id}` - Eliminar categoría
-
-### Stock
-
-- `GET /stock/{productoId}` - Obtener stock de un producto
-- `POST /stock` - Crear registro de stock
-- `PATCH /stock/{productoId}` - Actualizar stock de un producto
-- `DELETE /stock/{productoId}` - Eliminar registro de stock
-
-### Usuarios
-
-- `GET /usuarios` - Obtener lista de usuarios
-- `GET /usuarios/{id}` - Obtener usuario por ID
-- `POST /usuarios` - Crear usuario
-- `PATCH /usuarios/{id}` - Actualizar usuario
-- `DELETE /usuarios/{id}` - Eliminar usuario
-
-### Proveedores
-
-- `GET /proveedores` - Obtener lista de proveedores
-- `GET /proveedores/{id}` - Obtener proveedor por ID
-- `POST /proveedores` - Crear proveedor
-- `PATCH /proveedores/{id}` - Actualizar proveedor
-- `DELETE /proveedores/{id}` - Eliminar proveedor
-
-### Direcciones
-
-- `GET /direcciones` - Obtener lista de direcciones
-- `GET /direcciones/{id}` - Obtener dirección por ID
-- `POST /direcciones` - Crear dirección
-- `PATCH /direcciones/{id}` - Actualizar dirección
-- `DELETE /direcciones/{id}` - Eliminar dirección
-
-### Carrito
-
-- `GET /carrito` - Obtener información del carrito
-- `POST /carrito/items` - Agregar un producto al carrito
-- `PUT /carrito/items/{itemId}` - Actualizar la cantidad de un producto
-- `DELETE /carrito/items/{itemId}` - Eliminar un producto del carrito
-- `DELETE /carrito` - Vaciar el carrito completo
-
-### Pedidos
-
-- `GET /pedidos` - Obtener lista de pedidos
-- `GET /pedidos/{id}` - Obtener pedido por ID
-- `POST /pedidos` - Crear pedido
-- `PATCH /pedidos/{id}/estado` - Actualizar estado del pedido
-
-### Reseñas
-
-- `GET /resenas` - Obtener lista de reseñas con filtros opcionales.
-- `GET /resenas/{id}` - Obtener reseña por ID.
-- `POST /resenas` - Crear reseña.
-- `PATCH /resenas/{id}` - Actualizar parcialmente una reseña.
-- `DELETE /resenas/{id}` - Eliminar reseña.
-
-### Suscripciones
-
-- `GET /suscripciones` - Obtener suscripciones
-- `POST /suscripciones` - Crear suscripción
-- `PATCH /suscripciones/{id}` - Modificar suscripción
-- `PUT /suscripciones/{id}` - Modificar datos de suscripción
-- `DELETE /suscripciones/{id}` - Deshabilitar suscripción
-
-### Checkout
-
-- `POST /checkout` - Iniciar el proceso de compra (simulado).
-
-### Autenticación
-
-- `POST /autenticacion/registro` - Registrar un usuario (simulado).
-- `POST /autenticacion/login` - Iniciar sesión (simulado).
-
-
-### Despacho
-
-- `GET (/shipping)` - Obtener despachos
-- `POST (/shipping)` - crear nuevo despacho
-- `PUT(/shipping/{id})` - Modificar totalmente despacho
-- `PATCH (/shipping/{id})` - Modificar parcialmente despacho 
-- `DELETE (/shipping/{id})` - Eliminar despacho
-
-### Datos de facturación
-
-- `POST /datos-facturacion` - Ingresar datos de facturación (simulado).
-
-### Confirmación de compra
-
-- `POST /confirmacion-compra` - Generar una confirmación de compra simulada.
-
-### Tarjetas
-
-- `POST /tarjetas` - Simular el procesamiento de una tarjeta.
-
-### Favoritos
-
-- `GET /favoritos` - Obtener la lista de productos favoritos.
-- `POST /favoritos/{productoId}` - Agregar un producto a favoritos.
-- `DELETE /favoritos/{productoId}` - Eliminar un producto de favoritos.
