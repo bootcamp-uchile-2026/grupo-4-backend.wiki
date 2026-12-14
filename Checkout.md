@@ -1,9 +1,6 @@
 # Checkout
 
-> **Diseño histórico · fuera de la API 1.2.0.** Las rutas y respuestas de esta página son propuestas de diseño. No se encuentran registradas en esta versión. No enviar datos personales ni de pago. Consulta [las operaciones vigentes](Home).
-
-<details>
-<summary>Ver contrato preliminar de los primeros hitos</summary>
+> Este contrato corresponde al diseño inicial. Sus rutas no están habilitadas en la versión 1.2.0.
 
 Servicio encargado de iniciar el proceso de checkout del ecommerce.
 
@@ -70,5 +67,3 @@ Swagger contempla la respuesta HTTP `400 Bad Request` con la descripción «Soli
 # Documentación OpenAPI/Swagger
 
 La operación `POST /checkout` está documentada bajo la etiqueta **Checkout**, con su descripción y las respuestas HTTP `201` y `400`.
-
-</details>

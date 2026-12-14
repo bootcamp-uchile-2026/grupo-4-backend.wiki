@@ -1,103 +1,253 @@
 # Autenticación
 
-[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
+Servicio encargado de exponer las operaciones de registro e inicio de sesión de usuarios del ecommerce.
 
-Para registrar un cliente usa `POST /registro`. La API asigna el rol CLIENTE. Envía el RUT como texto con dígito verificador y una fecha real en formato AAAA-MM-DD que no sea futura. El teléfono debe empezar por +562 o +569 y llevar ocho dígitos más. La contraseña debe tener entre 8 y 72 caracteres.
+# Endpoints
 
-## Crear una cuenta de prueba en desarrollo
+- `POST /registro` - Registrar usuario
+- `POST /autenticacion/login` - Iniciar sesión
+- `POST /recuperacion-password` - Solicitar recuperación de contraseña
+- `POST /recuperacion-password/confirmar` - Cambiar contraseña
+- `GET /verificacion-correo/estado` - Consultar estado de verificación
 
-```json
-{
-  "nombre": "Ana", "apellido": "Torres",
-  "email": "ana.torres@example.com", "telefono": "+56212345678",
-  "rut": "12.345.678-5", "fechaNacimiento": "1995-04-18",
-  "password": "EjemploLocal123!", "confirmarPassword": "EjemploLocal123!"
-}
-```
+# Modelo
 
-Un RUT o correo en uso produce un 409. Para iniciar sesión, envía solo `email` y `password` a `POST /autenticacion/login`. Usa el valor de `access_token` como Bearer y consulta [mi perfil](Usuarios) para conocer el rol.
+## Autenticacion
 
-**Alcance de la cuenta.** Se puede consultar el estado de verificación. El envío y la confirmación del correo siguen pendientes. La recuperación actual devuelve el token en la respuesta. Mantener ese flujo fuera de la interfaz pública hasta implementar la entrega privada por correo.
+El modelo `Autenticacion` declara el siguiente atributo:
 
-## Operaciones
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| email | string | Correo electrónico asociado al usuario |
 
-| Método y ruta | Acceso | Entrada | Respuesta |
-|---|---|---|---|
-| `POST /registro` | Sin JWT | JSON · `RegistroDto` | 201 · `UsuarioResponseDto` |
-| `POST /autenticacion/login` | Sin JWT | JSON · `LoginAutenticacionDto` | 200 · `{access_token}` |
-| `POST /recuperacion-password` | Sin JWT | JSON · `SolicitarRecuperacionDto` | 201 · `SolicitudRecuperacionResponseDto` |
-| `POST /recuperacion-password/confirmar` | Sin JWT | JSON · `ConfirmarRecuperacionDto` | 200 · `MensajeResponseDto` |
-| `GET /verificacion-correo/estado` | Sin JWT | Consulta · `email (obligatorio)` | 200 · `EstadoVerificacionResponseDto` |
-
-## Campos de entrada y salida
-
-En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
+## DTOs
 
 ### RegistroDto
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `nombre` `*` | `string` | — |
-| `apellido` `*` | `string` | — |
-| `email` `*` | `string` | — |
-| `telefono` `*` | `string` | — |
-| `rut` `*` | `string` | — |
-| `fechaNacimiento` `*` | `date` | — |
-| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
-| `confirmarPassword` `*` | `string` | — |
+DTO de entrada para registrar un usuario. Extiende `CreateUsuarioDto` del módulo Usuarios.
 
-### UsuarioResponseDto
+#### Campos
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `id` | `number` | — |
-| `nombre` | `string` | — |
-| `apellido` | `string` | — |
-| `email` | `string` | — |
-| `telefono` | `string o null` | — |
-| `rut` | `string` | admite null |
-| `fechaNacimiento` | `date` | admite null |
-| `rol` | `string` | `CLIENTE`, `ADMIN`, `PROVEEDOR` |
+| Campo | Tipo | Requerido en el contrato | Descripción |
+|-------|------|--------------------------|-------------|
+| nombre | string | Sí | Nombre del usuario |
+| apellido | string | Sí | Apellido del usuario |
+| email | string | Sí | Correo electrónico del usuario |
+| telefono | string | Sí | Teléfono del usuario |
+| rut | string | Sí | RUT único con dígito verificador |
+| fechaNacimiento | string | Sí | Fecha válida en formato AAAA-MM-DD, sin fechas futuras |
+| password | string | Sí | Contraseña de 8 a 72 caracteres |
+| confirmarPassword | string | Sí | Debe coincidir con password |
+
+El teléfono debe comenzar con `+562` o `+569` y continuar con ocho dígitos. Se acepta el RUT con o sin puntos y guion. El registro asigna el rol CLIENTE.
+
+#### Ejemplo de Request Body
+
+```json
+{
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "email": "juan@example.com",
+  "telefono": "+56912345678",
+  "password": "MiPassword123!",
+  "rut": "12345678-5",
+  "fechaNacimiento": "1995-04-18",
+  "confirmarPassword": "MiPassword123!"
+}
+```
 
 ### LoginAutenticacionDto
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `email` `*` | `string` | — |
-| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
+DTO utilizado para enviar credenciales de inicio de sesión.
 
-### SolicitarRecuperacionDto
+| Campo | Tipo | Requerido | Validación |
+|-------|------|-----------|------------|
+| email | string | Sí | `@IsEmail()` comprueba el formato de correo electrónico |
+| password | string | Sí | `@IsString()`, `@IsNotEmpty()` y `@Matches(/\S/)` impiden valores no textuales, vacíos o compuestos únicamente por espacios |
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `email` `*` | `string` | — |
+Swagger declara para la contraseña una longitud de referencia de **8 a 72 caracteres**, pero el DTO de login **no utiliza** `@MinLength()` ni `@MaxLength()` para exigirla.
 
-### SolicitudRecuperacionResponseDto
+#### Ejemplo de Request Body
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `id` | `string` | — |
-| `email` | `string` | — |
-| `token` | `string` | — |
-| `expiraEn` | `date-time` | — |
-| `usada` | `boolean` | — |
+```json
+{
+  "email": "juan@example.com",
+  "password": "MiPassword123!"
+}
+```
 
-### ConfirmarRecuperacionDto
+### UsuarioResponseDto
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `token` `*` | `string` | — |
-| `nuevaPassword` `*` | `string` | longitud mín. 8, longitud máx. 72 |
+El registro devuelve `UsuarioResponseDto`, definido en el módulo Usuarios. El servicio de Autenticación construye su respuesta con estos campos:
 
-### MensajeResponseDto
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id | number | Identificador del usuario |
+| nombre | string | Nombre del usuario |
+| apellido | string | Apellido del usuario |
+| email | string | Correo electrónico |
+| telefono | string | Teléfono del usuario |
+| rut | string | RUT normalizado del usuario |
+| fechaNacimiento | string | Fecha de nacimiento |
+| rol | string | Rol del usuario |
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `mensaje` | `string` | — |
+La contraseña **no se incluye** en la respuesta.
 
-### EstadoVerificacionResponseDto
+### Respuesta de inicio de sesión
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `email` | `string` | — |
-| `verificado` | `boolean` | — |
+El endpoint de login devuelve un objeto con una propiedad `access_token` de tipo `string`.
+
+---
+
+# Endpoints detallados
+
+## POST /registro
+
+Recibe los datos necesarios para el registro de un usuario.
+
+### Request Body
+
+Utiliza `RegistroDto`.
+
+```json
+{
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "email": "juan@example.com",
+  "telefono": "+56912345678",
+  "password": "MiPassword123!",
+  "rut": "12345678-5",
+  "fechaNacimiento": "1995-04-18",
+  "confirmarPassword": "MiPassword123!"
+}
+```
+
+### Response — 201 Created
+
+Devuelve la información pública del usuario en la estructura de `UsuarioResponseDto`.
+
+```json
+{
+  "id": 1,
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "email": "juan@example.com",
+  "telefono": "+56912345678",
+  "rut": "12345678-5",
+  "fechaNacimiento": "1995-04-18",
+  "rol": "CLIENTE"
+}
+```
+
+No se retorna la contraseña.
+
+### Response — 409 Conflict
+
+El correo o el RUT ya están registrados.
+
+## POST /autenticacion/login
+
+Recibe las credenciales de acceso de un usuario.
+
+### Request Body
+
+Utiliza `LoginAutenticacionDto`.
+
+```json
+{
+  "email": "juan@example.com",
+  "password": "MiPassword123!"
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "access_token": "<JWT>"
+}
+```
+
+Utiliza el token en el encabezado `Authorization: Bearer <JWT>` al consultar [Usuarios](Usuarios) u otros recursos protegidos.
+
+### Response — 401 Unauthorized
+
+Las credenciales no son válidas.
+
+### Response — 400 Bad Request
+
+Cuando está habilitado `ValidationPipe`, los datos que incumplen las validaciones del DTO pueden generar HTTP 400. Por ejemplo, un correo con formato inválido o una contraseña formada solo por espacios.
+
+El formato exacto del cuerpo de error depende de la configuración global de validación y filtros de excepciones.
+
+## POST /recuperacion-password
+
+Genera un token válido durante 15 minutos. El flujo actual devuelve el token directamente y aún requiere implementar su envío privado.
+
+### Request Body
+
+```json
+{
+  "email": "juan@example.com"
+}
+```
+
+### Response — 201 Created
+
+```json
+{
+  "id": "1",
+  "email": "juan@example.com",
+  "token": "<token>",
+  "expiraEn": "2026-12-14T12:15:00.000Z",
+  "usada": false
+}
+```
+
+## POST /recuperacion-password/confirmar
+
+Recibe el token vigente y la contraseña nueva.
+
+### Request Body
+
+```json
+{
+  "token": "<token>",
+  "nuevaPassword": "EjemploNuevo123!"
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "mensaje": "Contraseña actualizada correctamente."
+}
+```
+
+## GET /verificacion-correo/estado
+
+Consulta el estado del correo. El envío de correos de verificación sigue pendiente.
+
+### Query Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| email | string | Sí | Correo del usuario |
+
+### Response — 200 OK
+
+```json
+{
+  "email": "juan@example.com",
+  "verificado": false
+}
+```
+
+---
+
+# Consideraciones de integración
+
+- El registro y el inicio de sesión aceptan sus datos mediante el cuerpo de la solicitud JSON.
+- La respuesta de registro utiliza `UsuarioResponseDto`, compartido con el módulo Usuarios.
+- La documentación OpenAPI/Swagger del proyecto es la referencia para consultar los contratos expuestos por el backend.

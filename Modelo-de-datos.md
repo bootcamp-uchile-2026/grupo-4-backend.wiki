@@ -1,10 +1,4 @@
-# Modelo entidad-relación — LaSobremesa
-
-[Inicio](Home) · [Despliegue](Despliegue) · **1.2.0**
-
-La migración 6 añade `usuarios.rut` (único) y `usuarios.fecha_nacimiento`. La 7 incorpora `origen`, `comuna` y `region` a proveedores. La columna histórica `productos.favorito` corresponde a `destacado` en la API. La relación de favoritos personales se almacena aparte.
-
-El diagrama representa tablas. Para consultar el estado real de las operaciones de compra revisa [Pedidos](Pedidos) y [Carrito](Carrito).
+# Modelo de datos
 
 Modelo relacional de LaSobremesa. El diagrama refleja el esquema definido en `script.sql` y las modificaciones aplicadas mediante migraciones TypeORM, incluidos los datos de registro, la ubicación de proveedores y la gestión de imágenes.
 
@@ -262,10 +256,19 @@ erDiagram
 - `roles.nombre` tiene una restricción de unicidad.
 - `carrito_items` y `pedido_items` representan los productos asociados a carritos y pedidos.
 - `suscripcion_productos` utiliza una clave primaria compuesta.
-- Los métodos de pago almacenan referencias tokenizadas. No se guarda el CVV.
+- Los métodos de pago almacenan referencias tokenizadas; no se guarda el CVV.
 - `imagenes` almacena las rutas y los metadatos de las imágenes asociadas a productos y proveedores.
 - Un producto o proveedor puede tener múltiples imágenes.
 - Cada imagen pertenece exclusivamente a un producto o a un proveedor, mediante la restricción `CHK_imagenes_propietario`.
 - `imagenes.es_principal` identifica la imagen destacada. La aplicación controla que exista como máximo una imagen principal por producto o proveedor.
 - Los archivos físicos se almacenan en `/uploads`, utilizando volúmenes persistentes de Docker.
 - Las cardinalidades representan las restricciones SQL, no necesariamente todas las reglas de negocio.
+
+## Migraciones de la versión 1.2.0
+
+| Migración | Tabla | Campos incorporados |
+|---|---|---|
+| AgregarDatosUsuario | usuarios | rut, fecha_nacimiento |
+| AgregarUbicacionProveedores | proveedores | origen, comuna, region |
+
+El campo `productos.favorito` se expone como `destacado` en el catálogo. Los [favoritos de cada usuario](Favoritos) mantienen una relación independiente entre usuarios y productos.

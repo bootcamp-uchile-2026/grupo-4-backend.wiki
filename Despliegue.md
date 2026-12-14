@@ -1,42 +1,41 @@
-# Despliegue y verificación · 1.2.0
+# Despliegue
 
-[Inicio](Home) · [Modelo de datos](Modelo-de-datos)
+El backend de LaSobremesa se ejecuta en una instancia EC2 mediante Docker Compose. La API utiliza HTTPS y se conecta a MySQL a través de la red interna de los contenedores.
 
-## Desarrollo
+# Configuración
 
-Desde el repositorio del backend, configura las variables de `.env` a partir de `.env.example`. Conserva los secretos fuera de Git. Desde la raíz del proyecto arranca los servicios y consulta las migraciones.
+## Servicios
 
-```bash
-docker compose -f compose.dev.yaml up -d --build
-docker compose -f compose.dev.yaml ps
-docker compose -f compose.dev.yaml exec api npm run typeorm -- migration:show
-```
+| Servicio | Puerto | Descripción |
+|----------|--------|-------------|
+| api | 443 | Publica la API mediante HTTPS y dirige las solicitudes al puerto 3000 del contenedor |
+| db | 3306 | Base de datos MySQL 8 de uso interno |
+| acme | 80 | Atiende las solicitudes de validación del dominio |
+| certbot | — | Gestiona los certificados mediante el perfil certificates |
 
-Espera a que MySQL esté saludable y Nest haya arrancado. Swagger local queda en [localhost:3000/api](http://localhost:3000/api) con el puerto habitual.
+## Archivos de configuración
 
-## Producción sobre HTTPS
+| Archivo | Descripción |
+|---------|-------------|
+| Dockerfile | Compila el proyecto y genera la imagen de producción |
+| compose.prod.yaml | Define la API, la base de datos y los volúmenes persistentes |
+| compose.https.yaml | Agrega los certificados y los servicios de validación del dominio |
 
-El entorno combina `compose.prod.yaml` y `compose.https.yaml`. La variable `DOCKER_IMAGE` selecciona la imagen publicada. Para esta versión se usó la etiqueta `1.2.0`. El servidor conserva su propio archivo de entorno.
+## Variables de entorno
 
-- `DOMAIN` configura `TLS_DOMAIN`. Nest lee `privkey.pem` y `fullchain.pem` del directorio del dominio en el volumen de certificados. El puerto 443 del host apunta al 3000 del contenedor.
-- El servicio ACME atiende los desafíos HTTP en el puerto 80. Certbot usa el perfil `certificates`. El despliegue de la API requiere certificados vigentes.
-- El arranque ejecuta `npm run migration:run:prod` antes de `npm run start:prod`. La versión 1.2.0 tiene siete migraciones en total.
-- MySQL y los archivos subidos usan volúmenes persistentes. La limpieza se limita a etiquetas anteriores de la API que ya no están en uso.
+| Variable | Descripción |
+|----------|-------------|
+| DOCKER_IMAGE | Imagen y versión que utilizará la API |
+| API_HOST_PORT | Puerto publicado en el servidor |
+| DOMAIN | Dominio asociado al certificado |
+| TLS_DOMAIN | Dominio que utiliza NestJS para localizar los certificados |
 
-## Comprobación posterior
+# Actualización de la API
 
-```bash
-BASE=https://13-184-190-150.sslip.io
-curl -fsS "$BASE/api-json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["info"]["version"])'
-curl -fsS "$BASE/categorias"
-curl -fsS "$BASE/productos?pagina=1&limite=2&orden=valoracion"
-```
+1. Compilar y publicar la nueva imagen desde la versión integrada en `develop`.
+2. Actualizar la referencia de la imagen en el servidor y recrear el servicio de la API con ambos archivos de Compose.
+3. Verificar el resultado de las migraciones que se ejecutan antes del inicio de NestJS.
+4. Comprobar el acceso a [Swagger](https://13-184-190-150.sslip.io/api) y la respuesta de `GET /categorias`.
+5. Retirar las imágenes anteriores de la API que ya no utilice ningún contenedor.
 
-Comprueba la versión, el listado de categorías y el objeto paginado. Si la API falla, conserva la imagen anterior y revisa el arranque y las migraciones desde el servidor.
-
-```bash
-docker compose -f compose.prod.yaml -f compose.https.yaml ps
-docker compose -f compose.prod.yaml -f compose.https.yaml logs --tail=80 api
-```
-
-En el entorno de mantenimiento, el script local de despliegue verifica HTTPS desde EC2 y desde el equipo de publicación antes de limpiar imágenes. Los alias de mantenimiento son locales al equipo que despliega.
+La base de datos, las imágenes de los productos y proveedores y los certificados se conservan en volúmenes persistentes.

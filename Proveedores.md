@@ -1,128 +1,503 @@
 # Proveedores
 
-[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
+Servicio encargado de gestionar los proveedores locales que ofrecen productos artesanales dentro del ecommerce.
 
-## Alta desde «Nuevo productor» (A4)
+El servicio permite consultar, crear, actualizar y eliminar proveedores.
 
-Un administrador envía **una sola petición** a `POST /proveedores`. La API guarda la cuenta con rol PROVEEDOR y la ficha del negocio en una transacción. El correo sirve para iniciar sesión y el servidor asigna el rol. Crear la cuenta antes por separado puede producir un 409 por duplicado.
+Solo ADMIN puede crear y eliminar proveedores. El administrador y el proveedor titular pueden modificar la ficha y gestionar sus imágenes.
 
-| Sección del modal | Obligatorios | Opcionales |
-|---|---|---|
-| Negocio | `nombre`, `descripcion`, `email`, `telefono` | `origen`, `comuna`, `region`, `imagenes` |
-| Cuenta del productor | `nombreResponsable`, `apellido`, `rut`, `fechaNacimiento`, `password` | Ninguno |
+# Endpoints
 
-Usa los datos personales del responsable. El RUT debe ser válido y único. La fecha sigue el formato AAAA-MM-DD y no puede ser futura. El teléfono admite +562 o +569 y ocho dígitos. La contraseña admite de 8 a 72 caracteres. Omite los opcionales vacíos y envía el correo una sola vez. No se pide `confirmarPassword` en este formulario.
+- `GET /proveedores` - Obtener lista de proveedores
+- `GET /proveedores/{id}` - Obtener proveedor por ID
+- `POST /proveedores` - Crear proveedor
+- `PATCH /proveedores/{id}` - Actualizar proveedor
+- `DELETE /proveedores/{id}` - Eliminar proveedor
+- `POST /proveedores/{id}/imagenes` - Agregar imagen
+- `PATCH /proveedores/{id}/imagenes/{imagenId}/principal` - Establecer imagen principal
+- `DELETE /proveedores/{id}/imagenes/{imagenId}` - Eliminar imagen
 
-```bash
-curl -X POST "$BASE/proveedores" -H "Authorization: Bearer $TOKEN" \
-  -F 'nombre=Frutos del Valle' -F 'descripcion=Conservas artesanales' \
-  -F 'email=valle@example.com' -F 'telefono=+56212345678' \
-  -F 'nombreResponsable=Laura' -F 'apellido=Rojas' \
-  -F 'rut=12345670-K' -F 'fechaNacimiento=1990-05-12' \
-  --form-string "password=$CLAVE_PRUEBA" -F 'comuna=Paine' \
-  -F 'imagenes=@portada.jpg' -F 'imagenes=@local.png'
-```
+# Modelo
 
-El 201 devuelve la ficha con su ID e imágenes. Usa ese ID como `proveedorId` al crear un [producto](Productos) desde administración. El administrador o el proveedor titular pueden editar la ficha y sus imágenes. Solo ADMIN puede eliminarla. Al editar el correo también cambia el de la cuenta vinculada.
+## Proveedor
 
-## Imágenes
+Representa un proveedor de productos artesanales dentro del sistema.
 
-Usa `multipart/form-data` en el alta incluso sin archivos. Con FormData deja que el navegador defina el Content-Type y su separador. Repite `imagenes` para adjuntar hasta cinco archivos JPG, PNG o WEBP de máximo 1 MB cada uno. El primero queda como principal. Para agregar una imagen después, usa el campo singular `archivo` en la ruta de imágenes. Para mostrarla, concatena la URL base con `ruta`.
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id | number | Identificador único del proveedor |
+| nombre | string | Nombre comercial del proveedor |
+| descripcion | string | Descripción del proveedor |
+| email | string | Correo electrónico del proveedor |
+| telefono | string | Número de teléfono del proveedor |
+| origen | string | Lugar de origen del proveedor |
+| comuna | string | Comuna del proveedor |
+| region | string | Región del proveedor |
+| imagenes | ImagenResponseDto[] | Imágenes asociadas al proveedor |
 
-Los ejemplos usan las variables de [entorno local](Home). Cambia los nombres de archivo por rutas locales o quita esos campos.
+> **Seguridad:** `password` forma parte del modelo de entrada, pero no se expone en `ProveedorResponseDto`.
+## DTOs
 
-## Respuesta de alta · ejemplo
+### CreateProveedorDto
+
+DTO utilizado para crear el proveedor y la cuenta de su responsable en una sola operación. El correo se utiliza para iniciar sesión con el rol PROVEEDOR. En el formulario «Nuevo productor», la sección «Cuenta del productor» reúne `nombreResponsable`, `apellido`, `rut`, `fechaNacimiento` y `password`. No se necesita un registro previo.
+
+#### Campos
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| nombre | string | Sí | Nombre comercial del proveedor |
+| descripcion | string | Sí | Descripción del proveedor |
+| email | string | Sí | Correo electrónico del proveedor |
+| telefono | string | Sí | Número de teléfono del proveedor |
+| nombreResponsable | string | Sí | Nombre de la persona responsable del negocio |
+| apellido | string | Sí | Apellido del responsable |
+| rut | string | Sí | RUT único con dígito verificador |
+| fechaNacimiento | string | Sí | Fecha válida en formato AAAA-MM-DD, sin fechas futuras |
+| password | string | Sí | Contraseña de la cuenta del responsable |
+| origen | string | No | Lugar de origen |
+| comuna | string | No | Comuna |
+| region | string | No | Región |
+| imagenes | File[] | No | Archivos adjuntos al formulario |
+
+#### Validaciones definidas
+
+| Campo | Validaciones |
+|-------|--------------|
+| nombre | Debe ser texto, no estar vacío ni contener únicamente espacios en blanco. |
+| descripcion | Debe ser texto, no estar vacía ni contener únicamente espacios en blanco. |
+| email | Debe tener formato de correo electrónico válido y no estar vacío. |
+| telefono | El teléfono debe comenzar con `+562` o `+569` y continuar con ocho dígitos. |
+| rut | Se valida el dígito verificador del RUT del responsable. |
+| fechaNacimiento | Debe ser una fecha válida y no futura. |
+| password | Debe ser texto, no estar vacía y tener entre 8 y 72 caracteres. |
+
+Estas reglas están declaradas mediante decoradores de `class-validator` en `CreateProveedorDto`.
+
+El alta utiliza `multipart/form-data`, incluso sin imágenes. El campo `imagenes` se puede repetir hasta cinco veces, con archivos JPG, PNG o WEBP de hasta 1 MB cada uno. La primera imagen queda como principal.
+
+#### Ejemplo de Request Body
+
+| Campo | Valor de ejemplo |
+|-------|------------------|
+| nombre | Mermeladas del Valle |
+| descripcion | Productor artesanal de mermeladas elaboradas con frutas de la zona central. |
+| email | contacto@mermeladasdelvalle.cl |
+| telefono | +56912345678 |
+| password | MiPassword123! |
+| nombreResponsable | Laura |
+| apellido | Rojas |
+| rut | 12345670-K |
+| fechaNacimiento | 1990-05-12 |
+| origen | Valle del Maipo |
+| comuna | Paine |
+| region | Región Metropolitana |
+| imagenes | portada.jpg |
+
+### UpdateProveedorDto
+
+DTO utilizado para actualizar parcialmente un proveedor existente.
+
+Admite únicamente `nombre`, `descripcion`, `email`, `telefono`, `origen`, `comuna` y `region`. Todos son opcionales. Al modificar el correo se actualiza también el de la cuenta vinculada.
+
+Cuando se informa un campo, debe cumplir las mismas validaciones descritas en `CreateProveedorDto`.
+
+#### Ejemplo de Request Body
 
 ```json
 {
-  "id": 4,
-  "nombre": "Frutos del Valle",
-  "descripcion": "Conservas artesanales",
-  "email": "valle@example.com",
-  "telefono": "+56212345678",
-  "origen": null,
+  "nombre": "Mermeladas del Valle",
+  "telefono": "+56998765432"
+}
+```
+
+### ProveedorResponseDto
+
+DTO utilizado para representar un proveedor en las respuestas de la API.
+
+Incluye los datos del negocio, su ubicación y sus imágenes. La contraseña no se incluye en las respuestas.
+
+```json
+{
+  "id": 1,
+  "nombre": "Mermeladas del Valle",
+  "descripcion": "Productor artesanal de mermeladas elaboradas con frutas de la zona central.",
+  "email": "contacto@mermeladasdelvalle.cl",
+  "telefono": "+56912345678",
+  "origen": "Valle del Maipo",
   "comuna": "Paine",
-  "region": null,
+  "region": "Región Metropolitana",
   "imagenes": [
     {
       "id": 1,
-      "ruta": "/uploads/proveedores/portada.jpg",
+      "ruta": "/uploads/proveedores/ejemplo-1.jpg",
       "esPrincipal": true
-    },
-    {
-      "id": 2,
-      "ruta": "/uploads/proveedores/local.png",
-      "esPrincipal": false
     }
   ]
 }
 ```
 
-## Operaciones
+# Endpoints detallados
 
-| Método y ruta | Acceso | Entrada | Respuesta |
-|---|---|---|---|
-| `GET /proveedores` | Sin JWT | — | 200 · `ProveedorResponseDto[]` |
-| `POST /proveedores` | ADMIN | Formulario · `FormularioProveedorDto` | 201 · `ProveedorResponseDto` |
-| `GET /proveedores/{id}` | Sin JWT | — | 200 · `ProveedorResponseDto` |
-| `PATCH /proveedores/{id}` | ADMIN o proveedor titular | JSON · `UpdateProveedorDto` | 200 · `ProveedorResponseDto` |
-| `DELETE /proveedores/{id}` | ADMIN | — | 204 · `sin cuerpo` |
-| `POST /proveedores/{id}/imagenes` | ADMIN o proveedor titular | Formulario · `{archivo}` | 201 · `ImagenResponseDto` |
-| `PATCH /proveedores/{id}/imagenes/{imagenId}/principal` | ADMIN o proveedor titular | — | 200 · `ImagenResponseDto` |
-| `DELETE /proveedores/{id}/imagenes/{imagenId}` | ADMIN o proveedor titular | — | 204 · `sin cuerpo` |
+## GET /proveedores
 
-## Campos de entrada y salida
+Obtiene una lista de todos los proveedores disponibles.
 
-En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
+### Response — 200 OK
 
-### ProveedorResponseDto
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Mermeladas del Valle",
+    "descripcion": "Productor artesanal de mermeladas elaboradas con frutas de la zona central.",
+    "email": "contacto@mermeladasdelvalle.cl",
+    "telefono": "+56912345678",
+    "origen": "Valle del Maipo",
+    "comuna": "Paine",
+    "region": "Región Metropolitana",
+    "imagenes": [
+      {
+        "id": 1,
+        "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+        "esPrincipal": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Aceites del Valle",
+    "descripcion": "Productor de aceite de oliva artesanal.",
+    "email": "contacto@aceitesdelvalle.cl",
+    "telefono": "+56987654321",
+    "origen": "Valle del Maipo",
+    "comuna": "Paine",
+    "region": "Región Metropolitana",
+    "imagenes": [
+      {
+        "id": 2,
+        "ruta": "/uploads/proveedores/ejemplo-2.jpg",
+        "esPrincipal": true
+      }
+    ]
+  }
+]
+```
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `id` | `number` | — |
-| `nombre` | `string` | — |
-| `descripcion` | `string` | — |
-| `email` | `string` | — |
-| `telefono` | `string` | — |
-| `origen` | `string` | admite null |
-| `comuna` | `string` | admite null |
-| `region` | `string` | admite null |
-| `imagenes` | `ImagenResponseDto[]` | — |
+## GET /proveedores/{id}
 
-### FormularioProveedorDto
+Obtiene un proveedor específico mediante su identificador.
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `telefono` `*` | `string` | — |
-| `rut` `*` | `string` | — |
-| `fechaNacimiento` `*` | `date` | — |
-| `nombre` `*` | `string` | — |
-| `nombreResponsable` `*` | `string` | — |
-| `apellido` `*` | `string` | — |
-| `descripcion` `*` | `string` | — |
-| `email` `*` | `string` | — |
-| `origen` | `string` | longitud máx. 150 |
-| `comuna` | `string` | longitud máx. 100 |
-| `region` | `string` | longitud máx. 100 |
-| `password` `*` | `string` | longitud mín. 8, longitud máx. 72 |
-| `imagenes` | `archivo[]` | máx. de elementos 5 |
+### Path Parameters
 
-### UpdateProveedorDto
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `telefono` | `string` | — |
-| `nombre` | `string` | — |
-| `descripcion` | `string` | — |
-| `email` | `string` | — |
-| `origen` | `string` | longitud máx. 150 |
-| `comuna` | `string` | longitud máx. 100 |
-| `region` | `string` | longitud máx. 100 |
+### Ejemplo de solicitud
 
-### ImagenResponseDto
+```http
+GET /proveedores/1
+```
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `id` | `number` | — |
-| `ruta` | `string` | — |
-| `esPrincipal` | `boolean` | — |
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "nombre": "Mermeladas del Valle",
+  "descripcion": "Productor artesanal de mermeladas elaboradas con frutas de la zona central.",
+  "email": "contacto@mermeladasdelvalle.cl",
+  "telefono": "+56912345678",
+  "origen": "Valle del Maipo",
+  "comuna": "Paine",
+  "region": "Región Metropolitana",
+  "imagenes": [
+    {
+      "id": 1,
+      "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+      "esPrincipal": true
+    }
+  ]
+}
+```
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+```json
+{
+  "statusCode": 400,
+  "message": "El ID del proveedor no es válido."
+}
+```
+
+### Response — 404 Not Found
+
+El proveedor no existe.
+
+```json
+{
+  "statusCode": 404,
+  "message": "Proveedor no encontrado."
+}
+```
+
+## POST /proveedores
+
+Crea un nuevo proveedor.
+
+### Request Body
+
+Utiliza `multipart/form-data` con los campos de `CreateProveedorDto` y las imágenes opcionales.
+
+| Campo | Valor de ejemplo |
+|-------|------------------|
+| nombre | Mermeladas del Valle |
+| descripcion | Productor artesanal de mermeladas elaboradas con frutas de la zona central. |
+| email | contacto@mermeladasdelvalle.cl |
+| telefono | +56912345678 |
+| password | MiPassword123! |
+| nombreResponsable | Laura |
+| apellido | Rojas |
+| rut | 12345670-K |
+| fechaNacimiento | 1990-05-12 |
+| origen | Valle del Maipo |
+| comuna | Paine |
+| region | Región Metropolitana |
+| imagenes | portada.jpg |
+
+### Response — 201 Created
+
+```json
+{
+  "id": 1,
+  "nombre": "Mermeladas del Valle",
+  "descripcion": "Productor artesanal de mermeladas elaboradas con frutas de la zona central.",
+  "email": "contacto@mermeladasdelvalle.cl",
+  "telefono": "+56912345678",
+  "origen": "Valle del Maipo",
+  "comuna": "Paine",
+  "region": "Región Metropolitana",
+  "imagenes": [
+    {
+      "id": 1,
+      "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+      "esPrincipal": true
+    }
+  ]
+}
+```
+
+La contraseña no se incluye en la respuesta.
+
+### Response — 400 Bad Request
+
+Los datos enviados no son válidos.
+
+```json
+{
+  "statusCode": 400,
+  "message": "Los datos del proveedor no son válidos."
+}
+```
+
+### Response — 409 Conflict
+
+El correo o el RUT ya están registrados.
+
+```json
+{
+  "statusCode": 409,
+  "message": "El correo o el RUT ya están registrados."
+}
+```
+
+### Response — 413 Payload Too Large
+
+Una imagen supera el límite de 1 MB.
+
+### Response — 415 Unsupported Media Type
+
+La solicitud debe enviarse como `multipart/form-data`.
+
+## PATCH /proveedores/{id}
+
+Actualiza parcialmente los datos de un proveedor existente.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
+
+### Request Body
+
+Utiliza `UpdateProveedorDto`. Todos los campos son opcionales, pero deben respetar las validaciones de `CreateProveedorDto` cuando se envían.
+
+```json
+{
+  "nombre": "Mermeladas del Valle",
+  "telefono": "+56998765432"
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "nombre": "Mermeladas del Valle",
+  "descripcion": "Productor artesanal de mermeladas elaboradas con frutas de la zona central.",
+  "email": "contacto@mermeladasdelvalle.cl",
+  "telefono": "+56998765432",
+  "origen": "Valle del Maipo",
+  "comuna": "Paine",
+  "region": "Región Metropolitana",
+  "imagenes": [
+    {
+      "id": 1,
+      "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+      "esPrincipal": true
+    }
+  ]
+}
+```
+
+### Response — 400 Bad Request
+
+El ID o los datos enviados no son válidos.
+
+```json
+{
+  "statusCode": 400,
+  "message": "El ID o los datos del proveedor no son válidos."
+}
+```
+
+### Response — 404 Not Found
+
+El proveedor no existe.
+
+```json
+{
+  "statusCode": 404,
+  "message": "Proveedor no encontrado."
+}
+```
+
+### Response — 409 Conflict
+
+El correo o el RUT ya están registrados.
+
+```json
+{
+  "statusCode": 409,
+  "message": "El correo o el RUT ya están registrados."
+}
+```
+
+## DELETE /proveedores/{id}
+
+Elimina un proveedor mediante su identificador.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor, validado como entero mediante `ParseIntPipe` |
+
+### Ejemplo de solicitud
+
+```http
+DELETE /proveedores/1
+```
+
+### Response — 204 No Content
+
+El proveedor fue eliminado correctamente.
+
+No se retorna un cuerpo en la respuesta.
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+```json
+{
+  "statusCode": 400,
+  "message": "El ID del proveedor no es válido."
+}
+```
+
+### Response — 404 Not Found
+
+El proveedor no existe.
+
+```json
+{
+  "statusCode": 404,
+  "message": "Proveedor no encontrado."
+}
+```
+
+## POST /proveedores/{id}/imagenes
+
+Agrega una imagen al proveedor existente.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor |
+
+### Request Body
+
+Utiliza `multipart/form-data` con un único archivo en el campo `archivo`.
+
+### Response — 201 Created
+
+```json
+{
+  "id": 1,
+  "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+  "esPrincipal": true
+}
+```
+
+## PATCH /proveedores/{id}/imagenes/{imagenId}/principal
+
+Define la imagen principal del proveedor.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor |
+| imagenId | number | Sí | Identificador de la imagen |
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "ruta": "/uploads/proveedores/ejemplo-1.jpg",
+  "esPrincipal": true
+}
+```
+
+## DELETE /proveedores/{id}/imagenes/{imagenId}
+
+Elimina la imagen asociada al proveedor.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|-----------|-------------|
+| id | number | Sí | Identificador del proveedor |
+| imagenId | number | Sí | Identificador de la imagen |
+
+### Response — 204 No Content
+
+No se retorna un cuerpo en la respuesta.

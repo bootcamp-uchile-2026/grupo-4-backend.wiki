@@ -1,47 +1,342 @@
 # Categorías
 
-[Inicio](Home) · [Swagger](https://13-184-190-150.sslip.io/api) · **1.2.0**
+Servicio encargado de gestionar las categorías utilizadas para organizar los productos disponibles en el ecommerce.
 
-La lectura es pública. Solo ADMIN puede crear, editar y eliminar categorías. Usa `GET /categorias?nombre=fruta` para buscar y `GET /categorias/top?limite=3` para obtener las categorías con más productos asociados. Usa el ID de la categoría en el formulario de [Productos](Productos).
+El servicio permite consultar, crear, actualizar y eliminar categorías, además de buscar categorías por nombre y consultar las categorías más utilizadas.
 
-## Crear una categoría · ejemplo
+Las consultas son públicas. Para crear, actualizar o eliminar una categoría se requiere el rol ADMIN.
 
-```json
-{
-  "nombre": "Conservas"
-}
-```
+# Endpoints
 
-## Operaciones
+- GET /categorias - Obtener lista de categorías con filtro opcional por nombre
+- GET /categorias/top - Obtener categorías más utilizadas
+- GET /categorias/{id} - Obtener categoría por ID
+- POST /categorias - Crear categoría
+- PATCH /categorias/{id} - Actualizar categoría
+- DELETE /categorias/{id} - Eliminar categoría
 
-| Método y ruta | Acceso | Entrada | Respuesta |
-|---|---|---|---|
-| `GET /categorias` | Sin JWT | Consulta · `nombre` | 200 · `CategoriaResponseDto[]` |
-| `POST /categorias` | ADMIN | JSON · `CreateCategoriaDto` | 201 · `CategoriaResponseDto` |
-| `GET /categorias/top` | Sin JWT | Consulta · `limite` | 200 · `CategoriaResponseDto[]` |
-| `GET /categorias/{id}` | Sin JWT | — | 200 · `CategoriaResponseDto` |
-| `PATCH /categorias/{id}` | ADMIN | JSON · `UpdateCategoriaDto` | 200 · `CategoriaResponseDto` |
-| `DELETE /categorias/{id}` | ADMIN | — | 204 · `sin cuerpo` |
+# Modelo
 
-## Campos de entrada y salida
+## Categoria
 
-En las entradas, `*` marca los campos obligatorios del DTO. En PATCH envía únicamente los cambios. Los corchetes `[]` indican un arreglo.
+Representa una categoría utilizada para clasificar los productos del catálogo.
 
-### CategoriaResponseDto
+| Campo | Tipo | Descripción|
+|-------|-----:|------------|
+|id	    |number| Identificador único de la categoría|
+|nombre	|string| Nombre de la categoría|
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `id` | `number` | mín. 1 |
-| `nombre` | `string` | — |
+## DTOs
 
 ### CreateCategoriaDto
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `nombre` `*` | `string` | longitud máx. 100 |
+DTO utilizado para crear una nueva categoría.
+
+#### Campos
+
+| Campo | Tipo | Requerido | Descripción|
+|-------|-----:|----------:|------------|
+|nombre	|string|	Sí	   |Nombre de la categoría|
+
+#### Ejemplo de Request Body
+
+````json
+{
+  "nombre": "Mermeladas"
+}
+````
 
 ### UpdateCategoriaDto
 
-| Campo | Tipo | Restricción o valores |
-|---|---|---|
-| `nombre` | `string` | longitud máx. 100 |
+DTO utilizado para actualizar parcialmente una categoría existente.
+
+Hereda los campos de CreateCategoriaDto, pero todos son opcionales.
+
+#### Ejemplo de Request Body
+
+````json
+{
+  "nombre": "Conservas y Mermeladas"
+}
+````
+
+### CategoriaResponseDto
+
+DTO utilizado para representar una categoría en las respuestas de la API.
+
+````json
+{
+  "id": 1,
+  "nombre": "Mermeladas"
+}
+````
+
+---
+
+# Endpoints detallados
+
+## GET /categorias
+
+Obtiene una lista de categorías, opcionalmente filtradas por nombre.
+
+### Query Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|nombre |	string |	No |Busca categorías cuyo nombre contenga el texto indicado
+
+### Ejemplo de solicitud
+
+````html
+GET /categorias?nombre=Mermelada
+````
+
+### Response — 200 OK
+
+````json
+[
+  {
+    "id": 1,
+    "nombre": "Mermeladas"
+  },
+  {
+    "id": 2,
+    "nombre": "Mermeladas sin azúcar"
+  }
+]
+````
+
+## GET /categorias/top
+
+Obtiene las categorías con mayor cantidad de productos.
+
+### Query Parameters
+
+| Parámetro | Tipo | Requerido | Valor por defecto | Descripción |
+|-----------|-----:|----------:|-------------------|-------------|
+|limite	 | number	| No	| 5	| Cantidad máxima de categorías a retornar|
+
+### Ejemplo de solicitud
+
+````html
+GET /categorias/top?limite=5
+````
+
+Si no se especifica limite, se utiliza el valor 5.
+
+### Response — 200 OK
+
+````json
+[
+  {
+    "id": 1,
+    "nombre": "Mermeladas"
+  },
+  {
+    "id": 2,
+    "nombre": "Conservas"
+  },
+  {
+    "id": 3,
+    "nombre": "Salsas"
+  }
+]
+````
+
+## GET /categorias/{id}
+
+Obtiene una categoría específica mediante su identificador.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+| id	| number |	Sí	| Identificador único de la categoría|
+
+### Ejemplo de solicitud
+
+````html
+GET /categorias/1
+````
+
+### Response — 200 OK
+
+````json
+{
+  "id": 1,
+  "nombre": "Mermeladas"
+}
+````
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID de la categoría no es válido."
+}
+````
+
+### Response — 404 Not Found
+
+La categoría no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Categoría no encontrada."
+}
+````
+
+## POST /categorias
+
+Crea una nueva categoría.
+
+### Request Body
+
+Utiliza CreateCategoriaDto.
+
+````json
+{
+  "nombre": "Mermeladas"
+}
+````
+
+### Response — 201 Created
+
+````json
+{
+  "id": 1,
+  "nombre": "Mermeladas"
+}
+````
+
+### Response — 400 Bad Request
+
+Los datos enviados no son válidos.
+
+````json
+{
+  "statusCode": 400,
+  "message": "Los datos de la categoría no son válidos."
+}
+````
+
+### Response — 409 Conflict
+
+Ya existe una categoría con el nombre indicado.
+
+````json
+{
+  "statusCode": 409,
+  "message": "Ya existe una categoría con el nombre indicado."
+}
+````
+
+## PATCH /categorias/{id}
+
+Actualiza parcialmente los datos de una categoría existente.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|id	|number	| Sí	|Identificador único de la categoría|
+
+### Request Body
+
+Utiliza UpdateCategoriaDto. Todos los campos son opcionales.
+
+````json
+{
+  "nombre": "Mermeladas Artesanales"
+}
+````
+
+### Response — 200 OK
+
+````json
+{
+  "id": 1,
+  "nombre": "Mermeladas Artesanales"
+}
+````
+
+### Response — 400 Bad Request
+
+El ID o los datos enviados no son válidos.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID o los datos de la categoría no son válidos."
+}
+````
+
+### Response — 404 Not Found
+
+La categoría no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Categoría no encontrada."
+}
+````
+
+### Response — 409 Conflict
+
+Ya existe una categoría con el nombre indicado.
+
+````json
+{
+  "statusCode": 409,
+  "message": "Ya existe una categoría con el nombre indicado."
+}
+````
+
+## DELETE /categorias/{id}
+
+Elimina una categoría mediante su identificador.
+
+### Path Parameters
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|-----:|----------:|-------------|
+|id	| number | 	Sí	| Identificador único de la categoría|
+
+### Ejemplo de solicitud
+
+````html
+DELETE /categorias/1
+````
+
+### Response — 204 No Content
+
+La categoría fue eliminada correctamente.
+
+No se retorna un cuerpo en la respuesta.
+
+### Response — 400 Bad Request
+
+El ID proporcionado no es válido.
+
+````json
+{
+  "statusCode": 400,
+  "message": "El ID de la categoría no es válido."
+}
+````
+
+### Response — 404 Not Found
+
+La categoría no existe.
+
+````json
+{
+  "statusCode": 404,
+  "message": "Categoría no encontrada."
+}
+````
