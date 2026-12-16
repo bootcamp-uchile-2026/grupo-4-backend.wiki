@@ -2,7 +2,7 @@
 
 Servicio encargado de gestionar los planes de suscripción disponibles para los clientes.
 
-El servicio permite ingresar, consultar, modificar y eliminar suscripciones de la página.
+La consulta de planes es pública. Crear, modificar o deshabilitar planes requiere un JWT de ADMIN. La API devuelve 401 sin autenticación y 403 si el rol no tiene permiso. Este servicio administra planes y no realiza cobros recurrentes.
 
 # Endpoints
 
@@ -24,7 +24,7 @@ Representa una suscripción disponible para clientes
 |descripcion |string | Descripción de la suscripción|
 |nombre	|string | Nombre de la suscripción|
 |precio |number | Precio de la suscripción|
-|productosId |number[] | Id de productos incluidos en la suscripción|
+|productosId |number[] | Identificadores numéricos de productos existentes, sin repetir|
 |activa |boolean | Estado de suscripción|
 
 ## DTOs
@@ -40,7 +40,7 @@ DTO utilizado para crear una nueva suscripción
 |descripcion |string |si | Descripción de la suscripción|
 |nombre	|string|si | Nombre de la suscripción|
 |precio |number |si | Precio de la suscripción|
-|productosId |number[]|si | Id de productos incluidos en la suscripción|
+|productosId |number[]|si | Identificadores numéricos de productos existentes, sin repetir|
 
 #### Ejemplo de Request Body
 
@@ -171,7 +171,7 @@ Utiliza CreateSuscripcionDTO.
 
 ### Response — 400 Bad Request
 
-Los datos enviados no son válidos.
+Verifica que `productosId` incluya al menos un identificador válido, sin duplicados. Si la operación falla se conserva el plan anterior.
 
 ````json
 {
@@ -182,12 +182,12 @@ Los datos enviados no son válidos.
 
 ### Response — 409 Conflict
 
-Ya existe una suscripción con el nombre y/o productos indicados.
+Ya existe una suscripción con ese nombre.
 
 ````json
 {
   "statusCode": 409,
-  "message": "Ya existe una suscripción con el nombre y/o productos indicados"
+  "message": "Ya existe una suscripción con ese nombre"
 }
 ````
 

@@ -14,7 +14,7 @@ El backend expone una API REST organizada en distintos dominios de negocio, incl
 
 ---
 
-- **Versión de la API:** 1.2.0
+- **Versión documentada:** 1.3.0
 - **URL base:** [https://13-184-190-150.sslip.io](https://13-184-190-150.sslip.io)
 - **Swagger:** [Documentación interactiva](https://13-184-190-150.sslip.io/api)
 - [Modelo de datos](Modelo-de-datos)
@@ -45,20 +45,20 @@ Servicios relacionados con los usuarios del sistema, proveedores locales y sus d
 Servicios relacionados con el proceso de compra y gestión de pedidos.
 
 - [Carrito](Carrito)
-- Ítems del carrito
+- [Ítems del carrito](Carrito)
 - [Pedidos](Pedidos)
-- Detalle de pedidos
-- Estados de pedidos
-- Historial de pedidos
+- [Detalle de pedidos](Pedidos)
+- [Estados de pedidos](Pedidos)
+- [Historial de pedidos](Pedidos)
 
 ### Checkout
 
 Servicios relacionados con el proceso de finalización de compra.
 
 - [Checkout](Checkout)
-- Datos de despacho
+- [Datos de despacho](Direcciones)
 - [Datos de facturación](Datos-de-facturación)
-- Métodos de pago
+- [Métodos de pago](Tarjetas)
 - [Confirmación de compra](Confirmación-de-compra)
 
 ### Autenticación y cuenta
@@ -83,10 +83,10 @@ Servicios relacionados con la interacción de los usuarios y su relación con el
 Servicios relacionados con la gestión y seguimiento del despacho de los pedidos.
 
 - [Despacho](Despachos)
-- Métodos de entrega
-- Tiempo de entrega
-- Seguimiento de despacho
-- Zonas de despacho
+- [Métodos de entrega](Despachos)
+- [Tiempo de entrega](Despachos)
+- [Seguimiento de despacho](Despachos)
+- [Zonas de despacho](Despachos)
 
 ---
 
@@ -154,7 +154,7 @@ La API está organizada en dominios funcionales, los cuales agrupan los distinto
 
 ## Estado de los servicios
 
-El estado de cada servicio corresponde a la versión 1.2.0. Las secciones de los hitos anteriores conservan el alcance original de cada entrega.
+La tabla corresponde a la versión 1.3.0. Puedes verificar la versión publicada en [Swagger](https://13-184-190-150.sslip.io/api). Las secciones de los hitos anteriores conservan el alcance original de cada entrega.
 
 | Dominio | Servicio | Estado |
 |---|---|---|
@@ -164,19 +164,19 @@ El estado de cada servicio corresponde a la versión 1.2.0. Las secciones de los
 | Catálogo | Stock | 🟢 Implementado |
 | Usuarios y proveedores | Usuarios | 🟢 Implementado |
 | Usuarios y proveedores | Proveedores | 🟢 Implementado |
-| Usuarios y proveedores | Direcciones | 🟡 Contrato sin habilitar |
-| Usuarios y proveedores | Tarjetas | 🟡 Contrato sin habilitar |
-| Carrito y pedidos | Carrito | 🟡 Simulado |
-| Carrito y pedidos | Ítems del carrito | 🟡 Simulado |
-| Carrito y pedidos | Pedidos | 🟡 Simulado |
-| Carrito y pedidos | Detalle de pedidos | 🟡 En desarrollo |
-| Carrito y pedidos | Estados de pedidos | 🟡 En desarrollo |
-| Carrito y pedidos | Historial de pedidos | 🟡 En desarrollo |
-| Checkout | Checkout | 🟡 Contrato sin habilitar |
-| Checkout | Datos de despacho | 🟡 En desarrollo |
-| Checkout | Datos de facturación | 🟡 Contrato sin habilitar |
-| Checkout | Métodos de pago | 🟡 En desarrollo |
-| Checkout | Confirmación de compra | 🟡 Contrato sin habilitar |
+| Usuarios y proveedores | Direcciones | 🟢 Implementado |
+| Usuarios y proveedores | Tarjetas | 🟢 Pasarela simulada |
+| Carrito y pedidos | Carrito | 🟢 Implementado |
+| Carrito y pedidos | Ítems del carrito | 🟢 Implementado |
+| Carrito y pedidos | Pedidos | 🟢 Implementado |
+| Carrito y pedidos | Detalle de pedidos | 🟢 Implementado |
+| Carrito y pedidos | Estados de pedidos | 🟢 Implementado |
+| Carrito y pedidos | Historial de pedidos | 🟢 Implementado |
+| Checkout | Checkout | 🟢 Implementado |
+| Checkout | Datos de despacho | 🟢 Implementado |
+| Checkout | Datos de facturación | 🟢 Implementado |
+| Checkout | Métodos de pago | 🟢 Implementado |
+| Checkout | Confirmación de compra | 🟢 Implementado |
 | Autenticación y cuenta | Autenticación | 🟢 Implementado |
 | Autenticación y cuenta | Cuenta | 🟡 Parcial |
 | Autenticación y cuenta | Registro | 🟢 Implementado |
@@ -185,8 +185,8 @@ El estado de cada servicio corresponde a la versión 1.2.0. Las secciones de los
 | Comunidad y fidelización | Suscripciones | 🟢 Implementado |
 | Comunidad y fidelización | Reseñas | 🟢 Implementado |
 | Logística | Despacho | 🟢 Implementado |
-| Logística | Métodos de entrega | 🟡 En desarrollo |
-| Logística | Tiempo de entrega | 🟡 En desarrollo |
+| Logística | Métodos de entrega | 🟢 Implementado |
+| Logística | Tiempo de entrega | 🟢 Implementado |
 | Logística | Seguimiento de despacho | 🟢 Implementado |
 | Logística | Zonas de despacho | 🟢 Implementado |
 
@@ -367,9 +367,13 @@ Se incorporaron los datos personales del registro, la ubicación de proveedores,
 
 ---
 
+## Versión 1.3.0
+
+El cliente prepara el [carrito](Carrito), selecciona una [dirección](Direcciones) y un [método de entrega](Despachos), registra su [método de pago](Tarjetas) y confirma en [Checkout](Checkout). La compra queda disponible en [Pedidos](Pedidos). El cliente puede [reseñar](Reseñas) los productos una vez entregados.
+
 ## Servicios definidos
 
-A continuación se indican los endpoints de cada servicio. Los contratos pendientes se identifican en su sección.
+A continuación se indican los endpoints de cada servicio. Para probar la integración de compras consulta Swagger en el entorno de desarrollo.
 
 - `GET /` - Obtener el mensaje de inicio `Hello World!`.
 
@@ -427,32 +431,45 @@ A continuación se indican los endpoints de cada servicio. Los contratos pendien
 
 ### Direcciones
 
-Contrato de diseño. Estas rutas aún no están habilitadas.
-
-- `GET /direcciones` - Obtener lista de direcciones
-- `GET /direcciones/{id}` - Obtener dirección por ID
+- `GET /direcciones` - Obtener mis direcciones
 - `POST /direcciones` - Crear dirección
+- `GET /direcciones/{id}` - Obtener dirección por ID
 - `PATCH /direcciones/{id}` - Actualizar dirección
 - `DELETE /direcciones/{id}` - Eliminar dirección
+- `GET /datos-despacho` - Obtener mis direcciones de despacho
+- `POST /datos-despacho` - Crear nueva dirección de despacho
+- `GET /datos-despacho/predeterminada` - Dirección de despacho predeterminada
+- `PATCH /datos-despacho/predeterminada` - Actualizar dirección de despacho predeterminada
+- `GET /datos-despacho/{id}` - Dirección de despacho por ID
+- `PATCH /datos-despacho/{id}` - Actualizar dirección de despacho por ID
+- `DELETE /datos-despacho/{id}` - Eliminar dirección de despacho por ID
 
 ### Carrito
 
-Las operaciones de este servicio son simuladas.
-
-- `GET /carrito` - Obtener información del carrito
-- `POST /carrito/items` - Agregar un producto al carrito
-- `PATCH /carrito/items/{itemId}` - Actualizar la cantidad de un producto
-- `DELETE /carrito/items/{itemId}` - Eliminar un producto del carrito
-- `DELETE /carrito` - Vaciar el carrito completo
+- `GET /carrito` - Obtener carrito
+- `DELETE /carrito` - Vaciar carrito
+- `GET /carrito/items` - Obtener ítems del carrito
+- `POST /carrito/items` - Agregar producto al carrito
+- `GET /carrito/items/{itemId}` - Obtener ítem del carrito por producto
+- `PATCH /carrito/items/{itemId}` - Actualizar cantidad de un producto del carrito
+- `DELETE /carrito/items/{itemId}` - Quitar producto del carrito
 
 ### Pedidos
 
-Las operaciones de este servicio son simuladas.
-
-- `GET /pedidos` - Obtener lista de pedidos
+- `GET /pedidos/{pedidoId}/estado` - Obtener el estado actual de un pedido
+- `PATCH /pedidos/{pedidoId}/estado` - Cambiar el estado de un pedido
+- `GET /pedidos/{pedidoId}/estado/historial` - Obtener el historial de estados de un pedido
+- `POST /pedidos/{pedidoId}/estado/cancelar` - Cancelar un pedido
+- `GET /pedidos` - Obtener pedidos
+- `POST /pedidos` - Crear pedido (manual)
 - `GET /pedidos/{id}` - Obtener pedido por ID
-- `POST /pedidos` - Crear pedido
-- `PATCH /pedidos/{id}/estado` - Actualizar estado del pedido
+- `GET /pedidos/{pedidoId}/items` - Ítems de un pedido
+- `POST /pedidos/{pedidoId}/items` - Crear un ítem en un pedido
+- `PATCH /pedidos/{pedidoId}/items/{itemId}` - Actualizar un ítem de un pedido
+- `DELETE /pedidos/{pedidoId}/items/{itemId}` - Eliminar un ítem de un pedido
+- `GET /historial-pedidos` - Obtener mi historial de pedidos
+- `GET /historial-pedidos/{id}` - Obtener un pedido específico del historial
+- `GET /historial-pedidos/{pedidoId}/detalle` - Obtener el detalle de un pedido del historial
 
 ### Reseñas
 
@@ -472,9 +489,8 @@ Las operaciones de este servicio son simuladas.
 
 ### Checkout
 
-Contrato de diseño. Estas rutas aún no están habilitadas.
-
-- `POST /checkout` - Iniciar el proceso de compra (simulado).
+- `POST /checkout/resumen` - Resumen previo de la compra
+- `POST /checkout` - Confirmar la compra
 
 ### Autenticación
 
@@ -486,39 +502,53 @@ Contrato de diseño. Estas rutas aún no están habilitadas.
 
 ### Despacho
 
+- `POST /despachos` - Crear despacho
 - `GET /despachos` - Obtener despachos
 - `GET /despachos/{id}` - Obtener despacho por ID
-- `POST /despachos` - Crear despacho
 - `PATCH /despachos/{id}` - Actualizar despacho
 - `DELETE /despachos/{id}` - Eliminar despacho
+- `POST /seguimientos-despacho` - Registrar avance de un despacho
 - `GET /seguimientos-despacho` - Obtener seguimientos
 - `GET /seguimientos-despacho/{id}` - Obtener seguimiento por ID
-- `POST /seguimientos-despacho` - Registrar avance de un despacho
 - `PATCH /seguimientos-despacho/{id}` - Actualizar seguimiento
 - `DELETE /seguimientos-despacho/{id}` - Eliminar seguimiento
+- `POST /zonas-despacho` - Crear zona de despacho
 - `GET /zonas-despacho` - Obtener zonas de despacho
 - `GET /zonas-despacho/{id}` - Obtener zona de despacho por ID
-- `POST /zonas-despacho` - Crear zona de despacho
 - `PATCH /zonas-despacho/{id}` - Actualizar zona de despacho
 - `DELETE /zonas-despacho/{id}` - Deshabilitar zona de despacho
+- `POST /tiempos-entrega` - Crear tiempo de entrega
+- `GET /tiempos-entrega` - Obtener tiempos de entrega
+- `GET /tiempos-entrega/{id}` - Obtener tiempo de entrega por ID
+- `PATCH /tiempos-entrega/{id}` - Actualizar tiempo de entrega
+- `DELETE /tiempos-entrega/{id}` - Eliminar tiempo de entrega
+- `GET /metodos-entrega` - Obtener todos los métodos de entrega
+- `POST /metodos-entrega` - Crear un nuevo método de entrega
+- `POST /metodos-entrega/cotizar` - Cotizar métodos de entrega para los productos y la comuna indicados
+- `GET /metodos-entrega/{id}` - Obtener un método de entrega por su ID
+- `PATCH /metodos-entrega/{id}` - Actualizar un método de entrega por su ID
+- `DELETE /metodos-entrega/{id}` - Eliminar un método de entrega por su ID
 
 ### Datos de facturación
 
-Contrato de diseño. Estas rutas aún no están habilitadas.
-
-- `POST /datos-facturacion` - Ingresar datos de facturación (simulado).
+- `POST /datos-facturacion` - Ingresar datos de facturación de un pedido
+- `GET /datos-facturacion/pedido/{pedidoId}` - Obtener los datos de facturación de un pedido
+- `PATCH /datos-facturacion/pedido/{pedidoId}` - Actualizar los datos de facturación de un pedido
 
 ### Confirmación de compra
 
-Contrato de diseño. Estas rutas aún no están habilitadas.
-
-- `POST /confirmacion-compra` - Generar una confirmación de compra simulada.
+- `GET /confirmacion-compra/{pedidoId}` - Obtener la confirmación de una compra
 
 ### Tarjetas
 
-Contrato de diseño. Estas rutas aún no están habilitadas.
-
-- `POST /tarjetas` - Simular el procesamiento de una tarjeta.
+- `POST /tarjetas` - Procesar una tarjeta en la pasarela simulada
+- `GET /metodos-pago` - Obtener todos los métodos de pago
+- `POST /metodos-pago` - Crear un nuevo método de pago
+- `GET /metodos-pago/predeterminado` - Obtener un método de pago predeterminado
+- `PATCH /metodos-pago/predeterminado` - Actualizar un método de pago predeterminado
+- `GET /metodos-pago/{id}` - Obtener un método de pago por su ID
+- `PATCH /metodos-pago/{id}` - Actualizar un método de pago por su ID
+- `DELETE /metodos-pago/{id}` - Eliminar un método de pago por su ID
 
 ### Favoritos
 

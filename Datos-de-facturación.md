@@ -1,92 +1,65 @@
 # Datos de facturación
 
-> Este contrato corresponde al diseño inicial. Sus rutas no están habilitadas en la versión 1.2.0.
+Servicio encargado de guardar y consultar los datos de facturación asociados al pedido.
 
-Servicio encargado de recibir los datos necesarios para la facturación de una compra dentro del ecommerce.
+En [Checkout](Checkout) se puede enviar `datosFacturacion` sin `pedidoId`. Si el pedido ya existe, utiliza su identificador. El registro de estos datos no emite un documento tributario.
 
-El servicio permite ingresar el nombre completo, RUT y dirección de facturación mediante un endpoint REST.
+Todas las operaciones requieren un token JWT.
 
 # Endpoints
 
-- `POST /datos-facturacion` - Ingresar datos de facturación
+- `POST /datos-facturacion` - Ingresar datos de facturación de un pedido
+- `GET /datos-facturacion/pedido/{pedidoId}` - Obtener los datos de facturación de un pedido
+- `PATCH /datos-facturacion/pedido/{pedidoId}` - Actualizar los datos de facturación de un pedido
 
 # Modelo
 
-## DatosFacturacion
+## DatosFacturacionResponseDto
 
-Representa la información de facturación asociada a una solicitud.
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `id` | `number` | Sí | — |
+| `pedidoId` | `number` | Sí | Pedido al que corresponde |
+| `nombreCompleto` | `string` | Sí | — |
+| `rut` | `string` | Sí | RUT formateado |
+| `giro` | `object` | Sí | — |
+| `direccion` | `string` | Sí | — |
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador del registro de datos de facturación |
-| nombreCompleto | string | Nombre completo para la facturación |
-| rut | string | RUT de la persona que solicita la facturación |
-| direccion | string | Dirección de facturación |
+# DTOs
 
-## DTOs
+## CreateDatosFacturacionDto
 
-### CreateDatosFacturacionDto
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `pedidoId` | `number` | Sí | Pedido al que corresponden los datos de facturación |
+| `nombreCompleto` | `string` | Sí | Nombre completo o razón social para la facturación |
+| `rut` | `string` | Sí | RUT de quien solicita la facturación (con o sin puntos). Se valida el dígito verificador. |
+| `giro` | `string` | No | Giro comercial (opcional, para facturas a empresas) |
+| `direccion` | `string` | Sí | Dirección de facturación |
 
-DTO utilizado para ingresar los datos de facturación.
+## UpdateDatosFacturacionDto
 
-#### Campos
-
-| Campo | Tipo | Requerido | Descripción | Validaciones |
-|-------|------|-----------|-------------|--------------|
-| nombreCompleto | string | Sí | Nombre completo para la facturación | Debe ser texto, no estar vacío y contener al menos un carácter distinto de espacio |
-| rut | string | Sí | RUT de la persona que solicita la facturación | Debe ser texto, no estar vacío y contener al menos un carácter distinto de espacio |
-| direccion | string | Sí | Dirección de facturación | Debe ser texto, no estar vacío y contener al menos un carácter distinto de espacio |
-
-**Nota:** Las validaciones definidas actualmente para `rut` comprueban que sea un texto no vacío y que no consista únicamente en espacios. No comprueban el formato ni el dígito verificador del RUT chileno.
-
-#### Ejemplo de Request Body
-
-```json
-{
-  "nombreCompleto": "Juan Pérez",
-  "rut": "12.345.678-5",
-  "direccion": "Av. Providencia 1234, Santiago"
-}
-```
-
-### DatosFacturacionResponseDto
-
-DTO utilizado para representar la respuesta del servicio. Incluye el identificador del registro junto con los datos enviados.
-
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador del registro |
-| nombreCompleto | string | Nombre completo para la facturación |
-| rut | string | RUT de facturación |
-| direccion | string | Dirección de facturación |
-
-#### Ejemplo de Response Body
-
-```json
-{
-  "id": 1,
-  "nombreCompleto": "Juan Pérez",
-  "rut": "12.345.678-5",
-  "direccion": "Av. Providencia 1234, Santiago"
-}
-```
-
----
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `nombreCompleto` | `string` | No | Nombre completo o razón social para la facturación |
+| `rut` | `string` | No | RUT de quien solicita la facturación (con o sin puntos). Se valida el dígito verificador. |
+| `giro` | `string` | No | Giro comercial (opcional, para facturas a empresas) |
+| `direccion` | `string` | No | Dirección de facturación |
 
 # Endpoints detallados
 
 ## POST /datos-facturacion
 
-Recibe los datos de facturación y devuelve la estructura definida en `DatosFacturacionResponseDto`.
+Asocia datos de facturación a un pedido propio (o de cualquiera si es ADMIN). Se valida el RUT. Normalmente se envían en el checkout. Este endpoint permite agregarlos después, mientras el pedido no haya sido despachado.
 
 ### Request Body
 
-Utiliza `CreateDatosFacturacionDto`.
-
 ```json
 {
+  "pedidoId": 1,
   "nombreCompleto": "Juan Pérez",
   "rut": "12.345.678-5",
+  "giro": "Venta al por menor de alimentos",
   "direccion": "Av. Providencia 1234, Santiago"
 }
 ```
@@ -96,16 +69,82 @@ Utiliza `CreateDatosFacturacionDto`.
 ```json
 {
   "id": 1,
+  "pedidoId": 1,
   "nombreCompleto": "Juan Pérez",
   "rut": "12.345.678-5",
+  "giro": "Venta al por menor de alimentos",
   "direccion": "Av. Providencia 1234, Santiago"
 }
 ```
 
-### Response — 400 Bad Request
+| Código | Motivo |
+|---|---|
+| 400 | Los datos enviados no son válidos (p. Ej. RUT incorrecto). |
+| 404 | Pedido o datos no encontrados. |
+| 409 | El pedido ya tiene datos de facturación o ya no pueden modificarse. |
 
-Se documenta para solicitudes cuyos datos de entrada no sean válidos.
+## GET /datos-facturacion/pedido/{pedidoId}
 
-Las validaciones del DTO requieren que `nombreCompleto`, `rut` y `direccion` sean cadenas de texto no vacías y que no contengan solamente espacios.
+Solo el dueño del pedido o un ADMIN.
 
-El formato exacto del cuerpo de error depende de la configuración global de validación y manejo de excepciones de la API.
+### Path Parameters
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `pedidoId` | `number` | Sí | — |
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "pedidoId": 3,
+  "nombreCompleto": "Ana Rojas",
+  "rut": "12.345.678-5",
+  "giro": null,
+  "direccion": "Ruta 100, Paine"
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Pedido o datos no encontrados. |
+
+## PATCH /datos-facturacion/pedido/{pedidoId}
+
+Actualiza parcialmente los datos mientras el pedido no haya sido despachado.
+
+### Path Parameters
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `pedidoId` | `number` | Sí | — |
+
+### Request Body
+
+```json
+{
+  "nombreCompleto": "Juan Pérez",
+  "rut": "12.345.678-5",
+  "giro": "Venta al por menor de alimentos",
+  "direccion": "Av. Providencia 1234, Santiago"
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "pedidoId": 1,
+  "nombreCompleto": "Juan Pérez",
+  "rut": "12.345.678-5",
+  "giro": "Venta al por menor de alimentos",
+  "direccion": "Av. Providencia 1234, Santiago"
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Pedido o datos no encontrados. |
+| 409 | Los datos ya no pueden modificarse. |

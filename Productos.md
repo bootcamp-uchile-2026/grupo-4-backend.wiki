@@ -305,7 +305,7 @@ Se produce cuando los parámetros de búsqueda no son válidos.
 
 ## GET /productos/top-ventas
 
-Obtiene los productos con mayor cantidad de ventas.
+Ordena los productos activos por unidades vendidas. Excluye del cálculo los pedidos pendientes y cancelados.
 
 ### Query Parameters
 

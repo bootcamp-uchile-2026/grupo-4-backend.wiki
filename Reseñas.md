@@ -177,7 +177,7 @@ Reseña no encontrada. Este código está definido en el contrato HTTP del endpo
 
 ## POST /resenas
 
-Crea una reseña para un producto activo. Se requiere el rol CLIENTE. Cada cliente puede publicar una reseña por producto. En la versión 1.2.0 aún no se valida la compra ni la entrega del producto.
+Crea una reseña para un producto activo. Se requiere el rol CLIENTE. Cada cliente puede publicar una reseña por producto. El producto debe estar en un [pedido](Pedidos) del cliente autenticado con estado Entregado.
 
 ### Request Body
 
@@ -208,6 +208,10 @@ Utiliza `CreateResenaDto`.
 ### Response — 400 Bad Request
 
 Los datos enviados no cumplen las validaciones del DTO.
+
+### Response — 403 Forbidden
+
+El usuario no tiene el rol CLIENTE o no tiene un pedido entregado que incluya el producto.
 
 ### Response — 409 Conflict
 

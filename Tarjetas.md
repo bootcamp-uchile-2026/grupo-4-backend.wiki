@@ -1,99 +1,150 @@
 # Tarjetas
 
-> Este contrato corresponde al diseño inicial. Sus rutas no están habilitadas en la versión 1.2.0.
+Servicio encargado de procesar tarjetas de prueba y guardar métodos de pago del usuario.
 
-Servicio encargado de recibir los datos de una tarjeta de pago y devolver el resultado de su procesamiento.
+Usa únicamente datos ficticios. Copia el `tokenPasarela` devuelto por `POST /tarjetas` en `POST /metodos-pago` y usa el ID obtenido en [Checkout](Checkout). La tarjeta de prueba `4000000000000002` provoca un rechazo al confirmar la compra.
 
-El servicio expone una operación para enviar la información de la tarjeta y obtener una respuesta con el identificador de la operación, el nombre del titular, los últimos cuatro dígitos y un mensaje.
+Todas las operaciones requieren un token JWT.
 
 # Endpoints
 
-- `POST /tarjetas` - Procesar los datos de una tarjeta
+- `POST /tarjetas` - Procesar una tarjeta en la pasarela simulada
+- `GET /metodos-pago` - Obtener todos los métodos de pago
+- `POST /metodos-pago` - Crear un nuevo método de pago
+- `GET /metodos-pago/predeterminado` - Obtener un método de pago predeterminado
+- `PATCH /metodos-pago/predeterminado` - Actualizar un método de pago predeterminado
+- `GET /metodos-pago/{id}` - Obtener un método de pago por su ID
+- `PATCH /metodos-pago/{id}` - Actualizar un método de pago por su ID
+- `DELETE /metodos-pago/{id}` - Eliminar un método de pago por su ID
 
 # Modelo
 
-## Tarjeta
+## TarjetaResponseDto
 
-Representa la información de una tarjeta expuesta por el modelo del módulo.
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `nombre` | `string` | Sí | Nombre del titular de la tarjeta |
+| `ultimosDigitos` | `string` | Sí | Últimos cuatro dígitos de la tarjeta |
+| `marca` | `string` | Sí | Marca detectada de la tarjeta (VISA, MASTERCARD, MERCADO PAGO, OTRA) |
+| `mesExpiracion` | `number` | Sí | Mes de vencimiento |
+| `anioExpiracion` | `number` | Sí | Año de vencimiento |
+| `tokenPasarela` | `string` | Sí | Token temporal de la pasarela. Envíalo en POST /metodos-pago (campo tokenPasarela) para guardar la tarjeta. |
+| `tokenExpiraEn` | `string` | Sí | Fecha y hora en que expira el token |
+| `mensaje` | `string` | Sí | Resultado del procesamiento |
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador del registro |
-| nombre | string | Nombre del titular de la tarjeta |
-| ultimosDigitos | string | Últimos cuatro dígitos de la tarjeta |
+## MetodoPagoResponseDto
 
-## DTOs
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `id` | `number` | Sí | Identificador único del método de pago |
+| `alias` | `object` | Sí | Nombre de la tarjeta |
+| `marca` | `string` | Sí | Marca de la tarjeta (VISA, MASTERCARD, MERCADO PAGO, OTRA) |
+| `ultimosCuatro` | `string` | Sí | Últimos 4 dígitos de la tarjeta |
+| `mesExpiracion` | `number` | Sí | Mes de vencimiento |
+| `anioExpiracion` | `number` | Sí | Año de vencimiento |
+| `titular` | `object` | Sí | Titular de la tarjeta |
+| `esPredeterminado` | `boolean` | Sí | Indica si es la tarjeta predeterminada |
+| `vencida` | `boolean` | Sí | Indica si la tarjeta ya está vencida |
 
-### CreateTarjetaDto
+# DTOs
 
-DTO utilizado para recibir los datos de una tarjeta.
+## CreateTarjetaDto
 
-#### Campos y validaciones
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `numero` | `string` | Sí | Número de tarjeta de pago. Se valida y se descarta: nunca se almacena. En la pasarela simulada, las tarjetas terminadas en 0002 son rechazadas al pagar. |
+| `vencimiento` | `string` | Sí | Fecha de vencimiento en formato MM/AA |
+| `cvv` | `string` | Sí | Código de seguridad de la tarjeta. Se valida y se descarta: nunca se almacena. |
+| `nombre` | `string` | Sí | Nombre del titular de la tarjeta |
 
-| Campo | Tipo | Requerido | Validación | Descripción |
-|-------|------|-----------|------------|-------------|
-| numero | string | Sí | Entre 13 y 19 dígitos numéricos (`^\d{13,19}$`) | Número de la tarjeta |
-| vencimiento | string | Sí | Formato `MM/AA`, con mes de `01` a `12` | Fecha de vencimiento |
-| cvv | string | Sí | 3 o 4 dígitos numéricos | Código de seguridad |
-| nombre | string | Sí | Texto no vacío y que no contenga únicamente espacios | Nombre del titular |
+## CreateMetodoPagoDto
 
-Las validaciones están definidas mediante decoradores de `class-validator`. Las expresiones utilizadas comprueban el formato, pero **no verifican** que el número de tarjeta sea válido según Luhn ni que la fecha de vencimiento sea futura.
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `tokenPasarela` | `string` | Sí | Token temporal obtenido en POST /tarjetas. Nunca envíes el número de la tarjeta ni el CVV. |
+| `alias` | `string` | No | Nombre para identificar la tarjeta |
+| `esPredeterminado` | `boolean` | No | Marca esta tarjeta como la predeterminada |
 
-#### Ejemplo de Request Body
+## UpdateMetodoPagoDto
 
-> Los datos siguientes son ficticios y únicamente ilustrativos; no corresponden a una tarjeta real.
-
-```json
-{
-  "numero": "4111111111111111",
-  "vencimiento": "12/28",
-  "cvv": "123",
-  "nombre": "Juan Perez"
-}
-```
-
-### TarjetaResponseDto
-
-DTO utilizado para representar la respuesta del endpoint de Tarjetas.
-
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | number | Identificador de la operación |
-| nombre | string | Nombre del titular de la tarjeta |
-| ultimosDigitos | string | Últimos cuatro dígitos del número ingresado |
-| mensaje | string | Mensaje del resultado del procesamiento |
-
-El número completo de tarjeta, su vencimiento y el CVV no forman parte de la respuesta.
-
-#### Ejemplo de respuesta
-
-```json
-{
-  "id": 1,
-  "nombre": "Juan Perez",
-  "ultimosDigitos": "1111",
-  "mensaje": "Tarjeta procesada correctamente (simulación)"
-}
-```
-
----
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `alias` | `string` | No | Nombre para identificar la tarjeta |
+| `esPredeterminado` | `boolean` | No | Marca esta tarjeta como la predeterminada |
 
 # Endpoints detallados
 
 ## POST /tarjetas
 
-Recibe los datos de una tarjeta mediante `CreateTarjetaDto` y devuelve una respuesta con la estructura de `TarjetaResponseDto`.
+Valida la tarjeta (Luhn, vencimiento, CVV), descarta el número completo y el CVV, y devuelve un token temporal (15 min). Para guardar la tarjeta, envía ese token a POST /metodos-pago. Las tarjetas terminadas en 0002 se rechazan al pagar.
 
 ### Request Body
 
-Utiliza `CreateTarjetaDto`.
+```json
+{
+  "numero": "4242424242424242",
+  "vencimiento": "12/35",
+  "cvv": "123",
+  "nombre": "Ana Prueba"
+}
+```
+
+### Response — 201 Created
 
 ```json
 {
-  "numero": "4111111111111111",
-  "vencimiento": "12/28",
-  "cvv": "123",
-  "nombre": "Juan Perez"
+  "nombre": "ANA PRUEBA",
+  "ultimosDigitos": "0002",
+  "marca": "VISA",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2035,
+  "tokenPasarela": "<tokenPasarela>",
+  "tokenExpiraEn": "2026-12-16T03:27:23.444Z",
+  "mensaje": "Tarjeta procesada correctamente (simulación)"
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 400 | Tarjeta inválida, vencida o datos incorrectos. |
+
+## GET /metodos-pago
+
+Obtener todos los métodos de pago.
+
+### Response — 200 OK
+
+```json
+[
+  {
+    "id": 1,
+    "alias": "Tarjeta personal",
+    "marca": "VISA",
+    "ultimosCuatro": "4242",
+    "mesExpiracion": 12,
+    "anioExpiracion": 2029,
+    "titular": "MARIA GONZALEZ",
+    "esPredeterminado": true,
+    "vencida": false
+  }
+]
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |
+
+## POST /metodos-pago
+
+Crear un nuevo método de pago.
+
+### Request Body
+
+```json
+{
+  "tokenPasarela": "<tokenPasarela>",
+  "alias": "Tarjeta personal",
+  "esPredeterminado": false
 }
 ```
 
@@ -102,34 +153,175 @@ Utiliza `CreateTarjetaDto`.
 ```json
 {
   "id": 1,
-  "nombre": "Juan Perez",
-  "ultimosDigitos": "1111",
-  "mensaje": "Tarjeta procesada correctamente (simulación)"
+  "alias": null,
+  "marca": "VISA",
+  "ultimosCuatro": "0002",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2035,
+  "titular": "ANA PRUEBA",
+  "esPredeterminado": true,
+  "vencida": false
 }
 ```
 
-### Response — 400 Bad Request
+| Código | Motivo |
+|---|---|
+| 400 | El token de la tarjeta no es válido o expiró. |
+| 404 | Método de pago no encontrado. |
+| 409 | El token ya fue utilizado. |
 
-Cuando se encuentra habilitada la validación de DTO mediante `ValidationPipe`, una solicitud que no cumpla las reglas de `CreateTarjetaDto` puede generar una respuesta HTTP 400.
+## GET /metodos-pago/predeterminado
 
-Por ejemplo, un número con menos de 13 dígitos no cumple la validación declarada.
+Obtener un método de pago predeterminado.
+
+### Response — 200 OK
 
 ```json
 {
-  "message": [
-    "El número de tarjeta debe contener entre 13 y 19 dígitos"
-  ],
-  "error": "Bad Request",
-  "statusCode": 400
+  "id": 1,
+  "alias": "Tarjeta personal",
+  "marca": "VISA",
+  "ultimosCuatro": "4242",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2029,
+  "titular": "MARIA GONZALEZ",
+  "esPredeterminado": true,
+  "vencida": false
 }
 ```
 
-El contenido exacto del error puede variar de acuerdo con la configuración global de validación y los filtros HTTP del proyecto. El controller documenta expresamente la respuesta 201; la respuesta 400 depende de la aplicación de las validaciones de entrada.
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |
 
----
+## PATCH /metodos-pago/predeterminado
 
-# Consideraciones de seguridad
+Actualizar un método de pago predeterminado.
 
-- No incluir el número completo de tarjeta ni el CVV en respuestas HTTP, registros de auditoría o logs.
-- No almacenar ni procesar tarjetas reales directamente sin un proveedor de pagos y controles de seguridad adecuados.
-- Los ejemplos de esta Wiki deben utilizar exclusivamente datos de prueba.
+### Request Body
+
+```json
+{
+  "alias": "Tarjeta del trabajo",
+  "esPredeterminado": true
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "alias": "Tarjeta personal",
+  "marca": "VISA",
+  "ultimosCuatro": "4242",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2029,
+  "titular": "MARIA GONZALEZ",
+  "esPredeterminado": true,
+  "vencida": false
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |
+
+## GET /metodos-pago/{id}
+
+Obtener un método de pago por su ID.
+
+### Path Parameters
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `id` | `number` | Sí | — |
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "alias": "Tarjeta personal",
+  "marca": "VISA",
+  "ultimosCuatro": "4242",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2029,
+  "titular": "MARIA GONZALEZ",
+  "esPredeterminado": true,
+  "vencida": false
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |
+
+## PATCH /metodos-pago/{id}
+
+Actualizar un método de pago por su ID.
+
+### Path Parameters
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `id` | `number` | Sí | — |
+
+### Request Body
+
+```json
+{
+  "alias": "Tarjeta del trabajo",
+  "esPredeterminado": true
+}
+```
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "alias": "Tarjeta personal",
+  "marca": "VISA",
+  "ultimosCuatro": "4242",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2029,
+  "titular": "MARIA GONZALEZ",
+  "esPredeterminado": true,
+  "vencida": false
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |
+
+## DELETE /metodos-pago/{id}
+
+Eliminar un método de pago por su ID.
+
+### Path Parameters
+
+| Campo | Tipo | Requerido | Descripción |
+|-------|------|-----------|-------------|
+| `id` | `number` | Sí | — |
+
+### Response — 200 OK
+
+```json
+{
+  "id": 1,
+  "alias": "Tarjeta personal",
+  "marca": "VISA",
+  "ultimosCuatro": "4242",
+  "mesExpiracion": 12,
+  "anioExpiracion": 2029,
+  "titular": "MARIA GONZALEZ",
+  "esPredeterminado": true,
+  "vencida": false
+}
+```
+
+| Código | Motivo |
+|---|---|
+| 404 | Método de pago no encontrado. |

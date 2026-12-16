@@ -35,7 +35,8 @@ El backend de LaSobremesa se ejecuta en una instancia EC2 mediante Docker Compos
 1. Compilar y publicar la nueva imagen desde la versión integrada en `develop`.
 2. Actualizar la referencia de la imagen en el servidor y recrear el servicio de la API con ambos archivos de Compose.
 3. Verificar el resultado de las migraciones que se ejecutan antes del inicio de NestJS.
-4. Comprobar el acceso a [Swagger](https://13-184-190-150.sslip.io/api) y la respuesta de `GET /categorias`.
-5. Retirar las imágenes anteriores de la API que ya no utilice ningún contenedor.
+4. Verificar que figuren `IntegrarCompras1797379200000` y `SeedMetodosEntrega1797379201000` en la tabla `migrations` y revisar los [métodos de entrega](Despachos) activos.
+5. Comprobar el acceso a [Swagger](https://13-184-190-150.sslip.io/api) y la respuesta de `GET /categorias`. Verificar que `/api-json` indique la versión esperada y exponga `POST /checkout`.
+6. Retirar las imágenes anteriores de la API que ya no utilice ningún contenedor.
 
 La base de datos, las imágenes de los productos y proveedores y los certificados se conservan en volúmenes persistentes.
